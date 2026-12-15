@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { SEAT_PRICE } from "@/lib/plan";
 
-const title = "PTO Tracker — Track Your Paid Time Off Automatically";
+const title = "PTO Tracker — Leave Management Software for Small Teams";
 const description =
-  "Stop recalculating your PTO balance by hand. PTO Tracker keeps your balance, accrual, and vacation plans up to date automatically.";
+  "PTO Tracker is leave management software for small businesses: automatic accrual, employee time-off requests, admin approvals, and a live balance for every employee.";
 
 export const metadata: Metadata = {
   title,
@@ -17,45 +18,68 @@ export const metadata: Metadata = {
 
 const FEATURES = [
   {
-    title: "Live balance, always current",
+    title: "Every employee sees their own balance",
     description:
-      "Your PTO balance updates automatically based on your accrual rate — no more re-running the math every time you want to check.",
+      "Balances update automatically based on each person's accrual rate — no more spreadsheets, no more guessing who has what.",
   },
   {
-    title: "Plan vacations with confidence",
+    title: "Approve time off in one click",
     description:
-      "See your projected balance before and after any trip you're planning, accounting for PTO you'll earn between now and then.",
+      "Employees submit requests; admins see them in one place and approve or deny instantly. Approved time comes off the balance automatically.",
   },
   {
-    title: "Check any future date",
+    title: "One policy, your whole team",
     description:
-      "Curious what your balance will look like in three months, or on a specific date next year? Get an instant projection.",
+      "Set your company's accrual rate, workday length, and balance cap once — it applies to every employee you invite.",
   },
   {
-    title: "A simple activity log",
+    title: "A full activity history",
     description:
-      "Record PTO earned, used, or adjusted, with a date and note, so you always know where a change in your balance came from.",
+      "Every accrual, request, and adjustment is logged with a date and note, so there's always a clear record of how a balance got where it is.",
+  },
+];
+
+const FAQS = [
+  {
+    question: "What is PTO Tracker?",
+    answer:
+      "PTO Tracker is leave management software for small businesses. It tracks PTO accrual automatically, lets employees submit time-off requests, and lets admins approve or deny them — all with a live, always-current balance for every employee.",
+  },
+  {
+    question: "How is PTO Tracker priced?",
+    answer: `PTO Tracker is priced per seat: $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year, covering every employee in your organization. There's a 14-day free trial before you're charged.`,
+  },
+  {
+    question: "Do employees need their own account?",
+    answer:
+      "Yes — you invite employees with a shareable link, and each one gets their own account where they see their personal balance and submit their own time-off requests.",
+  },
+  {
+    question: "Who approves time-off requests?",
+    answer:
+      "Any admin or owner on the account can review pending requests and approve or deny them. Only approved requests count against an employee's balance.",
   },
 ];
 
 export default function PtoTrackerPage() {
   return (
     <Container className="py-12 sm:py-16">
+      <FaqJsonLd faqs={FAQS} />
       <article className="mx-auto max-w-2xl">
-        <h1 className="text-3xl sm:text-4xl">Why track your PTO?</h1>
+        <h1 className="text-3xl sm:text-4xl">Leave management, without the spreadsheet</h1>
         <p className="mt-3 text-lg text-ink-600">
-          A calculator gives you a snapshot. A tracker keeps that snapshot accurate — automatically
-          — as time passes, PTO accrues, and you take vacations.
+          A calculator gives you a snapshot. PTO Tracker keeps that snapshot accurate for your
+          entire team — automatically — as PTO accrues, requests come in, and time off is taken.
         </p>
 
         <section className="mt-10">
-          <h2 className="text-xl">The problem with spreadsheets and mental math</h2>
+          <h2 className="text-xl">The problem with spreadsheets and email threads</h2>
           <p className="mt-3 text-ink-600">
-            Most people either guess at their PTO balance or dig through pay stubs and re-run the
-            math each time they want to plan a trip. That works until the numbers get stale — a
-            forgotten accrual, a vacation you didn&apos;t account for, or a policy detail you
-            misremembered. A tracker removes the guesswork by keeping your policy, your accrual
-            rate, and your usage in one place.
+            Most small businesses track PTO in a shared spreadsheet or by digging through old
+            emails each time someone asks how much time they have left. That works until the
+            numbers get stale — a missed accrual, an approved vacation nobody updated, or a policy
+            detail someone misremembered. PTO Tracker removes the guesswork by keeping your
+            policy, every employee&apos;s accrual, and every request in one place.
           </p>
         </section>
 

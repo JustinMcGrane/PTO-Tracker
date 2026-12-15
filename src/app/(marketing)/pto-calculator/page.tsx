@@ -6,7 +6,7 @@ import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
 const title = "Free PTO Calculator — Time Off Hours to Days Calculator";
 const description =
-  "Free PTO calculator — also works as a time off calculator or paid time off calculator. Convert PTO hours to days, subtract time you've already used, and see exactly how much time off you have available.";
+  "Free PTO calculator: convert PTO hours to days, subtract time already used, and see exactly how much paid time off you have available — no sign-up needed.";
 
 export const metadata: Metadata = {
   title,
