@@ -4,7 +4,7 @@ import { PayoutCalculator } from "@/components/calculators/PayoutCalculator";
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
-const title = "PTO Payout Calculator — Estimate the Cash Value of Unused Time Off";
+const title = "PTO Payout Calculator — Unused Time Off Value";
 const description =
   "Estimate how much your unused PTO could be worth in cash. Enter your hourly rate or salary to calculate an estimated gross PTO payout.";
 

@@ -4,7 +4,7 @@ import { WorkingDaysCalculator } from "@/components/calculators/WorkingDaysCalcu
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
-const title = "Working Days Calculator — Business Days in a Year or Between Two Dates";
+const title = "Working Days Calculator Between Two Dates";
 const description =
   "Free working days calculator. Find how many business days are in a year, or between any two dates, with US federal holidays excluded if you want.";
 

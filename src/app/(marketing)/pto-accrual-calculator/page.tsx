@@ -4,9 +4,9 @@ import { AccrualCalculator } from "@/components/calculators/AccrualCalculator";
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
-const title = "Free PTO Accrual Calculator — Project Your Time Off Balance";
+const title = "PTO Accrual Calculator — Project Your Balance";
 const description =
-  "Free PTO accrual calculator: project exactly how much PTO you'll have by any date, with weekly, biweekly, semimonthly, monthly, and per-hour-worked schedules supported.";
+  "Free PTO accrual calculator: project your time off balance by any date. Supports weekly, biweekly, semimonthly, monthly, and per-hour-worked schedules.";
 
 export const metadata: Metadata = {
   title,

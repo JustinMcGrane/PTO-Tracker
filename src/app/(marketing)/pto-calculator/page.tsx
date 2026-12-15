@@ -4,7 +4,7 @@ import { PtoCalculator } from "@/components/calculators/PtoCalculator";
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
-const title = "Free PTO Calculator — Time Off Hours to Days Calculator";
+const title = "Free PTO Calculator — Hours to Days";
 const description =
   "Free PTO calculator: convert PTO hours to days, subtract time already used, and see exactly how much paid time off you have available — no sign-up needed.";
 

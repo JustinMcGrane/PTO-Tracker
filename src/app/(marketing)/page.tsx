@@ -12,7 +12,7 @@ const description =
   "Track PTO accrual, approve time-off requests, and see your whole team's balance in one place — simple leave management software for small businesses.";
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: { canonical: "/" },
   openGraph: { title, description, url: "/" },

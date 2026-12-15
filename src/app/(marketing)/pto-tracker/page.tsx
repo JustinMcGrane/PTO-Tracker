@@ -7,10 +7,10 @@ import { SEAT_PRICE } from "@/lib/plan";
 
 const title = "Easy Time Off — Leave Management Software for Small Teams";
 const description =
-  "Easy Time Off is leave management software for small businesses: automatic accrual, employee time-off requests, admin approvals, and a live balance for every employee.";
+  "Easy Time Off is leave management software for small teams: automatic accrual, employee time-off requests, admin approvals, and a live balance for everyone.";
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: { canonical: "/pto-tracker" },
   openGraph: { title, description, url: "/pto-tracker" },

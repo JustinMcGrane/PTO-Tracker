@@ -7,7 +7,7 @@ const description =
   "Easy Time Off is leave management software built for small businesses that have outgrown spreadsheets but don't need enterprise HR software.";
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: { canonical: "/about" },
   openGraph: { title, description, url: "/about" },
