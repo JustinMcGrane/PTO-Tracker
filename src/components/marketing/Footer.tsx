@@ -29,6 +29,14 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/login", label: "Log in" },
     ],
   },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms of Service" },
+    ],
+  },
 ];
 
 export function Footer() {
@@ -38,7 +46,7 @@ export function Footer() {
         <div>
           <p className="text-lg font-semibold text-ink-900">PTO Tracker</p>
           <p className="mt-2 max-w-xs text-sm text-ink-600">
-            Know exactly how much paid time off you have — today and on any future date.
+            Know exactly how much PTO every employee has — today and on any future date.
           </p>
         </div>
 

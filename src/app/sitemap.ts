@@ -14,6 +14,9 @@ const PUBLIC_PATHS = [
   "/pto-accrual",
   "/pto-tracker",
   "/working-days-calculator",
+  "/about",
+  "/privacy",
+  "/terms",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,6 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteUrl}${path}`,
     lastModified,
     changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : path.includes("accrual-calculator") ? 0.9 : 0.7,
+    priority:
+      path === ""
+        ? 1
+        : path.includes("accrual-calculator")
+          ? 0.9
+          : path === "/privacy" || path === "/terms"
+            ? 0.3
+            : 0.7,
   }));
 }
