@@ -4,11 +4,41 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SoftwareAppJsonLd } from "@/components/seo/SoftwareAppJsonLd";
+import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { SEAT_PRICE } from "@/lib/plan";
 
+const title = "PTO Tracker — Leave Management for Small Teams";
+const description =
+  "Track PTO accrual, approve time-off requests, and see your whole team's balance in one place — simple leave management software for small businesses.";
+
 export const metadata: Metadata = {
+  title,
+  description,
   alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/" },
 };
+
+const FAQS = [
+  {
+    question: "What does PTO Tracker do?",
+    answer:
+      "PTO Tracker is leave management software for small businesses. It automatically tracks each employee's PTO accrual, lets employees submit time-off requests, and lets admins approve or deny them — with a live, always-current balance for everyone.",
+  },
+  {
+    question: "How much does PTO Tracker cost?",
+    answer: `PTO Tracker is priced per seat: $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year, covering every employee in your organization. Every plan starts with a 14-day free trial.`,
+  },
+  {
+    question: "Do I need a credit card to start the free trial?",
+    answer:
+      "Yes, a card is required to start the 14-day trial, but you won't be charged until the trial ends — cancel anytime before then to avoid any charge.",
+  },
+  {
+    question: "How do employees join my organization?",
+    answer:
+      "You invite them with a shareable link — no email setup required. Once they sign up, they get their own account showing their personal balance and request history.",
+  },
+];
 
 const TOOLS = [
   {
@@ -32,6 +62,7 @@ export default function HomePage() {
   return (
     <>
       <SoftwareAppJsonLd />
+      <FaqJsonLd faqs={FAQS} />
       <section className="border-b border-ink-200 bg-gradient-to-b from-brand-50/60 to-white">
         <Container className="py-20 text-center sm:py-28">
           <h1 className="mx-auto max-w-2xl text-4xl sm:text-5xl">
@@ -130,6 +161,20 @@ export default function HomePage() {
               <p className="text-brand-700">Sam · Dec 22–29 · 40 hrs</p>
             </div>
           </Card>
+        </Container>
+      </section>
+
+      <section className="border-t border-ink-200 py-16 sm:py-20">
+        <Container>
+          <h2 className="text-center text-2xl sm:text-3xl">Frequently asked questions</h2>
+          <div className="mx-auto mt-10 max-w-2xl space-y-8">
+            {FAQS.map((faq) => (
+              <div key={faq.question}>
+                <h3 className="text-lg text-ink-900">{faq.question}</h3>
+                <p className="mt-2 text-ink-600">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </Container>
       </section>
     </>
