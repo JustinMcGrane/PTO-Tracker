@@ -1,3 +1,5 @@
+import { SEAT_PRICE } from "@/lib/plan";
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export function SoftwareAppJsonLd() {
@@ -9,10 +11,10 @@ export function SoftwareAppJsonLd() {
     operatingSystem: "Web",
     url: siteUrl,
     description:
-      "Calculate your PTO, see how quickly it accrues, and track exactly how much time off you'll have before your next trip.",
+      "Leave management software for small teams: track PTO accrual, approve time-off requests, and see every employee's balance in one place.",
     offers: {
       "@type": "Offer",
-      price: "5",
+      price: String(SEAT_PRICE.monthly),
       priceCurrency: "USD",
     },
   };

@@ -14,17 +14,17 @@ const TOOLS = [
   {
     href: "/pto-calculator",
     title: "PTO Calculator",
-    description: "Convert PTO hours to days and see exactly how much time off you have available.",
+    description: "Convert PTO hours to days and see exactly how much time off is available.",
   },
   {
     href: "/pto-accrual-calculator",
     title: "PTO Accrual Calculator",
-    description: "Project your PTO balance on any future date based on how quickly it accrues.",
+    description: "Project a PTO balance on any future date based on how quickly it accrues.",
   },
   {
     href: "/pto-payout-calculator",
     title: "PTO Payout Calculator",
-    description: "Estimate what your unused PTO could be worth if it were paid out in cash.",
+    description: "Estimate what unused PTO could be worth if it were paid out in cash.",
   },
 ];
 
@@ -35,18 +35,18 @@ export default function HomePage() {
       <section className="border-b border-ink-200 bg-gradient-to-b from-brand-50/60 to-white">
         <Container className="py-20 text-center sm:py-28">
           <h1 className="mx-auto max-w-2xl text-4xl sm:text-5xl">
-            Know exactly how much PTO you have.
+            Know exactly how much PTO every employee has.
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-ink-600">
-            Calculate your PTO, see how quickly it accrues, and know exactly how much time off
-            you&apos;ll have before your next trip.
+            Track accrual, approve time-off requests, and see your whole team&apos;s balance in one
+            place — no spreadsheets, no guessing.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <ButtonLink href="/pto-calculator" size="lg">
-              Calculate My PTO
+            <ButtonLink href="/signup" size="lg">
+              Set Up Your Company
             </ButtonLink>
-            <ButtonLink href="/signup" size="lg" variant="secondary">
-              Track My PTO
+            <ButtonLink href="/pto-calculator" size="lg" variant="secondary">
+              Calculate PTO
             </ButtonLink>
           </div>
         </Container>
@@ -55,10 +55,10 @@ export default function HomePage() {
       <section className="py-16 sm:py-20">
         <Container>
           <div className="mx-auto max-w-xl text-center">
-            <h2 className="text-2xl sm:text-3xl">Three free calculators, no account needed</h2>
+            <h2 className="text-2xl sm:text-3xl">Free calculators, no account needed</h2>
             <p className="mt-3 text-ink-600">
-              Every calculator runs instantly in your browser. Subscribe when you&apos;re ready to
-              save your results and track them automatically.
+              Every calculator runs instantly in the browser — useful on their own, and the same
+              math that powers the full platform.
             </p>
           </div>
 
@@ -81,54 +81,52 @@ export default function HomePage() {
       <section className="border-t border-ink-200 bg-ink-50 py-16 sm:py-20">
         <Container className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl sm:text-3xl">Then track it automatically</h2>
+            <h2 className="text-2xl sm:text-3xl">A simple leave management system</h2>
             <p className="mt-4 text-ink-600">
-              Subscribe and PTO Tracker keeps your balance current for you — no more spreadsheets
-              or guessing. See your next accrual date, your projected balance in 30, 90 days, or
-              year-end, and a simple timeline of how your PTO builds up over time.
+              Invite your team with a link. Each employee sees their own balance and requests time
+              off; you approve or deny it in one click. Balances update automatically — no manual
+              spreadsheet math, ever.
             </p>
             <ul className="mt-6 space-y-3 text-ink-700">
               <li className="flex gap-2">
-                <span className="text-brand-600">✓</span> Plan vacations and see your balance before
-                and after
+                <span className="text-brand-600">✓</span> Invite employees with a shareable link, no
+                setup per person
               </li>
               <li className="flex gap-2">
-                <span className="text-brand-600">✓</span> Check your projected balance on any future
-                date
+                <span className="text-brand-600">✓</span> Review and approve time-off requests from
+                one place
               </li>
               <li className="flex gap-2">
-                <span className="text-brand-600">✓</span> Log PTO earned, used, and adjustments in one
-                place
+                <span className="text-brand-600">✓</span> Every employee sees their own accurate,
+                always-current balance
               </li>
             </ul>
             <div className="mt-8">
               <ButtonLink href="/signup">
-                Start tracking — ${SEAT_PRICE.monthly}/mo
+                Get started — ${SEAT_PRICE.monthly}/seat/mo
               </ButtonLink>
             </div>
           </div>
 
           <Card className="bg-white">
-            <p className="text-sm font-medium text-ink-500">Current PTO Balance</p>
-            <p className="mt-1 text-4xl font-semibold text-ink-900">72.5 hours</p>
-            <p className="text-ink-600">9.1 days</p>
-            <div className="mt-6 grid grid-cols-2 gap-4 border-t border-ink-200 pt-6 text-sm">
-              <div>
-                <p className="text-ink-500">Next accrual</p>
-                <p className="font-medium text-ink-900">+4.6 hrs on Sep 5</p>
+            <p className="text-sm font-medium text-ink-500">Team roster</p>
+            <div className="mt-3 divide-y divide-ink-100 text-sm">
+              <div className="flex items-center justify-between py-2">
+                <span className="text-ink-700">jordan@acme.co</span>
+                <span className="font-medium text-ink-900">72.5 hrs</span>
               </div>
-              <div>
-                <p className="text-ink-500">In 90 days</p>
-                <p className="font-medium text-ink-900">~91.2 hrs</p>
+              <div className="flex items-center justify-between py-2">
+                <span className="text-ink-700">sam@acme.co</span>
+                <span className="font-medium text-ink-900">48.0 hrs</span>
               </div>
-              <div>
-                <p className="text-ink-500">Year-end estimate</p>
-                <p className="font-medium text-ink-900">~112 hrs</p>
+              <div className="flex items-center justify-between py-2">
+                <span className="text-ink-700">riley@acme.co</span>
+                <span className="font-medium text-ink-900">103.2 hrs</span>
               </div>
-              <div>
-                <p className="text-ink-500">Upcoming vacation</p>
-                <p className="font-medium text-ink-900">40 hrs reserved</p>
-              </div>
+            </div>
+            <div className="mt-4 rounded-lg bg-brand-50 p-3 text-sm">
+              <p className="font-medium text-brand-900">1 pending request</p>
+              <p className="text-brand-700">Sam · Dec 22–29 · 40 hrs</p>
             </div>
           </Card>
         </Container>

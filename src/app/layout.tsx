@@ -13,11 +13,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "PTO Tracker — Know exactly how much PTO you have",
+    default: "PTO Tracker — Leave Management for Small Teams",
     template: "%s | PTO Tracker",
   },
   description:
-    "Calculate your PTO, see how quickly it accrues, and know exactly how much time off you'll have before your next trip.",
+    "Track PTO accrual, approve time-off requests, and see your whole team's balance in one place — simple leave management software for small businesses.",
   openGraph: {
     type: "website",
     siteName: "PTO Tracker",
