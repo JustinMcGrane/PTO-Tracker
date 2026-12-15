@@ -17,9 +17,9 @@ const TOOL_LINKS = [
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/90 backdrop-blur">
-      <Container className="flex h-16 items-center justify-between">
+      <Container className="flex h-20 items-center justify-between">
         <Link href="/" className="flex items-center">
-          <Image src="/logo.webp" alt="Easy Time Off" width={240} height={80} className="h-9 w-auto" priority />
+          <Image src="/logo.webp" alt="Easy Time Off" width={240} height={80} className="h-12 w-auto" priority />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
