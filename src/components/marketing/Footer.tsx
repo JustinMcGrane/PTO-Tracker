@@ -8,6 +8,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/pto-calculator", label: "PTO Calculator" },
       { href: "/pto-accrual-calculator", label: "PTO Accrual Calculator" },
       { href: "/pto-payout-calculator", label: "PTO Payout Calculator" },
+      { href: "/working-days-calculator", label: "Working Days Calculator" },
     ],
   },
   {

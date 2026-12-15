@@ -13,6 +13,7 @@ const PUBLIC_PATHS = [
   "/pto-payout",
   "/pto-accrual",
   "/pto-tracker",
+  "/working-days-calculator",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

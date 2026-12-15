@@ -6,8 +6,8 @@
  */
 
 export type AnalyticsEvent =
-  | { name: "calculator_viewed"; calculator: "pto" | "accrual" | "payout" }
-  | { name: "calculator_completed"; calculator: "pto" | "accrual" | "payout" }
+  | { name: "calculator_viewed"; calculator: "pto" | "accrual" | "payout" | "working-days" }
+  | { name: "calculator_completed"; calculator: "pto" | "accrual" | "payout" | "working-days" }
   | { name: "signup_completed" }
   | { name: "vacation_created"; hoursRequired: number }
   | { name: "premium_checkout_started"; plan: "monthly" | "annual" }
