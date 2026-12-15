@@ -5,9 +5,9 @@ import { Card } from "@/components/ui/Card";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { SEAT_PRICE } from "@/lib/plan";
 
-const title = "PTO Tracker — Leave Management Software for Small Teams";
+const title = "Easy Time Off — Leave Management Software for Small Teams";
 const description =
-  "PTO Tracker is leave management software for small businesses: automatic accrual, employee time-off requests, admin approvals, and a live balance for every employee.";
+  "Easy Time Off is leave management software for small businesses: automatic accrual, employee time-off requests, admin approvals, and a live balance for every employee.";
 
 export const metadata: Metadata = {
   title,
@@ -41,13 +41,13 @@ const FEATURES = [
 
 const FAQS = [
   {
-    question: "What is PTO Tracker?",
+    question: "What is Easy Time Off?",
     answer:
-      "PTO Tracker is leave management software for small businesses. It tracks PTO accrual automatically, lets employees submit time-off requests, and lets admins approve or deny them — all with a live, always-current balance for every employee.",
+      "Easy Time Off is leave management software for small businesses. It tracks PTO accrual automatically, lets employees submit time-off requests, and lets admins approve or deny them — all with a live, always-current balance for every employee.",
   },
   {
-    question: "How is PTO Tracker priced?",
-    answer: `PTO Tracker is priced per seat: $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year, covering every employee in your organization. There's a 14-day free trial before you're charged.`,
+    question: "How is Easy Time Off priced?",
+    answer: `Easy Time Off is priced per seat: $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year, covering every employee in your organization. There's a 14-day free trial before you're charged.`,
   },
   {
     question: "Do employees need their own account?",
@@ -68,7 +68,7 @@ export default function PtoTrackerPage() {
       <article className="mx-auto max-w-2xl">
         <h1 className="text-3xl sm:text-4xl">Leave management, without the spreadsheet</h1>
         <p className="mt-3 text-lg text-ink-600">
-          A calculator gives you a snapshot. PTO Tracker keeps that snapshot accurate for your
+          A calculator gives you a snapshot. Easy Time Off keeps that snapshot accurate for your
           entire team — automatically — as PTO accrues, requests come in, and time off is taken.
         </p>
 
@@ -78,13 +78,13 @@ export default function PtoTrackerPage() {
             Most small businesses track PTO in a shared spreadsheet or by digging through old
             emails each time someone asks how much time they have left. That works until the
             numbers get stale — a missed accrual, an approved vacation nobody updated, or a policy
-            detail someone misremembered. PTO Tracker removes the guesswork by keeping your
+            detail someone misremembered. Easy Time Off removes the guesswork by keeping your
             policy, every employee&apos;s accrual, and every request in one place.
           </p>
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl">What PTO Tracker does</h2>
+          <h2 className="text-xl">What Easy Time Off does</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {FEATURES.map((feature) => (
               <Card key={feature.title}>

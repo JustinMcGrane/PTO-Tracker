@@ -29,7 +29,7 @@ export function ogImageElement() {
           }}
         />
         <div style={{ display: "flex", fontSize: 40, color: "#0f766e", fontWeight: 700 }}>
-          PTO Tracker
+          Easy Time Off
         </div>
       </div>
       <div

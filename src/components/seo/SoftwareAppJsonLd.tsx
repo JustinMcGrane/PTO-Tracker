@@ -6,7 +6,7 @@ export function SoftwareAppJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "PTO Tracker",
+    name: "Easy Time Off",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url: siteUrl,

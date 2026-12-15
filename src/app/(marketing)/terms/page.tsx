@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { SEAT_PRICE } from "@/lib/plan";
 
 const title = "Terms of Service";
-const description = "The terms that govern your use of PTO Tracker.";
+const description = "The terms that govern your use of Easy Time Off.";
 
 export const metadata: Metadata = {
   title,
@@ -20,9 +20,9 @@ export default function TermsPage() {
         <p className="mt-2 text-sm text-ink-500">Last updated December 2026</p>
 
         <section className="mt-8">
-          <h2 className="text-xl">Using PTO Tracker</h2>
+          <h2 className="text-xl">Using Easy Time Off</h2>
           <p className="mt-3 text-ink-600">
-            By creating an account, you agree to use PTO Tracker only for legitimate PTO and
+            By creating an account, you agree to use Easy Time Off only for legitimate PTO and
             leave-management purposes within your organization. You&apos;re responsible for the
             accuracy of the policies, balances, and requests your organization enters — PTO
             Tracker calculates and tracks balances based on the inputs you provide, but does not
@@ -65,8 +65,8 @@ export default function TermsPage() {
         <section className="mt-8">
           <h2 className="text-xl">No warranty</h2>
           <p className="mt-3 text-ink-600">
-            PTO Tracker is provided &quot;as is.&quot; We work to keep balance calculations
-            accurate, but PTO Tracker is not a substitute for professional legal, HR, or payroll
+            Easy Time Off is provided &quot;as is.&quot; We work to keep balance calculations
+            accurate, but Easy Time Off is not a substitute for professional legal, HR, or payroll
             advice, and we&apos;re not liable for decisions made based on balances it calculates.
           </p>
         </section>
@@ -74,7 +74,7 @@ export default function TermsPage() {
         <section className="mt-8">
           <h2 className="text-xl">Changes to these terms</h2>
           <p className="mt-3 text-ink-600">
-            We may update these terms from time to time. Continued use of PTO Tracker after a
+            We may update these terms from time to time. Continued use of Easy Time Off after a
             change means you accept the updated terms.
           </p>
         </section>

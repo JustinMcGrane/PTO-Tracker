@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 
-const title = "About PTO Tracker";
+const title = "About Easy Time Off";
 const description =
-  "PTO Tracker is leave management software built for small businesses that have outgrown spreadsheets but don't need enterprise HR software.";
+  "Easy Time Off is leave management software built for small businesses that have outgrown spreadsheets but don't need enterprise HR software.";
 
 export const metadata: Metadata = {
   title,
@@ -17,9 +17,9 @@ export default function AboutPage() {
   return (
     <Container className="py-12 sm:py-16">
       <article className="mx-auto max-w-2xl">
-        <h1 className="text-3xl sm:text-4xl">About PTO Tracker</h1>
+        <h1 className="text-3xl sm:text-4xl">About Easy Time Off</h1>
         <p className="mt-3 text-lg text-ink-600">
-          PTO Tracker is leave management software built for small businesses that have outgrown
+          Easy Time Off is leave management software built for small businesses that have outgrown
           a shared spreadsheet but don&apos;t need (or want to pay for) enterprise HR software.
         </p>
 

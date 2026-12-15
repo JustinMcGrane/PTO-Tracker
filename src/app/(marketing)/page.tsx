@@ -7,7 +7,7 @@ import { SoftwareAppJsonLd } from "@/components/seo/SoftwareAppJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { SEAT_PRICE } from "@/lib/plan";
 
-const title = "PTO Tracker — Leave Management for Small Teams";
+const title = "Easy Time Off — Leave Management for Small Teams";
 const description =
   "Track PTO accrual, approve time-off requests, and see your whole team's balance in one place — simple leave management software for small businesses.";
 
@@ -20,13 +20,13 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    question: "What does PTO Tracker do?",
+    question: "What does Easy Time Off do?",
     answer:
-      "PTO Tracker is leave management software for small businesses. It automatically tracks each employee's PTO accrual, lets employees submit time-off requests, and lets admins approve or deny them — with a live, always-current balance for everyone.",
+      "Easy Time Off is leave management software for small businesses. It automatically tracks each employee's PTO accrual, lets employees submit time-off requests, and lets admins approve or deny them — with a live, always-current balance for everyone.",
   },
   {
-    question: "How much does PTO Tracker cost?",
-    answer: `PTO Tracker is priced per seat: $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year, covering every employee in your organization. Every plan starts with a 14-day free trial.`,
+    question: "How much does Easy Time Off cost?",
+    answer: `Easy Time Off is priced per seat: $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year, covering every employee in your organization. Every plan starts with a 14-day free trial.`,
   },
   {
     question: "Do I need a credit card to start the free trial?",

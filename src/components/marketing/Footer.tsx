@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 
@@ -24,7 +25,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Product",
     links: [
-      { href: "/pto-tracker", label: "PTO Tracker" },
+      { href: "/pto-tracker", label: "Why Easy Time Off" },
       { href: "/signup", label: "Sign up" },
       { href: "/login", label: "Log in" },
     ],
@@ -44,7 +45,7 @@ export function Footer() {
     <footer className="border-t border-ink-200 bg-ink-50">
       <Container className="grid gap-10 py-12 sm:grid-cols-2 md:grid-cols-4">
         <div>
-          <p className="text-lg font-semibold text-ink-900">PTO Tracker</p>
+          <Image src="/logo.webp" alt="Easy Time Off" width={240} height={80} className="h-7 w-auto" />
           <p className="mt-2 max-w-xs text-sm text-ink-600">
             Know exactly how much PTO every employee has — today and on any future date.
           </p>
@@ -68,7 +69,7 @@ export function Footer() {
 
       <Container className="border-t border-ink-200 py-6">
         <p className="text-xs text-ink-500">
-          © {new Date().getFullYear()} PTO Tracker. Calculators are provided for informational
+          © {new Date().getFullYear()} Easy Time Off. Calculators are provided for informational
           purposes only and are not legal, financial, or HR advice.
         </p>
       </Container>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { signOut } from "@/lib/auth-actions";
@@ -22,8 +23,8 @@ export async function DashboardNav() {
   return (
     <header className="border-b border-ink-200 bg-white">
       <Container className="flex h-16 items-center justify-between">
-        <Link href="/dashboard" className="text-lg font-semibold text-ink-900">
-          PTO Tracker
+        <Link href="/dashboard" className="flex items-center">
+          <Image src="/logo.webp" alt="Easy Time Off" width={240} height={80} className="h-8 w-auto" priority />
         </Link>
         <nav className="hidden items-center gap-5 md:flex">
           {links.map((link) => (

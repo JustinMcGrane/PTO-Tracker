@@ -31,9 +31,9 @@ export default async function BillingPage() {
         <h1 className="text-2xl">Subscription</h1>
         <p className="mt-1 text-ink-600">
           {trialing
-            ? "You're on a free trial — thanks for trying PTO Tracker."
+            ? "You're on a free trial — thanks for trying Easy Time Off."
             : subscribed
-              ? "You're subscribed — thanks for using PTO Tracker."
+              ? "You're subscribed — thanks for using Easy Time Off."
               : `Start with a 14-day free trial, then $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year, billed per employee.`}
         </p>
       </div>

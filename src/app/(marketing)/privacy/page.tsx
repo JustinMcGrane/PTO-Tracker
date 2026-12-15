@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 
 const title = "Privacy Policy";
-const description = "How PTO Tracker collects, uses, and protects your data.";
+const description = "How Easy Time Off collects, uses, and protects your data.";
 
 export const metadata: Metadata = {
   title,
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl">What we collect</h2>
           <p className="mt-3 text-ink-600">
             When you create an account, we collect your email address and the name of your
-            organization. When you use PTO Tracker, we store the PTO policies, balances, and
+            organization. When you use Easy Time Off, we store the PTO policies, balances, and
             time-off requests your organization enters — this includes employee email addresses
             (for invited team members), accrual and usage records, and request dates and notes.
           </p>

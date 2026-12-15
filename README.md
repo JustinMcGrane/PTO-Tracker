@@ -1,4 +1,4 @@
-# PTO Tracker
+# Easy Time Off
 
 A B2C SaaS app that helps individual employees calculate, track, and plan their paid time off (PTO). Free public calculators drive SEO traffic; a single paid subscription ($5/mo or $40/yr) unlocks PTO tracking, vacation planning, and full history/export. There is no free tier for the tracking app — signup goes straight to checkout.
 

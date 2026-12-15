@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -17,8 +18,8 @@ export function Header() {
   return (
     <header className="border-b border-ink-200 bg-white">
       <Container className="flex h-16 items-center justify-between">
-        <Link href="/" className="text-lg font-semibold text-ink-900">
-          PTO Tracker
+        <Link href="/" className="flex items-center">
+          <Image src="/logo.webp" alt="Easy Time Off" width={240} height={80} className="h-8 w-auto" priority />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">

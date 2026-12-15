@@ -8,7 +8,7 @@ import { LoginForm } from "@/components/marketing/LoginForm";
 
 export const metadata: Metadata = {
   title: "Log in",
-  description: "Log in to your PTO Tracker account.",
+  description: "Log in to your Easy Time Off account.",
   robots: { index: false },
 };
 

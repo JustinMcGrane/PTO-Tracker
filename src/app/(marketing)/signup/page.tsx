@@ -9,7 +9,7 @@ import { SignupForm } from "@/components/marketing/SignupForm";
 
 export const metadata: Metadata = {
   title: "Sign up",
-  description: "Create a PTO Tracker account for your company, or join your team's existing account.",
+  description: "Create an Easy Time Off account for your company, or join your team's existing account.",
   robots: { index: false },
 };
 
