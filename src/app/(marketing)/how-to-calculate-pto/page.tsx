@@ -2,10 +2,34 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
+import { HowToJsonLd } from "@/components/seo/HowToJsonLd";
 
 const title = "How to Calculate PTO (Step by Step)";
 const description =
   "A step-by-step guide to calculating your paid time off balance by hand, including accrual, usage, and what to do if your employer caps your balance.";
+
+const STEPS = [
+  {
+    name: "Find your annual PTO allowance",
+    text: "This is the total PTO your employer grants per year, stated in your offer letter, employee handbook, or HR portal. If it's in days, convert it to hours by multiplying by your standard workday length (8 hours is typical).",
+  },
+  {
+    name: "Figure out how it accrues",
+    text: "Divide your annual allowance by the number of pay periods in a year to get your per-period accrual: weekly pay divides by 52, biweekly by 26, semimonthly by 24, monthly by 12. Some employers grant the full amount at once, or accrue based on hours worked instead.",
+  },
+  {
+    name: "Add up what you've accrued so far",
+    text: "Multiply your per-period accrual by the number of pay periods that have passed since your employment start date (or since your balance was last reset), and add that to any starting balance you had.",
+  },
+  {
+    name: "Subtract what you've used",
+    text: "Subtract any PTO hours you've already taken. What's left is your current available balance.",
+  },
+  {
+    name: "Check for a maximum balance",
+    text: "Many employers cap how much PTO you can bank at once. If your running total exceeds that cap, your actual balance stops at the maximum until you use some PTO and free up room to accrue more.",
+  },
+];
 
 export const metadata: Metadata = {
   title,
@@ -17,6 +41,7 @@ export const metadata: Metadata = {
 export default function HowToCalculatePtoPage() {
   return (
     <Container className="py-12 sm:py-16">
+      <HowToJsonLd name={title} description={description} steps={STEPS} />
       <article className="mx-auto max-w-2xl">
         <h1 className="text-3xl sm:text-4xl">How to Calculate PTO</h1>
         <p className="mt-3 text-lg text-ink-600">

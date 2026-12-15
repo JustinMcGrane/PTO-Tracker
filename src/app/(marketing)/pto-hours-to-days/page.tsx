@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
+import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
 const title = "PTO Hours to Days Conversion Chart";
 const description =
   "Convert PTO hours to days (and back) with a quick reference chart for 8-hour and other workday lengths.";
+
+const FAQS = [
+  {
+    question: "How do I convert PTO hours to days?",
+    answer:
+      "Divide your PTO hours by the number of hours in your standard workday (PTO days = PTO hours ÷ hours per workday). Most full-time roles use an 8-hour day, but part-time schedules or compressed workweeks will differ.",
+  },
+  {
+    question: "How do I convert PTO days to hours?",
+    answer: "Multiply your number of days by your hours-per-day figure — for an 8-hour workday, 1 day equals 8 hours.",
+  },
+];
 
 export const metadata: Metadata = {
   title,
@@ -18,6 +31,7 @@ const ROWS_8H = [4, 8, 16, 20, 24, 32, 40, 60, 80, 120, 160];
 export default function PtoHoursToDaysPage() {
   return (
     <Container className="py-12 sm:py-16">
+      <FaqJsonLd faqs={FAQS} />
       <article className="mx-auto max-w-2xl">
         <h1 className="text-3xl sm:text-4xl">PTO Hours to Days</h1>
         <p className="mt-3 text-lg text-ink-600">

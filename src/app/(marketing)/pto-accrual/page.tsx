@@ -2,10 +2,39 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
+import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
 const title = "PTO Accrual Policies Explained";
 const description =
   "An overview of common PTO accrual policy types — accrual-based, lump-sum, unlimited, and rollover rules — and what each means for your balance.";
+
+const FAQS = [
+  {
+    question: "What is accrual-based PTO?",
+    answer:
+      "The most common model: you earn a portion of your annual PTO allowance each pay period, so your balance grows gradually over the year rather than arriving all at once.",
+  },
+  {
+    question: "What is lump-sum (front-loaded) PTO?",
+    answer:
+      "Your full annual allowance is credited at the start of the year (or on your work anniversary), giving you access to all your time off immediately. If you leave partway through the year, some employers prorate what you're entitled to keep.",
+  },
+  {
+    question: "How does unlimited PTO work?",
+    answer:
+      "There's no fixed balance to track — you take time off as needed, subject to manager approval and team norms. Because there's no accrued balance, there's usually nothing to pay out when you leave.",
+  },
+  {
+    question: "What happens to unused PTO at year-end?",
+    answer:
+      "Policies differ: unused PTO might roll over fully, roll over up to a cap, get paid out, or be forfeited (\"use it or lose it\") where that's legally permitted. Check your employee handbook for your specific policy.",
+  },
+  {
+    question: "What is a PTO balance cap?",
+    answer:
+      "Many accrual-based policies stop adding new PTO once you hit a maximum balance, until you use some and drop back below it.",
+  },
+];
 
 export const metadata: Metadata = {
   title,
@@ -17,6 +46,7 @@ export const metadata: Metadata = {
 export default function PtoAccrualPage() {
   return (
     <Container className="py-12 sm:py-16">
+      <FaqJsonLd faqs={FAQS} />
       <article className="mx-auto max-w-2xl">
         <h1 className="text-3xl sm:text-4xl">PTO Accrual Policies</h1>
         <p className="mt-3 text-lg text-ink-600">
