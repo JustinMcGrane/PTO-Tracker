@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/ui/Container";
+import { ArticleLayout } from "@/components/marketing/ArticleLayout";
 import { ButtonLink } from "@/components/ui/Button";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
@@ -45,16 +45,15 @@ export const metadata: Metadata = {
 
 export default function PtoAccrualPage() {
   return (
-    <Container className="py-12 sm:py-16">
+    <ArticleLayout>
       <FaqJsonLd faqs={FAQS} />
-      <article className="mx-auto max-w-2xl">
-        <h1 className="text-3xl sm:text-4xl">PTO Accrual Policies</h1>
-        <p className="mt-3 text-lg text-ink-600">
-          Not every employer handles PTO the same way. Here are the policy types you&apos;re most
-          likely to run into, and what each one means for how your balance behaves.
-        </p>
+      <h1 className="text-3xl sm:text-4xl">PTO Accrual Policies</h1>
+      <p className="mt-3 text-lg text-ink-600">
+        Not every employer handles PTO the same way. Here are the policy types you&apos;re most
+        likely to run into, and what each one means for how your balance behaves.
+      </p>
 
-        <div className="mt-10 space-y-8">
+      <div className="mt-10 space-y-8">
           <section>
             <h2 className="text-xl">Accrual-based PTO</h2>
             <p className="mt-3 text-ink-600">
@@ -109,17 +108,28 @@ export default function PtoAccrualPage() {
               for it — the accrual calculator supports entering one.
             </p>
           </section>
-        </div>
+      </div>
 
-        <div className="mt-10 rounded-xl border border-ink-200 bg-ink-50 p-6 text-center">
-          <h2 className="text-lg">Project your own accrual-based balance</h2>
-          <div className="mt-4">
-            <ButtonLink href="/pto-accrual-calculator" size="sm">
-              Open the accrual calculator
-            </ButtonLink>
-          </div>
+      <div className="mt-10 rounded-xl border border-ink-200 bg-ink-50 p-6 text-center">
+        <h2 className="text-lg">Project your own accrual-based balance</h2>
+        <div className="mt-4">
+          <ButtonLink href="/pto-accrual-calculator" size="sm">
+            Open the accrual calculator
+          </ButtonLink>
         </div>
-      </article>
-    </Container>
+      </div>
+
+      <section className="mt-10">
+        <h2 className="text-xl">Frequently asked questions</h2>
+        <dl className="mt-3 divide-y divide-ink-200">
+          {FAQS.map((faq) => (
+            <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
+              <dt className="font-medium text-ink-900">{faq.question}</dt>
+              <dd className="mt-1 text-ink-600">{faq.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </ArticleLayout>
   );
 }

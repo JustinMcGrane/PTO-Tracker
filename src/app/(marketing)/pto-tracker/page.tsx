@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/Container";
-import { ButtonLink } from "@/components/ui/Button";
+import { ArticleLayout } from "@/components/marketing/ArticleLayout";
 import { Card } from "@/components/ui/Card";
+import { IconBadge } from "@/components/marketing/IconBadge";
+import { UsersIcon, ClipboardCheckIcon, SlidersIcon, HistoryIcon } from "@/components/marketing/icons";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { SEAT_PRICE } from "@/lib/plan";
 
@@ -21,21 +22,25 @@ const FEATURES = [
     title: "Every employee sees their own balance",
     description:
       "Balances update automatically based on each person's accrual rate — no more spreadsheets, no more guessing who has what.",
+    icon: UsersIcon,
   },
   {
     title: "Approve time off in one click",
     description:
       "Employees submit requests; admins see them in one place and approve or deny instantly. Approved time comes off the balance automatically.",
+    icon: ClipboardCheckIcon,
   },
   {
     title: "One policy, your whole team",
     description:
       "Set your company's accrual rate, workday length, and balance cap once — it applies to every employee you invite.",
+    icon: SlidersIcon,
   },
   {
     title: "A full activity history",
     description:
       "Every accrual, request, and adjustment is logged with a date and note, so there's always a clear record of how a balance got where it is.",
+    icon: HistoryIcon,
   },
 ];
 
@@ -63,58 +68,61 @@ const FAQS = [
 
 export default function PtoTrackerPage() {
   return (
-    <Container className="py-12 sm:py-16">
+    <ArticleLayout>
       <FaqJsonLd faqs={FAQS} />
-      <article className="mx-auto max-w-2xl">
-        <h1 className="text-3xl sm:text-4xl">Leave management, without the spreadsheet</h1>
-        <p className="mt-3 text-lg text-ink-600">
-          A calculator gives you a snapshot. Easy Time Off keeps that snapshot accurate for your
-          entire team — automatically — as PTO accrues, requests come in, and time off is taken.
+      <h1 className="text-3xl sm:text-4xl">Leave management, without the spreadsheet</h1>
+      <p className="mt-3 text-lg text-ink-600">
+        A calculator gives you a snapshot. Easy Time Off keeps that snapshot accurate for your
+        entire team — automatically — as PTO accrues, requests come in, and time off is taken.
+      </p>
+
+      <section className="mt-10">
+        <h2 className="text-xl">The problem with spreadsheets and email threads</h2>
+        <p className="mt-3 text-ink-600">
+          Most small businesses track PTO in a shared spreadsheet or by digging through old
+          emails each time someone asks how much time they have left. That works until the
+          numbers get stale — a missed accrual, an approved vacation nobody updated, or a policy
+          detail someone misremembered. Easy Time Off removes the guesswork by keeping your
+          policy, every employee&apos;s accrual, and every request in one place.
         </p>
+      </section>
 
-        <section className="mt-10">
-          <h2 className="text-xl">The problem with spreadsheets and email threads</h2>
-          <p className="mt-3 text-ink-600">
-            Most small businesses track PTO in a shared spreadsheet or by digging through old
-            emails each time someone asks how much time they have left. That works until the
-            numbers get stale — a missed accrual, an approved vacation nobody updated, or a policy
-            detail someone misremembered. Easy Time Off removes the guesswork by keeping your
-            policy, every employee&apos;s accrual, and every request in one place.
-          </p>
-        </section>
-
-        <section className="mt-10">
-          <h2 className="text-xl">What Easy Time Off does</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {FEATURES.map((feature) => (
-              <Card key={feature.title}>
-                <h3 className="text-base text-ink-900">{feature.title}</h3>
-                <p className="mt-2 text-sm text-ink-600">{feature.description}</p>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-10">
-          <h2 className="text-xl">Simple pricing</h2>
-          <p className="mt-3 text-ink-600">
-            Start with a 14-day free trial, then ${SEAT_PRICE.monthly} a month (or $
-            {SEAT_PRICE.annual} a year) per seat gets you everything: unlimited vacation
-            planning, unlimited balance projections, full history, and export. No separate free
-            tier to outgrow — just one plan.
-          </p>
-        </section>
-
-        <div className="mt-10 rounded-xl border border-ink-200 bg-ink-50 p-6 text-center">
-          <h2 className="text-lg">Start tracking your PTO</h2>
-          <p className="mt-2 text-ink-600">14-day free trial. Cancel anytime.</p>
-          <div className="mt-4">
-            <ButtonLink href="/signup" size="sm">
-              Start free trial
-            </ButtonLink>
-          </div>
+      <section className="mt-10">
+        <h2 className="text-xl">What Easy Time Off does</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {FEATURES.map((feature) => (
+            <Card key={feature.title} className="transition-shadow hover:shadow-md">
+              <IconBadge>
+                <feature.icon className="h-5 w-5" />
+              </IconBadge>
+              <h3 className="mt-3 text-base text-ink-900">{feature.title}</h3>
+              <p className="mt-2 text-sm text-ink-600">{feature.description}</p>
+            </Card>
+          ))}
         </div>
-      </article>
-    </Container>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl">Simple pricing</h2>
+        <p className="mt-3 text-ink-600">
+          Start with a 14-day free trial, then ${SEAT_PRICE.monthly} a month (or $
+          {SEAT_PRICE.annual} a year) per seat gets you everything: unlimited vacation
+          planning, unlimited balance projections, full history, and export. No separate free
+          tier to outgrow — just one plan.
+        </p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl">Frequently asked questions</h2>
+        <dl className="mt-3 divide-y divide-ink-200">
+          {FAQS.map((faq) => (
+            <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
+              <dt className="font-medium text-ink-900">{faq.question}</dt>
+              <dd className="mt-1 text-ink-600">{faq.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </ArticleLayout>
   );
 }

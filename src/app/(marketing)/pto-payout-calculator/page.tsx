@@ -63,9 +63,9 @@ export default function PayoutCalculatorPage() {
 
         <section>
           <h2 className="text-xl">Frequently asked questions</h2>
-          <dl className="mt-3 space-y-4">
+          <dl className="mt-3 divide-y divide-ink-200">
             {faqs.map((faq) => (
-              <div key={faq.question}>
+              <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
                 <dt className="font-medium text-ink-900">{faq.question}</dt>
                 <dd className="mt-1 text-ink-600">{faq.answer}</dd>
               </div>

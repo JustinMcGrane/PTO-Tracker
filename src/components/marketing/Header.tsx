@@ -16,10 +16,10 @@ const TOOL_LINKS = [
 // dashboard if they already have a session.
 export function Header() {
   return (
-    <header className="border-b border-ink-200 bg-white">
+    <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center">
-          <Image src="/logo.webp" alt="Easy Time Off" width={240} height={80} className="h-8 w-auto" priority />
+          <Image src="/logo.webp" alt="Easy Time Off" width={240} height={80} className="h-9 w-auto" priority />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
@@ -27,7 +27,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-ink-600 hover:text-ink-900"
+              className="text-sm font-medium text-ink-600 transition-colors hover:text-ink-900"
             >
               {link.label}
             </Link>
@@ -35,7 +35,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/login" className="text-sm font-medium text-ink-600 hover:text-ink-900">
+          <Link
+            href="/login"
+            className="text-sm font-medium text-ink-600 transition-colors hover:text-ink-900"
+          >
             Log in
           </Link>
           <ButtonLink href="/signup" size="sm">

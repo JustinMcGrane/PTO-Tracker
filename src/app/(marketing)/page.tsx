@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { IconBadge } from "@/components/marketing/IconBadge";
+import { CalculatorIcon, CheckIcon, ClipboardCheckIcon } from "@/components/marketing/icons";
 import { SoftwareAppJsonLd } from "@/components/seo/SoftwareAppJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { SEAT_PRICE } from "@/lib/plan";
@@ -63,9 +65,16 @@ export default function HomePage() {
     <>
       <SoftwareAppJsonLd />
       <FaqJsonLd faqs={FAQS} />
-      <section className="border-b border-ink-200 bg-gradient-to-b from-brand-50/60 to-white">
-        <Container className="py-20 text-center sm:py-28">
-          <h1 className="mx-auto max-w-2xl text-4xl sm:text-5xl">
+      <section className="relative overflow-hidden border-b border-ink-200 bg-gradient-to-b from-brand-50/60 to-white">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-32 left-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-brand-200/40 blur-3xl"
+        />
+        <Container className="relative py-20 text-center sm:py-28">
+          <span className="inline-flex items-center rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold tracking-wide text-brand-700 uppercase">
+            Leave management for small teams
+          </span>
+          <h1 className="mx-auto mt-5 max-w-2xl text-4xl sm:text-6xl">
             Know exactly how much PTO every employee has.
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-ink-600">
@@ -80,6 +89,9 @@ export default function HomePage() {
               Calculate PTO
             </ButtonLink>
           </div>
+          <p className="mt-5 text-sm text-ink-500">
+            14-day free trial · ${SEAT_PRICE.monthly}/seat/mo after · Cancel anytime
+          </p>
         </Container>
       </section>
 
@@ -96,8 +108,11 @@ export default function HomePage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
             {TOOLS.map((tool) => (
               <Link key={tool.href} href={tool.href}>
-                <Card className="h-full transition-shadow hover:shadow-md">
-                  <h3 className="text-lg text-ink-900">{tool.title}</h3>
+                <Card className="h-full transition-all hover:-translate-y-0.5 hover:shadow-md">
+                  <IconBadge>
+                    <CalculatorIcon className="h-5 w-5" />
+                  </IconBadge>
+                  <h3 className="mt-3 text-lg text-ink-900">{tool.title}</h3>
                   <p className="mt-2 text-sm text-ink-600">{tool.description}</p>
                   <span className="mt-4 inline-block text-sm font-medium text-brand-700">
                     Open calculator →
@@ -119,17 +134,23 @@ export default function HomePage() {
               spreadsheet math, ever.
             </p>
             <ul className="mt-6 space-y-3 text-ink-700">
-              <li className="flex gap-2">
-                <span className="text-brand-600">✓</span> Invite employees with a shareable link, no
-                setup per person
+              <li className="flex items-start gap-3">
+                <IconBadge size="sm" className="mt-0.5">
+                  <CheckIcon className="h-3.5 w-3.5" />
+                </IconBadge>
+                Invite employees with a shareable link, no setup per person
               </li>
-              <li className="flex gap-2">
-                <span className="text-brand-600">✓</span> Review and approve time-off requests from
-                one place
+              <li className="flex items-start gap-3">
+                <IconBadge size="sm" className="mt-0.5">
+                  <CheckIcon className="h-3.5 w-3.5" />
+                </IconBadge>
+                Review and approve time-off requests from one place
               </li>
-              <li className="flex gap-2">
-                <span className="text-brand-600">✓</span> Every employee sees their own accurate,
-                always-current balance
+              <li className="flex items-start gap-3">
+                <IconBadge size="sm" className="mt-0.5">
+                  <CheckIcon className="h-3.5 w-3.5" />
+                </IconBadge>
+                Every employee sees their own accurate, always-current balance
               </li>
             </ul>
             <div className="mt-8">
@@ -140,8 +161,13 @@ export default function HomePage() {
             </div>
           </div>
 
-          <Card className="bg-white">
-            <p className="text-sm font-medium text-ink-500">Team roster</p>
+          <Card className="bg-white shadow-lg shadow-ink-900/5">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-ink-200" />
+              <span className="h-2.5 w-2.5 rounded-full bg-ink-200" />
+              <span className="h-2.5 w-2.5 rounded-full bg-ink-200" />
+            </div>
+            <p className="mt-4 text-sm font-medium text-ink-500">Team roster</p>
             <div className="mt-3 divide-y divide-ink-100 text-sm">
               <div className="flex items-center justify-between py-2">
                 <span className="text-ink-700">jordan@acme.co</span>
@@ -156,9 +182,14 @@ export default function HomePage() {
                 <span className="font-medium text-ink-900">103.2 hrs</span>
               </div>
             </div>
-            <div className="mt-4 rounded-lg bg-brand-50 p-3 text-sm">
-              <p className="font-medium text-brand-900">1 pending request</p>
-              <p className="text-brand-700">Sam · Dec 22–29 · 40 hrs</p>
+            <div className="mt-4 flex items-start gap-3 rounded-lg bg-brand-50 p-3 text-sm">
+              <IconBadge size="sm" className="mt-0.5 bg-white">
+                <ClipboardCheckIcon className="h-3.5 w-3.5" />
+              </IconBadge>
+              <div>
+                <p className="font-medium text-brand-900">1 pending request</p>
+                <p className="text-brand-700">Sam · Dec 22–29 · 40 hrs</p>
+              </div>
             </div>
           </Card>
         </Container>
@@ -167,9 +198,9 @@ export default function HomePage() {
       <section className="border-t border-ink-200 py-16 sm:py-20">
         <Container>
           <h2 className="text-center text-2xl sm:text-3xl">Frequently asked questions</h2>
-          <div className="mx-auto mt-10 max-w-2xl space-y-8">
+          <div className="mx-auto mt-10 max-w-2xl divide-y divide-ink-200">
             {FAQS.map((faq) => (
-              <div key={faq.question}>
+              <div key={faq.question} className="py-6 first:pt-0 last:pb-0">
                 <h3 className="text-lg text-ink-900">{faq.question}</h3>
                 <p className="mt-2 text-ink-600">{faq.answer}</p>
               </div>
