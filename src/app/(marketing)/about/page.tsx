@@ -29,8 +29,8 @@ export default function AboutPage() {
             Most small teams start tracking PTO in a spreadsheet. It works at first, but it
             quickly breaks down: someone forgets to update a balance, a manager approves a
             vacation nobody else sees, and by the time payroll or an employee asks &quot;how much
-            time off do I actually have?&quot;, nobody is confident in the answer. We built PTO
-            Tracker to be the smallest possible tool that fixes that — automatic accrual, a clear
+            time off do I actually have?&quot;, nobody is confident in the answer. We built Easy
+            Time Off to be the smallest possible tool that fixes that — automatic accrual, a clear
             approval workflow, and a balance every employee can trust, without the complexity or
             cost of a full HR platform.
           </p>

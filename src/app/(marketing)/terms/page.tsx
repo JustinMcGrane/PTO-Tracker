@@ -24,8 +24,8 @@ export default function TermsPage() {
           <p className="mt-3 text-ink-600">
             By creating an account, you agree to use Easy Time Off only for legitimate PTO and
             leave-management purposes within your organization. You&apos;re responsible for the
-            accuracy of the policies, balances, and requests your organization enters — PTO
-            Tracker calculates and tracks balances based on the inputs you provide, but does not
+            accuracy of the policies, balances, and requests your organization enters — Easy
+            Time Off calculates and tracks balances based on the inputs you provide, but does not
             verify them against your actual employment records or local labor law.
           </p>
         </section>
