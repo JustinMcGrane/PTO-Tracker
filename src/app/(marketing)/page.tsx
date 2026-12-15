@@ -102,9 +102,10 @@ export default function HomePage() {
               </li>
             </ul>
             <div className="mt-8">
-              <ButtonLink href="/signup">
-                Get started — ${SEAT_PRICE.monthly}/seat/mo
-              </ButtonLink>
+              <ButtonLink href="/signup">Start your free 14-day trial</ButtonLink>
+              <p className="mt-2 text-sm text-ink-500">
+                ${SEAT_PRICE.monthly}/seat/mo after your trial. Cancel anytime.
+              </p>
             </div>
           </div>
 

@@ -23,15 +23,18 @@ export default async function BillingPage() {
     getDefaultPolicy(membership.organizationId),
   ]);
   const subscribed = hasActiveSubscription(subscription);
+  const trialing = subscription?.status === "TRIALING";
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl">Subscription</h1>
         <p className="mt-1 text-ink-600">
-          {subscribed
-            ? "You're subscribed — thanks for using PTO Tracker."
-            : `$${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year, billed per employee.`}
+          {trialing
+            ? "You're on a free trial — thanks for trying PTO Tracker."
+            : subscribed
+              ? "You're subscribed — thanks for using PTO Tracker."
+              : `Start with a 14-day free trial, then $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year, billed per employee.`}
         </p>
       </div>
 
@@ -39,7 +42,13 @@ export default async function BillingPage() {
         <Card>
           <h2 className="text-lg text-ink-900">Your subscription</h2>
           <p className="mt-1 text-sm text-ink-600">{subscription?.seatCount ?? 1} seat(s)</p>
-          {subscription?.currentPeriodEnd && (
+          {trialing && subscription?.currentPeriodEnd && (
+            <p className="mt-1 text-sm text-brand-700">
+              Free trial ends {formatDate(subscription.currentPeriodEnd)} — you&apos;ll then be
+              charged automatically unless you cancel.
+            </p>
+          )}
+          {!trialing && subscription?.currentPeriodEnd && (
             <p className="mt-1 text-sm text-ink-600">
               {subscription.cancelAtPeriodEnd ? "Ends" : "Renews"} on{" "}
               {formatDate(subscription.currentPeriodEnd)}
@@ -68,7 +77,7 @@ export default async function BillingPage() {
             </p>
             <form action={startCheckout.bind(null, "monthly")} className="mt-4">
               <Button type="submit" className="w-full">
-                Subscribe monthly
+                Start free trial
               </Button>
             </form>
           </Card>
@@ -80,11 +89,17 @@ export default async function BillingPage() {
             </p>
             <form action={startCheckout.bind(null, "annual")} className="mt-4">
               <Button type="submit" className="w-full">
-                Subscribe annually
+                Start free trial
               </Button>
             </form>
           </Card>
         </div>
+      )}
+      {!subscribed && (
+        <p className="text-center text-sm text-ink-500">
+          14-day free trial, card required. Cancel anytime before it ends and you won&apos;t be
+          charged.
+        </p>
       )}
 
       <Card>

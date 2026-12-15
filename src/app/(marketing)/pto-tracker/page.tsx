@@ -74,18 +74,19 @@ export default function PtoTrackerPage() {
         <section className="mt-10">
           <h2 className="text-xl">Simple pricing</h2>
           <p className="mt-3 text-ink-600">
-            ${SEAT_PRICE.monthly} a month (or ${SEAT_PRICE.annual} a year) gets you everything:
-            unlimited vacation planning, unlimited balance projections, full history, and export.
-            No separate free tier to outgrow — just one plan.
+            Start with a 14-day free trial, then ${SEAT_PRICE.monthly} a month (or $
+            {SEAT_PRICE.annual} a year) per seat gets you everything: unlimited vacation
+            planning, unlimited balance projections, full history, and export. No separate free
+            tier to outgrow — just one plan.
           </p>
         </section>
 
         <div className="mt-10 rounded-xl border border-ink-200 bg-ink-50 p-6 text-center">
           <h2 className="text-lg">Start tracking your PTO</h2>
-          <p className="mt-2 text-ink-600">Cancel anytime.</p>
+          <p className="mt-2 text-ink-600">14-day free trial. Cancel anytime.</p>
           <div className="mt-4">
             <ButtonLink href="/signup" size="sm">
-              Subscribe — ${SEAT_PRICE.monthly}/mo
+              Start free trial
             </ButtonLink>
           </div>
         </div>

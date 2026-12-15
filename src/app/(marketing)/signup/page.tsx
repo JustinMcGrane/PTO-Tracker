@@ -29,7 +29,7 @@ export default async function SignupPage({
         <p className="mb-6 text-center text-sm text-ink-600">
           {next
             ? "Create your account to accept the invite and see your PTO balance."
-            : `$${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year. Cancel anytime.`}
+            : `14-day free trial, then $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year. Cancel anytime.`}
         </p>
         <Card>
           <SignupForm next={next} />

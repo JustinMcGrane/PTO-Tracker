@@ -17,7 +17,7 @@ export function SignupForm({ next }: { next?: string }) {
         Check your email for a confirmation link.{" "}
         {isInvite
           ? "Once you confirm, you'll join your team automatically."
-          : "Once you confirm, you'll continue straight to payment to activate your account."}
+          : "Once you confirm, you'll continue to start your 14-day free trial."}
       </p>
     );
   }
@@ -38,7 +38,7 @@ export function SignupForm({ next }: { next?: string }) {
       {state.error && <p className="mb-4 text-sm text-red-600">{state.error}</p>}
 
       <Button type="submit" className="w-full" disabled={isPending}>
-        {isPending ? "Creating account…" : isInvite ? "Create account & join team" : "Create account & continue to payment"}
+        {isPending ? "Creating account…" : isInvite ? "Create account & join team" : "Create account & start free trial"}
       </Button>
     </form>
   );

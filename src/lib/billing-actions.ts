@@ -9,7 +9,9 @@ import { track } from "@/lib/analytics";
 
 /** Starts a per-seat subscription for the current user's organization,
  * quantity = current member count (at least 1, covering the owner's own
- * seat). There's no free tier — payment is required to use the org at all. */
+ * seat). A card is required to start, but the subscription includes a
+ * 14-day free trial before the first charge — cancel anytime during the
+ * trial to avoid being billed. */
 export async function startCheckout(plan: "monthly" | "annual") {
   const user = await requireUser();
   const membership = await getMembership(user.id);
@@ -38,6 +40,7 @@ export async function startCheckout(plan: "monthly" | "annual") {
     mode: "subscription",
     customer: customerId,
     line_items: [{ price: STRIPE_PRICE_IDS[plan], quantity: Math.max(memberCount, 1) }],
+    subscription_data: { trial_period_days: 14 },
     success_url: `${siteUrl}/dashboard/billing?checkout=success`,
     cancel_url: `${siteUrl}/dashboard/billing?checkout=cancelled`,
     client_reference_id: organizationId,
