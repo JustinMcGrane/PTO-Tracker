@@ -75,8 +75,8 @@ export default function PtoTrackerPage() {
           <h2 className="text-xl">Simple pricing</h2>
           <p className="mt-3 text-ink-600">
             ${PREMIUM_PRICE.monthly} a month (or ${PREMIUM_PRICE.annual} a year) gets you everything:
-            unlimited vacation planning, multiple PTO categories like sick and personal time, full
-            history, and export. No separate free tier to outgrow — just one plan.
+            unlimited vacation planning, unlimited balance projections, full history, and export.
+            No separate free tier to outgrow — just one plan.
           </p>
         </section>
 

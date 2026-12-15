@@ -9,9 +9,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 const FEATURES = [
   "Unlimited vacation planning",
   "Unlimited PTO projections",
-  "Multiple PTO buckets (vacation, sick, personal, floating holiday)",
   "Full PTO history and CSV export",
-  "Advanced year-end projections",
 ];
 
 export default async function BillingPage() {

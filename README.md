@@ -1,6 +1,8 @@
 # PTO Tracker
 
-A B2C SaaS app that helps individual employees calculate, track, and plan their paid time off (PTO). Free public calculators drive SEO traffic; a single paid subscription ($5/mo or $40/yr) unlocks PTO tracking, vacation planning, multiple PTO buckets, and full history/export. There is no free tier for the tracking app — signup goes straight to checkout.
+A B2C SaaS app that helps individual employees calculate, track, and plan their paid time off (PTO). Free public calculators drive SEO traffic; a single paid subscription ($5/mo or $40/yr) unlocks PTO tracking, vacation planning, and full history/export. There is no free tier for the tracking app — signup goes straight to checkout.
+
+The database schema supports multiple PTO buckets per policy (vacation, sick, personal, floating holiday, custom), but the current UI only manages the single default "Vacation" bucket — adding a bucket-management UI is still open work, see "Notes on the calculation model" below.
 
 This is a consumer productivity tool, not an employer/HR platform — there are no employee management, approval workflows, or payroll features.
 
