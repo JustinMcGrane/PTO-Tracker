@@ -1,7 +1,13 @@
-// Prisma schema for PTO Tracker
+// Prisma schema for PTO Tracker (B2B leave-management platform)
 // All PTO amounts are stored as integer minutes to avoid floating-point
 // rounding issues. Convert to hours/days only at the presentation layer
 // (see src/lib/pto/format.ts).
+//
+// Shape: an Organization (the paying customer) has Members (its employees,
+// each with a role). An Organization defines one or more PtoPolicies (named
+// leave categories with accrual rules); each Member gets their own PtoBucket
+// per policy, holding their individual balance. Time off is requested via
+// TimeOffRequest and approved/denied by an admin/owner.
 
 generator client {
   provider = "prisma-client-js"
@@ -36,11 +42,6 @@ enum TransactionType {
   ADJUSTMENT
 }
 
-enum PlanTier {
-  FREE
-  PREMIUM
-}
-
 enum SubscriptionStatus {
   ACTIVE
   TRIALING
@@ -50,6 +51,25 @@ enum SubscriptionStatus {
   UNPAID
 }
 
+enum OrgRole {
+  OWNER
+  ADMIN
+  EMPLOYEE
+}
+
+enum InviteStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  DENIED
+  CANCELLED
+}
+
 /// Mirrors the Supabase auth user. The id matches auth.users.id.
 model User {
   id        String   @id
@@ -57,52 +77,103 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  memberships OrganizationMember[]
+}
+
+/// The paying customer account — a company/team.
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members      OrganizationMember[]
+  invites      Invite[]
   policies     PtoPolicy[]
-  vacations    PlannedVacation[]
   subscription Subscription?
 }
 
-/// A user's overall PTO policy/employer plan. Only one per user in the MVP UI.
-model PtoPolicy {
-  id                  String   @id @default(cuid())
-  userId              String
-  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  name                String   @default("My PTO Policy")
-  employmentStartDate DateTime?
-  hoursPerDayMinutes  Int      @default(480)
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+/// A user's membership in an organization. A user can belong to more than
+/// one organization structurally, though the MVP UI assumes one.
+model OrganizationMember {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role           OrgRole      @default(EMPLOYEE)
+  createdAt      DateTime     @default(now())
 
-  buckets PtoBucket[]
+  buckets           PtoBucket[]
+  requests          TimeOffRequest[] @relation("RequestedBy")
+  reviewedRequests  TimeOffRequest[] @relation("ReviewedBy")
 
+  @@unique([organizationId, userId])
+  @@index([organizationId])
   @@index([userId])
 }
 
-/// A single PTO category (vacation, sick, personal, etc.) with its own
-/// accrual configuration and balance. Every policy gets a default
-/// "Vacation" bucket; premium accounts may add more.
-model PtoBucket {
-  id                     String           @id @default(cuid())
-  policyId               String
-  policy                 PtoPolicy        @relation(fields: [policyId], references: [id], onDelete: Cascade)
-  type                   PtoBucketType    @default(VACATION)
-  name                   String           @default("Vacation")
-  isDefault              Boolean          @default(true)
-  startingBalanceMinutes Int              @default(0)
-  balanceAsOfDate        DateTime         @default(now())
-  accrualAmountMinutes   Int              @default(0)
-  accrualFrequency       AccrualFrequency @default(BIWEEKLY)
+/// A pending invitation for someone to join an organization, sent before
+/// they necessarily have an account.
+model Invite {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  email          String
+  role           OrgRole      @default(EMPLOYEE)
+  token          String       @unique
+  status         InviteStatus @default(PENDING)
+  createdAt      DateTime     @default(now())
+  expiresAt      DateTime?
+
+  @@index([organizationId])
+  @@index([email])
+}
+
+/// A named leave category (e.g. "Vacation", "Sick Leave") with its own
+/// accrual rules, defined at the organization level. Every organization
+/// gets a default "Vacation" policy; admins may add more.
+model PtoPolicy {
+  id                   String           @id @default(cuid())
+  organizationId       String
+  organization         Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  type                 PtoBucketType    @default(VACATION)
+  name                 String           @default("Vacation")
+  isDefault            Boolean          @default(true)
+  hoursPerDayMinutes   Int              @default(480)
+  accrualAmountMinutes Int              @default(0)
+  accrualFrequency     AccrualFrequency @default(BIWEEKLY)
   /// Only meaningful when accrualFrequency is PER_HOUR_WORKED.
-  hoursWorkedPerWeek     Int              @default(40)
-  maxBalanceMinutes      Int?
+  hoursWorkedPerWeek   Int              @default(40)
+  maxBalanceMinutes    Int?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+
+  buckets PtoBucket[]
+
+  @@index([organizationId])
+}
+
+/// One employee's individual balance against one policy.
+model PtoBucket {
+  id                     String             @id @default(cuid())
+  policyId               String
+  policy                 PtoPolicy          @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  memberId               String
+  member                 OrganizationMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  startingBalanceMinutes Int                @default(0)
+  balanceAsOfDate        DateTime           @default(now())
+  employmentStartDate    DateTime?
   nextAccrualDate        DateTime?
-  createdAt              DateTime         @default(now())
-  updatedAt              DateTime         @updatedAt
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
 
   transactions PtoTransaction[]
-  vacations    PlannedVacation[]
+  requests     TimeOffRequest[]
 
+  @@unique([policyId, memberId])
   @@index([policyId])
+  @@index([memberId])
 }
 
 /// A manually recorded ledger entry (earned, used, or adjustment).
@@ -121,34 +192,46 @@ model PtoTransaction {
   @@index([bucketId, occurredOn])
 }
 
-/// A planned future vacation used to project balance impact.
-model PlannedVacation {
-  id                   String    @id @default(cuid())
-  userId               String
-  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+/// A request for time off, submitted by an employee and approved or denied
+/// by an admin/owner. organizationId is denormalized from bucket->policy
+/// to keep org-wide admin queries (e.g. "all pending requests") a single
+/// indexed lookup instead of a multi-table join.
+model TimeOffRequest {
+  id                   String             @id @default(cuid())
+  organizationId       String
   bucketId             String
-  bucket               PtoBucket @relation(fields: [bucketId], references: [id], onDelete: Cascade)
+  bucket               PtoBucket          @relation(fields: [bucketId], references: [id], onDelete: Cascade)
+  memberId             String
+  member               OrganizationMember @relation("RequestedBy", fields: [memberId], references: [id], onDelete: Cascade)
   name                 String
   startDate            DateTime
   endDate              DateTime
   hoursRequiredMinutes Int
-  createdAt            DateTime  @default(now())
-  updatedAt            DateTime  @updatedAt
+  status               RequestStatus      @default(PENDING)
+  note                 String?
+  reviewedByMemberId   String?
+  reviewedByMember     OrganizationMember? @relation("ReviewedBy", fields: [reviewedByMemberId], references: [id], onDelete: SetNull)
+  reviewedAt           DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
 
-  @@index([userId])
+  @@index([organizationId])
+  @@index([organizationId, status])
   @@index([bucketId])
+  @@index([memberId])
 }
 
-/// Stripe subscription state for a user's Premium plan.
+/// Stripe per-seat subscription state for an organization.
 model Subscription {
   id                   String             @id @default(cuid())
-  userId               String             @unique
-  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  tier                 PlanTier           @default(FREE)
+  organizationId       String             @unique
+  organization         Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   status               SubscriptionStatus @default(ACTIVE)
   stripeCustomerId     String?            @unique
   stripeSubscriptionId String?            @unique
   stripePriceId        String?
+  /// Mirrors the Stripe subscription item quantity (one per active seat).
+  seatCount            Int                @default(1)
   currentPeriodEnd     DateTime?
   cancelAtPeriodEnd    Boolean            @default(false)
   createdAt            DateTime           @default(now())
