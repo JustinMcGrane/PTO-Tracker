@@ -1,116 +1,238 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { requireActiveSubscription } from "@/lib/auth";
+import { requireActiveSubscription, requireAdminMembership, requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { hoursToMinutes, projectBalanceMinutes } from "@/lib/pto/calculations";
-import { bucketToAccrualConfig, getDefaultBucket, getPrimaryPolicy } from "@/lib/pto/queries";
+import {
+  bucketToAccrualConfig,
+  getDefaultPolicy,
+  getMembership,
+  getOrCreateBucket,
+  requireDefaultPolicyAndBucket,
+  requireMembership,
+} from "@/lib/pto/queries";
+import { adjustSeatCount } from "@/lib/billing-actions";
 import { track } from "@/lib/analytics";
 
 export type ActionState = { error: string | null; success?: boolean };
 
-const policySchema = z.object({
-  name: z.string().trim().min(1, "Give your policy a name.").max(100),
+const orgSchema = z.object({
+  organizationName: z.string().trim().min(1, "Give your company a name.").max(100),
   hoursPerDay: z.coerce.number().min(1).max(24),
-  employmentStartDate: z.string().optional().nullable(),
-  startingBalanceHours: z.coerce.number().min(0),
   annualAccrualHours: z.coerce.number().min(0),
   accrualFrequency: z.enum(["WEEKLY", "BIWEEKLY", "SEMIMONTHLY", "MONTHLY", "ANNUALLY", "PER_HOUR_WORKED"]),
   hoursWorkedPerWeek: z.coerce.number().min(1).max(80).default(40),
   maxBalanceHours: z.string().optional(),
-  nextAccrualDate: z.string().optional().nullable(),
 });
 
-/** Creates the user's PTO policy and default Vacation bucket, or updates
- * them if they already exist (there's only ever one policy in the MVP UI). */
-export async function savePolicy(_prevState: ActionState, formData: FormData): Promise<ActionState> {
-  const user = await requireActiveSubscription();
+/** Creates the organization, the owner's membership, and the default
+ * Vacation policy. Only runs once per user — onboarding redirects away if
+ * a membership already exists. */
+export async function createOrganization(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const user = await requireUser();
+
+  const existing = await getMembership(user.id);
+  if (existing) return { error: "You're already part of an organization." };
+
+  const parsed = orgSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
+  }
+  const data = parsed.data;
+  const maxBalanceMinutes = data.maxBalanceHours ? hoursToMinutes(Number(data.maxBalanceHours)) : null;
+
+  await prisma.organization.create({
+    data: {
+      name: data.organizationName,
+      members: {
+        create: { userId: user.id, role: "OWNER" },
+      },
+      policies: {
+        create: {
+          type: "VACATION",
+          name: "Vacation",
+          isDefault: true,
+          hoursPerDayMinutes: hoursToMinutes(data.hoursPerDay),
+          accrualAmountMinutes: hoursToMinutes(data.annualAccrualHours),
+          accrualFrequency: data.accrualFrequency,
+          hoursWorkedPerWeek: Math.round(data.hoursWorkedPerWeek),
+          maxBalanceMinutes,
+        },
+      },
+    },
+  });
+
+  revalidatePath("/dashboard");
+  return { error: null, success: true };
+}
+
+const policySchema = orgSchema.omit({ organizationName: true });
+
+/** Updates the org's default policy rules. Admin/owner only. */
+export async function updatePolicy(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const { membership } = await requireAdminMembership();
 
   const parsed = policySchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
   }
   const data = parsed.data;
-
-  const existing = await getPrimaryPolicy(user.id);
-  const hoursPerDayMinutes = hoursToMinutes(data.hoursPerDay);
   const maxBalanceMinutes = data.maxBalanceHours ? hoursToMinutes(Number(data.maxBalanceHours)) : null;
-  const nextAccrualDate = data.nextAccrualDate ? new Date(`${data.nextAccrualDate}T00:00:00.000Z`) : null;
+
+  const policy = await getDefaultPolicy(membership.organizationId);
+  if (!policy) return { error: "No policy found." };
+
+  await prisma.ptoPolicy.update({
+    where: { id: policy.id },
+    data: {
+      hoursPerDayMinutes: hoursToMinutes(data.hoursPerDay),
+      accrualAmountMinutes: hoursToMinutes(data.annualAccrualHours),
+      accrualFrequency: data.accrualFrequency,
+      hoursWorkedPerWeek: Math.round(data.hoursWorkedPerWeek),
+      maxBalanceMinutes,
+    },
+  });
+
+  revalidatePath("/dashboard");
+  revalidatePath("/dashboard/settings");
+  return { error: null, success: true };
+}
+
+const inviteSchema = z.object({
+  email: z.string().trim().email("Enter a valid email address."),
+  role: z.enum(["ADMIN", "EMPLOYEE"]),
+});
+
+export async function createInvite(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const { membership } = await requireAdminMembership();
+
+  const parsed = inviteSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
+  }
+
+  await prisma.invite.create({
+    data: {
+      organizationId: membership.organizationId,
+      email: parsed.data.email,
+      role: parsed.data.role,
+      token: randomBytes(24).toString("base64url"),
+    },
+  });
+
+  revalidatePath("/dashboard/team");
+  return { error: null, success: true };
+}
+
+export async function revokeInvite(inviteId: string) {
+  const { membership } = await requireAdminMembership();
+  await prisma.invite.updateMany({
+    where: { id: inviteId, organizationId: membership.organizationId, status: "PENDING" },
+    data: { status: "REVOKED" },
+  });
+  revalidatePath("/dashboard/team");
+}
+
+/** Joins the current user to the organization behind an invite token,
+ * creating their membership and a bucket for every existing policy, and
+ * bumps the org's Stripe seat count by one. */
+export async function acceptInvite(token: string): Promise<{ error: string | null }> {
+  const user = await requireUser();
+
+  const invite = await prisma.invite.findUnique({ where: { token } });
+  if (!invite || invite.status !== "PENDING") {
+    return { error: "This invite link is no longer valid." };
+  }
+
+  const alreadyMember = await prisma.organizationMember.findUnique({
+    where: { organizationId_userId: { organizationId: invite.organizationId, userId: user.id } },
+  });
+  if (alreadyMember) {
+    return { error: null };
+  }
+
+  const member = await prisma.organizationMember.create({
+    data: { organizationId: invite.organizationId, userId: user.id, role: invite.role },
+  });
+
+  const policies = await prisma.ptoPolicy.findMany({ where: { organizationId: invite.organizationId } });
+  for (const policy of policies) {
+    await getOrCreateBucket(policy.id, member.id);
+  }
+
+  await prisma.invite.update({ where: { id: invite.id }, data: { status: "ACCEPTED" } });
+  await adjustSeatCount(invite.organizationId, 1);
+
+  revalidatePath("/dashboard");
+  return { error: null };
+}
+
+const myBucketSchema = z.object({
+  startingBalanceHours: z.coerce.number().min(0),
+  employmentStartDate: z.string().optional().nullable(),
+});
+
+/** Lets a member set their own starting balance and employment start
+ * date — personal info the org-wide policy doesn't carry. */
+export async function updateMyBucket(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const user = await requireActiveSubscription();
+  const membership = await requireMembership(user.id);
+  const { bucket } = await requireDefaultPolicyAndBucket(membership);
+
+  const parsed = myBucketSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
+  }
+  const data = parsed.data;
   const employmentStartDate = data.employmentStartDate
     ? new Date(`${data.employmentStartDate}T00:00:00.000Z`)
     : null;
 
-  const bucketFields = {
-    startingBalanceMinutes: hoursToMinutes(data.startingBalanceHours),
-    balanceAsOfDate: new Date(),
-    accrualAmountMinutes: hoursToMinutes(data.annualAccrualHours),
-    accrualFrequency: data.accrualFrequency,
-    hoursWorkedPerWeek: Math.round(data.hoursWorkedPerWeek),
-    maxBalanceMinutes,
-    nextAccrualDate,
-  };
-
-  if (existing) {
-    await prisma.ptoPolicy.update({
-      where: { id: existing.id },
-      data: { name: data.name, hoursPerDayMinutes, employmentStartDate },
-    });
-    const defaultBucket = getDefaultBucket(existing);
-    if (defaultBucket) {
-      await prisma.ptoBucket.update({ where: { id: defaultBucket.id }, data: bucketFields });
-    } else {
-      await prisma.ptoBucket.create({
-        data: { policyId: existing.id, type: "VACATION", name: "Vacation", isDefault: true, ...bucketFields },
-      });
-    }
-  } else {
-    await prisma.ptoPolicy.create({
-      data: {
-        userId: user.id,
-        name: data.name,
-        hoursPerDayMinutes,
-        employmentStartDate,
-        buckets: {
-          create: { type: "VACATION", name: "Vacation", isDefault: true, ...bucketFields },
-        },
-      },
-    });
-  }
+  await prisma.ptoBucket.update({
+    where: { id: bucket.id },
+    data: {
+      startingBalanceMinutes: hoursToMinutes(data.startingBalanceHours),
+      balanceAsOfDate: new Date(),
+      employmentStartDate,
+    },
+  });
 
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/settings");
   return { error: null, success: true };
 }
 
-const vacationSchema = z
+const requestSchema = z
   .object({
-    name: z.string().trim().min(1, "Give your trip a name.").max(100),
+    name: z.string().trim().min(1, "Give your request a name.").max(100),
     startDate: z.string().min(1, "Start date is required."),
     endDate: z.string().min(1, "End date is required."),
-    hoursRequired: z.coerce.number().min(0.5, "Enter how many PTO hours the trip needs."),
+    hoursRequired: z.coerce.number().min(0.5, "Enter how many PTO hours the request needs."),
   })
   .refine((data) => data.endDate >= data.startDate, {
     message: "End date must be on or after the start date.",
     path: ["endDate"],
   });
 
-export async function createVacation(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+export async function createTimeOffRequest(_prevState: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireActiveSubscription();
+  const membership = await requireMembership(user.id);
+  const { bucket } = await requireDefaultPolicyAndBucket(membership);
 
-  const policy = await getPrimaryPolicy(user.id);
-  const bucket = getDefaultBucket(policy);
-  if (!bucket) return { error: "Set up your PTO policy first." };
-
-  const parsed = vacationSchema.safeParse(Object.fromEntries(formData));
+  const parsed = requestSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
   }
   const data = parsed.data;
 
-  await prisma.plannedVacation.create({
+  await prisma.timeOffRequest.create({
     data: {
-      userId: user.id,
+      organizationId: membership.organizationId,
       bucketId: bucket.id,
+      memberId: membership.id,
       name: data.name,
       startDate: new Date(`${data.startDate}T00:00:00.000Z`),
       endDate: new Date(`${data.endDate}T00:00:00.000Z`),
@@ -119,16 +241,32 @@ export async function createVacation(_prevState: ActionState, formData: FormData
   });
 
   track({ name: "vacation_created", hoursRequired: data.hoursRequired });
-  revalidatePath("/dashboard/vacations");
+  revalidatePath("/dashboard/requests");
   revalidatePath("/dashboard");
   return { error: null, success: true };
 }
 
-export async function deleteVacation(vacationId: string) {
+export async function cancelTimeOffRequest(requestId: string) {
   const user = await requireActiveSubscription();
-  await prisma.plannedVacation.deleteMany({ where: { id: vacationId, userId: user.id } });
-  revalidatePath("/dashboard/vacations");
+  const membership = await requireMembership(user.id);
+  await prisma.timeOffRequest.updateMany({
+    where: { id: requestId, memberId: membership.id, status: "PENDING" },
+    data: { status: "CANCELLED" },
+  });
+  revalidatePath("/dashboard/requests");
   revalidatePath("/dashboard");
+}
+
+export async function reviewTimeOffRequest(requestId: string, decision: "APPROVED" | "DENIED") {
+  const { membership } = await requireAdminMembership();
+
+  await prisma.timeOffRequest.updateMany({
+    where: { id: requestId, organizationId: membership.organizationId, status: "PENDING" },
+    data: { status: decision, reviewedByMemberId: membership.id, reviewedAt: new Date() },
+  });
+
+  revalidatePath("/dashboard/team");
+  revalidatePath("/dashboard/requests");
 }
 
 const transactionSchema = z.object({
@@ -141,10 +279,8 @@ const transactionSchema = z.object({
 
 export async function createTransaction(_prevState: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireActiveSubscription();
-
-  const policy = await getPrimaryPolicy(user.id);
-  const bucket = getDefaultBucket(policy);
-  if (!bucket || !policy) return { error: "Set up your PTO policy first." };
+  const membership = await requireMembership(user.id);
+  const { policy, bucket } = await requireDefaultPolicyAndBucket(membership);
 
   const parsed = transactionSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
@@ -169,7 +305,7 @@ export async function createTransaction(_prevState: ActionState, formData: FormD
   // Rebase the bucket's baseline so the computed balance reflects this
   // entry going forward, keeping the accrual formula the single source of
   // truth for projections.
-  const config = bucketToAccrualConfig(bucket, policy.hoursPerDayMinutes);
+  const config = bucketToAccrualConfig(bucket, policy);
   const now = new Date();
   const newBalance = projectBalanceMinutes(config, now) + signedMinutes;
 

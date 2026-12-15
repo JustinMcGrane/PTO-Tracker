@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { savePolicy, type ActionState } from "@/app/dashboard/actions";
+import { createOrganization, updatePolicy, type ActionState } from "@/app/dashboard/actions";
 import { ACCRUAL_FREQUENCY_LABELS } from "@/lib/pto/types";
 import type { AccrualFrequency } from "@/lib/pto/types";
 import { Button } from "@/components/ui/Button";
@@ -10,40 +10,40 @@ import { FieldGroup, HelpText, Input, Label, Select } from "@/components/ui/Fiel
 
 const initialState: ActionState = { error: null };
 
-export interface PolicyFormDefaults {
-  name: string;
+export interface OrgFormDefaults {
+  organizationName?: string;
   hoursPerDay: number;
-  employmentStartDate: string;
-  startingBalanceHours: number;
   annualAccrualHours: number;
   accrualFrequency: AccrualFrequency;
   hoursWorkedPerWeek: number;
   maxBalanceHours: string;
-  nextAccrualDate: string;
 }
 
-const EMPTY_DEFAULTS: PolicyFormDefaults = {
-  name: "My PTO Policy",
+const EMPTY_DEFAULTS: OrgFormDefaults = {
+  organizationName: "",
   hoursPerDay: 8,
-  employmentStartDate: "",
-  startingBalanceHours: 0,
   annualAccrualHours: 120,
   accrualFrequency: "BIWEEKLY",
   hoursWorkedPerWeek: 40,
   maxBalanceHours: "",
-  nextAccrualDate: "",
 };
 
-export function PolicyForm({
+/** Used both for first-time org creation (onboarding, includes the
+ * organization name field) and for an admin editing the policy rules
+ * afterward (name is fixed once created, so the field is omitted). */
+export function OrganizationForm({
   defaults = EMPTY_DEFAULTS,
+  mode = "create",
   submitLabel = "Save and continue",
   redirectOnSuccess,
 }: {
-  defaults?: PolicyFormDefaults;
+  defaults?: OrgFormDefaults;
+  mode?: "create" | "edit";
   submitLabel?: string;
   redirectOnSuccess?: string;
 }) {
-  const [state, formAction, isPending] = useActionState(savePolicy, initialState);
+  const action = mode === "create" ? createOrganization : updatePolicy;
+  const [state, formAction, isPending] = useActionState(action, initialState);
   const router = useRouter();
 
   useEffect(() => {
@@ -54,25 +54,19 @@ export function PolicyForm({
 
   return (
     <form action={formAction} className="space-y-1">
-      <FieldGroup>
-        <Label htmlFor="name">Policy name</Label>
-        <Input id="name" name="name" defaultValue={defaults.name} required />
-      </FieldGroup>
-
-      <div className="grid gap-6 sm:grid-cols-2">
+      {mode === "create" && (
         <FieldGroup>
-          <Label htmlFor="startingBalanceHours">Current PTO balance (hours)</Label>
+          <Label htmlFor="organizationName">Company name</Label>
           <Input
-            id="startingBalanceHours"
-            name="startingBalanceHours"
-            type="number"
-            inputMode="decimal"
-            min={0}
-            defaultValue={defaults.startingBalanceHours}
+            id="organizationName"
+            name="organizationName"
+            defaultValue={defaults.organizationName}
             required
           />
         </FieldGroup>
+      )}
 
+      <div className="grid gap-6 sm:grid-cols-2">
         <FieldGroup>
           <Label htmlFor="annualAccrualHours">Annual PTO allowance (hours)</Label>
           <Input
@@ -136,21 +130,6 @@ export function PolicyForm({
             placeholder="No cap"
             defaultValue={defaults.maxBalanceHours}
           />
-        </FieldGroup>
-
-        <FieldGroup>
-          <Label htmlFor="employmentStartDate">Employment start date (optional)</Label>
-          <Input
-            id="employmentStartDate"
-            name="employmentStartDate"
-            type="date"
-            defaultValue={defaults.employmentStartDate}
-          />
-        </FieldGroup>
-
-        <FieldGroup>
-          <Label htmlFor="nextAccrualDate">Next accrual date (optional)</Label>
-          <Input id="nextAccrualDate" name="nextAccrualDate" type="date" defaultValue={defaults.nextAccrualDate} />
         </FieldGroup>
       </div>
 

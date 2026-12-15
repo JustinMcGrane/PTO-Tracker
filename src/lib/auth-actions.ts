@@ -12,6 +12,12 @@ const credentialsSchema = z.object({
 
 export type AuthActionState = { error: string | null; needsConfirmation?: boolean };
 
+function safeNextPath(formData: FormData): string | null {
+  const next = formData.get("next");
+  if (typeof next !== "string" || !next.startsWith("/") || next.startsWith("//")) return null;
+  return next;
+}
+
 export async function signIn(_prevState: AuthActionState, formData: FormData): Promise<AuthActionState> {
   const parsed = credentialsSchema.safeParse({
     email: formData.get("email"),
@@ -27,7 +33,7 @@ export async function signIn(_prevState: AuthActionState, formData: FormData): P
     return { error: "Incorrect email or password." };
   }
 
-  redirect("/dashboard");
+  redirect(safeNextPath(formData) ?? "/dashboard");
 }
 
 export async function signUp(_prevState: AuthActionState, formData: FormData): Promise<AuthActionState> {
@@ -39,12 +45,16 @@ export async function signUp(_prevState: AuthActionState, formData: FormData): P
     return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
   }
 
+  const next = safeNextPath(formData);
+  const callbackUrl = new URL("/auth/callback", process.env.NEXT_PUBLIC_SITE_URL);
+  if (next) callbackUrl.searchParams.set("next", next);
+
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback`,
+      emailRedirectTo: callbackUrl.toString(),
     },
   });
   if (error) {
@@ -54,13 +64,15 @@ export async function signUp(_prevState: AuthActionState, formData: FormData): P
   track({ name: "signup_completed" });
 
   // If email confirmation is required, there's no session yet — the user
-  // continues to billing once they click the link in their inbox (handled
-  // by /auth/callback). Otherwise there's already a session; go straight on.
+  // continues once they click the link in their inbox (handled by
+  // /auth/callback, which reads the same `next`). Otherwise there's
+  // already a session; go straight on. An invite link's `next` takes the
+  // user back to accept it; a fresh org signup defaults to billing.
   if (!data.session) {
     return { error: null, needsConfirmation: true };
   }
 
-  redirect("/dashboard/billing");
+  redirect(next ?? "/dashboard/billing");
 }
 
 export async function signOut() {

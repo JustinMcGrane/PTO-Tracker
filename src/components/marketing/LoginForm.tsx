@@ -7,11 +7,12 @@ import { FieldGroup, Input, Label } from "@/components/ui/Field";
 
 const initialState: AuthActionState = { error: null };
 
-export function LoginForm() {
+export function LoginForm({ next }: { next?: string }) {
   const [state, formAction, isPending] = useActionState(signIn, initialState);
 
   return (
     <form action={formAction} className="space-y-1">
+      {next && <input type="hidden" name="next" value={next} />}
       <FieldGroup>
         <Label htmlFor="email">Email</Label>
         <Input id="email" name="email" type="email" autoComplete="email" required />

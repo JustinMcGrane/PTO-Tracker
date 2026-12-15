@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { getPrimaryPolicy, getDefaultBucket, getSubscription } from "@/lib/pto/queries";
+import { getDefaultPolicy, getMembership, getOrCreateBucket, getSubscription } from "@/lib/pto/queries";
 import { minutesToHours } from "@/lib/pto/calculations";
-import { isPremium } from "@/lib/plan";
+import { hasActiveSubscription } from "@/lib/plan";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
@@ -11,16 +11,21 @@ export async function GET() {
     return NextResponse.json({ error: "Not signed in." }, { status: 401 });
   }
 
-  const subscription = await getSubscription(user.id);
-  if (!isPremium(subscription)) {
+  const membership = await getMembership(user.id);
+  if (!membership) {
+    return NextResponse.json({ error: "No organization found." }, { status: 404 });
+  }
+
+  const subscription = await getSubscription(membership.organizationId);
+  if (!hasActiveSubscription(subscription)) {
     return NextResponse.json({ error: "An active subscription is required." }, { status: 403 });
   }
 
-  const policy = await getPrimaryPolicy(user.id);
-  const bucket = getDefaultBucket(policy);
-  if (!bucket) {
+  const policy = await getDefaultPolicy(membership.organizationId);
+  if (!policy) {
     return NextResponse.json({ error: "No PTO policy found." }, { status: 404 });
   }
+  const bucket = await getOrCreateBucket(policy.id, membership.id);
 
   const transactions = await prisma.ptoTransaction.findMany({
     where: { bucketId: bucket.id },

@@ -33,11 +33,11 @@ export async function POST(request: Request) {
   switch (event.type) {
     case "checkout.session.completed": {
       const session = event.data.object as Stripe.Checkout.Session;
-      const userId = session.metadata?.userId ?? session.client_reference_id;
+      const organizationId = session.metadata?.organizationId ?? session.client_reference_id;
       const subscriptionId =
         typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
-      if (userId && subscriptionId) {
-        const priceId = await syncSubscription(userId, subscriptionId);
+      if (organizationId && subscriptionId) {
+        const priceId = await syncSubscription(organizationId, subscriptionId);
         track({ name: "subscription_created", plan: priceId === STRIPE_PRICE_IDS.annual ? "annual" : "monthly" });
       }
       break;
@@ -45,13 +45,13 @@ export async function POST(request: Request) {
     case "customer.subscription.updated":
     case "customer.subscription.deleted": {
       const stripeSub = event.data.object as Stripe.Subscription;
-      const userId = stripeSub.metadata?.userId;
-      const existing = userId
+      const organizationId = stripeSub.metadata?.organizationId;
+      const existing = organizationId
         ? null
         : await prisma.subscription.findFirst({ where: { stripeCustomerId: stripeSub.customer as string } });
-      const resolvedUserId = userId ?? existing?.userId;
-      if (resolvedUserId) {
-        await syncSubscription(resolvedUserId, stripeSub.id, stripeSub);
+      const resolvedOrgId = organizationId ?? existing?.organizationId;
+      if (resolvedOrgId) {
+        await syncSubscription(resolvedOrgId, stripeSub.id, stripeSub);
       }
       break;
     }
@@ -63,35 +63,34 @@ export async function POST(request: Request) {
 }
 
 async function syncSubscription(
-  userId: string,
+  organizationId: string,
   stripeSubscriptionId: string,
   preloaded?: Stripe.Subscription
 ): Promise<string | undefined> {
   const stripeSub = preloaded ?? (await stripe.subscriptions.retrieve(stripeSubscriptionId));
   const status = STATUS_MAP[stripeSub.status];
-  const priceId = stripeSub.items.data[0]?.price.id;
-  const currentPeriodEnd = stripeSub.items.data[0]?.current_period_end
-    ? new Date(stripeSub.items.data[0].current_period_end * 1000)
-    : null;
+  const item = stripeSub.items.data[0];
+  const priceId = item?.price.id;
+  const currentPeriodEnd = item?.current_period_end ? new Date(item.current_period_end * 1000) : null;
 
   await prisma.subscription.upsert({
-    where: { userId },
+    where: { organizationId },
     update: {
-      tier: status === "ACTIVE" || status === "TRIALING" ? "PREMIUM" : "FREE",
       status,
       stripeCustomerId: stripeSub.customer as string,
       stripeSubscriptionId: stripeSub.id,
       stripePriceId: priceId,
+      seatCount: item?.quantity ?? 1,
       currentPeriodEnd,
       cancelAtPeriodEnd: stripeSub.cancel_at_period_end,
     },
     create: {
-      userId,
-      tier: status === "ACTIVE" || status === "TRIALING" ? "PREMIUM" : "FREE",
+      organizationId,
       status,
       stripeCustomerId: stripeSub.customer as string,
       stripeSubscriptionId: stripeSub.id,
       stripePriceId: priceId,
+      seatCount: item?.quantity ?? 1,
       currentPeriodEnd,
       cancelAtPeriodEnd: stripeSub.cancel_at_period_end,
     },

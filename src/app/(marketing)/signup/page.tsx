@@ -2,34 +2,44 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSupabaseUser } from "@/lib/auth";
-import { PREMIUM_PRICE } from "@/lib/plan";
+import { SEAT_PRICE } from "@/lib/plan";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { SignupForm } from "@/components/marketing/SignupForm";
 
 export const metadata: Metadata = {
   title: "Sign up",
-  description: "Create a PTO Tracker account to track your PTO balance automatically.",
+  description: "Create a PTO Tracker account for your company, or join your team's existing account.",
   robots: { index: false },
 };
 
-export default async function SignupPage() {
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const { next } = await searchParams;
   const user = await getSupabaseUser();
-  if (user) redirect("/dashboard");
+  if (user) redirect(next ?? "/dashboard");
 
   return (
     <Container className="flex min-h-[70vh] items-center justify-center py-16">
       <div className="w-full max-w-sm">
-        <h1 className="mb-2 text-center text-2xl">Track your PTO</h1>
+        <h1 className="mb-2 text-center text-2xl">{next ? "Join your team" : "Set up your company"}</h1>
         <p className="mb-6 text-center text-sm text-ink-600">
-          ${PREMIUM_PRICE.monthly}/month or ${PREMIUM_PRICE.annual}/year. Cancel anytime.
+          {next
+            ? "Create your account to accept the invite and see your PTO balance."
+            : `$${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year. Cancel anytime.`}
         </p>
         <Card>
-          <SignupForm />
+          <SignupForm next={next} />
         </Card>
         <p className="mt-6 text-center text-sm text-ink-600">
           Already have an account?{" "}
-          <Link href="/login" className="font-medium text-brand-700 hover:text-brand-800">
+          <Link
+            href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"}
+            className="font-medium text-brand-700 hover:text-brand-800"
+          >
             Log in
           </Link>
         </p>

@@ -1,8 +1,9 @@
 import { requireActiveSubscription } from "@/lib/auth";
-import { requirePolicyWithBucket } from "@/lib/pto/queries";
+import { getMembership, requireDefaultPolicyAndBucket } from "@/lib/pto/queries";
 import { minutesToHours } from "@/lib/pto/calculations";
 import { Card } from "@/components/ui/Card";
-import { PolicyForm, type PolicyFormDefaults } from "@/components/dashboard/PolicyForm";
+import { OrganizationForm } from "@/components/dashboard/OrganizationForm";
+import { MyBucketForm } from "@/components/dashboard/MyBucketForm";
 
 function toDateInputValue(date: Date | null): string {
   if (!date) return "";
@@ -11,30 +12,44 @@ function toDateInputValue(date: Date | null): string {
 
 export default async function SettingsPage() {
   const user = await requireActiveSubscription();
-  const { policy, bucket } = await requirePolicyWithBucket(user.id);
-
-  const defaults: PolicyFormDefaults = {
-    name: policy.name,
-    hoursPerDay: minutesToHours(policy.hoursPerDayMinutes),
-    employmentStartDate: toDateInputValue(policy.employmentStartDate),
-    startingBalanceHours: minutesToHours(bucket.startingBalanceMinutes),
-    annualAccrualHours: minutesToHours(bucket.accrualAmountMinutes),
-    accrualFrequency: bucket.accrualFrequency,
-    hoursWorkedPerWeek: bucket.hoursWorkedPerWeek,
-    maxBalanceHours: bucket.maxBalanceMinutes != null ? String(minutesToHours(bucket.maxBalanceMinutes)) : "",
-    nextAccrualDate: toDateInputValue(bucket.nextAccrualDate),
-  };
+  const membership = await getMembership(user.id);
+  if (!membership) return null;
+  const { policy, bucket } = await requireDefaultPolicyAndBucket(membership);
+  const isAdmin = membership.role === "OWNER" || membership.role === "ADMIN";
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <h1 className="text-2xl">Policy settings</h1>
-      <p className="mt-2 text-ink-600">
-        Update your PTO policy. Changing your balance here resets the baseline your projections are
-        calculated from.
-      </p>
-      <Card className="mt-6">
-        <PolicyForm defaults={defaults} submitLabel="Save changes" />
+    <div className="mx-auto max-w-2xl space-y-6">
+      <div>
+        <h1 className="text-2xl">Settings</h1>
+        <p className="mt-2 text-ink-600">Your personal PTO info, plus the company-wide policy if you&apos;re an admin.</p>
+      </div>
+
+      <Card>
+        <h2 className="mb-4 text-lg text-ink-900">Your PTO</h2>
+        <MyBucketForm
+          defaults={{
+            startingBalanceHours: minutesToHours(bucket.startingBalanceMinutes),
+            employmentStartDate: toDateInputValue(bucket.employmentStartDate),
+          }}
+        />
       </Card>
+
+      {isAdmin && (
+        <Card>
+          <h2 className="mb-4 text-lg text-ink-900">Company policy</h2>
+          <OrganizationForm
+            mode="edit"
+            submitLabel="Save changes"
+            defaults={{
+              hoursPerDay: minutesToHours(policy.hoursPerDayMinutes),
+              annualAccrualHours: minutesToHours(policy.accrualAmountMinutes),
+              accrualFrequency: policy.accrualFrequency,
+              hoursWorkedPerWeek: policy.hoursWorkedPerWeek,
+              maxBalanceHours: policy.maxBalanceMinutes != null ? String(minutesToHours(policy.maxBalanceMinutes)) : "",
+            }}
+          />
+        </Card>
+      )}
     </div>
   );
 }

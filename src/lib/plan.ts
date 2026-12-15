@@ -1,11 +1,11 @@
 import type { Subscription } from "@prisma/client";
 
-export const PREMIUM_PRICE = {
-  monthly: 5,
-  annual: 40,
+export const SEAT_PRICE = {
+  monthly: 3,
+  annual: 30,
 };
 
-export function isPremium(subscription: Subscription | null): boolean {
+export function hasActiveSubscription(subscription: Subscription | null): boolean {
   if (!subscription) return false;
-  return subscription.tier === "PREMIUM" && (subscription.status === "ACTIVE" || subscription.status === "TRIALING");
+  return subscription.status === "ACTIVE" || subscription.status === "TRIALING";
 }

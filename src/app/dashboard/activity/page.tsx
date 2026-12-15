@@ -1,5 +1,5 @@
 import { requireActiveSubscription } from "@/lib/auth";
-import { getDefaultBucket, getPrimaryPolicy, listTransactions } from "@/lib/pto/queries";
+import { getMembership, listTransactions, requireDefaultPolicyAndBucket } from "@/lib/pto/queries";
 import { minutesToHours } from "@/lib/pto/calculations";
 import { formatDate } from "@/lib/pto/format";
 import { Card } from "@/components/ui/Card";
@@ -13,10 +13,11 @@ const TYPE_LABELS: Record<string, string> = {
 
 export default async function ActivityPage() {
   const user = await requireActiveSubscription();
-  const policy = await getPrimaryPolicy(user.id);
-  const bucket = getDefaultBucket(policy);
+  const membership = await getMembership(user.id);
+  if (!membership) return null;
+  const { bucket } = await requireDefaultPolicyAndBucket(membership);
 
-  const transactions = bucket ? await listTransactions(bucket.id, 200) : [];
+  const transactions = await listTransactions(bucket.id, 200);
 
   return (
     <div className="space-y-6">

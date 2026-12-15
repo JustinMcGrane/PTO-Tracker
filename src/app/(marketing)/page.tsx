@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SoftwareAppJsonLd } from "@/components/seo/SoftwareAppJsonLd";
-import { PREMIUM_PRICE } from "@/lib/plan";
+import { SEAT_PRICE } from "@/lib/plan";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -103,7 +103,7 @@ export default function HomePage() {
             </ul>
             <div className="mt-8">
               <ButtonLink href="/signup">
-                Start tracking — ${PREMIUM_PRICE.monthly}/mo
+                Start tracking — ${SEAT_PRICE.monthly}/mo
               </ButtonLink>
             </div>
           </div>

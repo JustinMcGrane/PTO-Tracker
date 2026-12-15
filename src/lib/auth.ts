@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/prisma";
-import { isPremium } from "@/lib/plan";
+import { hasActiveSubscription } from "@/lib/plan";
+import { getMembership } from "@/lib/pto/queries";
 import type { User as DbUser } from "@prisma/client";
 
 /**
@@ -42,15 +43,37 @@ export async function requireUser(): Promise<DbUser> {
 }
 
 /**
- * There is no free tier — every dashboard feature requires an active paid
- * subscription. Use this instead of `requireUser` on every dashboard page
- * except billing, which is where an unpaid user gets sent to subscribe.
+ * There is no free tier — every dashboard feature requires the user's
+ * organization to have an active paid subscription. Use this instead of
+ * `requireUser` on every dashboard page except billing, which is where an
+ * unpaid org gets sent to subscribe.
  */
 export async function requireActiveSubscription(): Promise<DbUser> {
   const user = await requireUser();
-  const subscription = await prisma.subscription.findUnique({ where: { userId: user.id } });
-  if (!isPremium(subscription)) {
+  const membership = await getMembership(user.id);
+  if (!membership) {
+    redirect("/dashboard/onboarding");
+  }
+  const subscription = await prisma.subscription.findUnique({
+    where: { organizationId: membership.organizationId },
+  });
+  if (!hasActiveSubscription(subscription)) {
     redirect("/dashboard/billing");
   }
   return user;
+}
+
+/** Use in actions/pages restricted to an org's OWNER or ADMIN. Redirects to
+ * onboarding if there's no membership, or to the dashboard if the member
+ * isn't an admin. */
+export async function requireAdminMembership() {
+  const user = await requireUser();
+  const membership = await getMembership(user.id);
+  if (!membership) {
+    redirect("/dashboard/onboarding");
+  }
+  if (membership.role !== "OWNER" && membership.role !== "ADMIN") {
+    redirect("/dashboard");
+  }
+  return { user, membership };
 }

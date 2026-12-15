@@ -1,21 +1,28 @@
+import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { getPrimaryPolicy, getSubscription } from "@/lib/pto/queries";
-import { isPremium, PREMIUM_PRICE } from "@/lib/plan";
+import { getDefaultPolicy, getMembership, getSubscription } from "@/lib/pto/queries";
+import { hasActiveSubscription, SEAT_PRICE } from "@/lib/plan";
 import { startCheckout, openBillingPortal } from "@/lib/billing-actions";
 import { formatDate } from "@/lib/pto/format";
 import { Card } from "@/components/ui/Card";
 import { Button, ButtonLink } from "@/components/ui/Button";
 
 const FEATURES = [
-  "Unlimited vacation planning",
-  "Unlimited PTO projections",
+  "Unlimited time-off requests and approvals",
+  "Unlimited PTO projections for every employee",
   "Full PTO history and CSV export",
 ];
 
 export default async function BillingPage() {
   const user = await requireUser();
-  const [subscription, policy] = await Promise.all([getSubscription(user.id), getPrimaryPolicy(user.id)]);
-  const subscribed = isPremium(subscription);
+  const membership = await getMembership(user.id);
+  if (!membership) redirect("/dashboard/onboarding");
+
+  const [subscription, policy] = await Promise.all([
+    getSubscription(membership.organizationId),
+    getDefaultPolicy(membership.organizationId),
+  ]);
+  const subscribed = hasActiveSubscription(subscription);
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -23,14 +30,15 @@ export default async function BillingPage() {
         <h1 className="text-2xl">Subscription</h1>
         <p className="mt-1 text-ink-600">
           {subscribed
-            ? "You're subscribed — thanks for supporting PTO Tracker."
-            : `Start tracking your PTO for $${PREMIUM_PRICE.monthly}/month or $${PREMIUM_PRICE.annual}/year.`}
+            ? "You're subscribed — thanks for using PTO Tracker."
+            : `$${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year, billed per employee.`}
         </p>
       </div>
 
       {subscribed ? (
         <Card>
           <h2 className="text-lg text-ink-900">Your subscription</h2>
+          <p className="mt-1 text-sm text-ink-600">{subscription?.seatCount ?? 1} seat(s)</p>
           {subscription?.currentPeriodEnd && (
             <p className="mt-1 text-sm text-ink-600">
               {subscription.cancelAtPeriodEnd ? "Ends" : "Renews"} on{" "}
@@ -40,7 +48,7 @@ export default async function BillingPage() {
           <div className="mt-4 flex flex-wrap gap-3">
             {!policy && (
               <ButtonLink href="/dashboard/onboarding" size="sm">
-                Set up your PTO policy
+                Set up your company
               </ButtonLink>
             )}
             <form action={openBillingPortal}>
@@ -55,8 +63,8 @@ export default async function BillingPage() {
           <Card>
             <p className="text-sm font-medium text-ink-500">Monthly</p>
             <p className="mt-1 text-3xl font-semibold text-ink-900">
-              ${PREMIUM_PRICE.monthly}
-              <span className="text-base font-normal text-ink-500">/mo</span>
+              ${SEAT_PRICE.monthly}
+              <span className="text-base font-normal text-ink-500">/seat/mo</span>
             </p>
             <form action={startCheckout.bind(null, "monthly")} className="mt-4">
               <Button type="submit" className="w-full">
@@ -65,10 +73,10 @@ export default async function BillingPage() {
             </form>
           </Card>
           <Card className="border-brand-300">
-            <p className="text-sm font-medium text-brand-700">Annual · Save ~33%</p>
+            <p className="text-sm font-medium text-brand-700">Annual · Save ~17%</p>
             <p className="mt-1 text-3xl font-semibold text-ink-900">
-              ${PREMIUM_PRICE.annual}
-              <span className="text-base font-normal text-ink-500">/yr</span>
+              ${SEAT_PRICE.annual}
+              <span className="text-base font-normal text-ink-500">/seat/yr</span>
             </p>
             <form action={startCheckout.bind(null, "annual")} className="mt-4">
               <Button type="submit" className="w-full">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { PREMIUM_PRICE } from "@/lib/plan";
+import { SEAT_PRICE } from "@/lib/plan";
 
 const title = "PTO Tracker — Track Your Paid Time Off Automatically";
 const description =
@@ -74,7 +74,7 @@ export default function PtoTrackerPage() {
         <section className="mt-10">
           <h2 className="text-xl">Simple pricing</h2>
           <p className="mt-3 text-ink-600">
-            ${PREMIUM_PRICE.monthly} a month (or ${PREMIUM_PRICE.annual} a year) gets you everything:
+            ${SEAT_PRICE.monthly} a month (or ${SEAT_PRICE.annual} a year) gets you everything:
             unlimited vacation planning, unlimited balance projections, full history, and export.
             No separate free tier to outgrow — just one plan.
           </p>
@@ -85,7 +85,7 @@ export default function PtoTrackerPage() {
           <p className="mt-2 text-ink-600">Cancel anytime.</p>
           <div className="mt-4">
             <ButtonLink href="/signup" size="sm">
-              Subscribe — ${PREMIUM_PRICE.monthly}/mo
+              Subscribe — ${SEAT_PRICE.monthly}/mo
             </ButtonLink>
           </div>
         </div>
