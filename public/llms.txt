@@ -1,0 +1,31 @@
+# Easy Time Off
+
+> Easy Time Off is leave management software for small businesses. It tracks each employee's PTO accrual, lets employees submit time-off requests, and lets admins approve or deny them, with a live, always-current balance for everyone. Free calculators on the site run in the browser and do not require an account.
+
+Public calculators and guides on this site are provided for informational purposes only and are not legal, financial, or HR advice.
+
+## Product
+
+- [Easy Time Off](https://www.easytimeoff.com/): Homepage for leave management for small teams. Track accrual, approve time-off requests, and see the whole team's balance in one place. Free calculators need no account. New plans start with a 14-day free trial, then $3 per seat per month.
+- [About Easy Time Off](https://www.easytimeoff.com/about): Explains that Easy Time Off is built for small businesses that have outgrown a shared spreadsheet and do not need enterprise HR software. Aimed at small and growing businesses, typically a handful to a few hundred employees. An admin sets accrual rate, workday length, and any balance cap; employees are invited with a shareable link; admins approve or deny time-off requests.
+- [Leave management, without the spreadsheet](https://www.easytimeoff.com/pto-tracker): Product overview. Easy Time Off keeps each employee's balance current as PTO accrues, requests come in, and time off is taken. Employees see their own balances, admins approve or deny requests, one company policy covers invited employees, and every accrual, request, and adjustment is logged. Pricing is $3 per seat per month or $30 per seat per year after a 14-day free trial.
+
+## Calculators
+
+- [PTO Calculator](https://www.easytimeoff.com/pto-calculator): Convert PTO hours to days and see available paid time off. Enter earned hours, used hours, and hours in a workday; the calculator subtracts used from earned and shows the balance in hours and workdays. Nothing is saved unless you subscribe to track PTO automatically.
+- [PTO Accrual Calculator](https://www.easytimeoff.com/pto-accrual-calculator): Project a PTO balance on any future date from starting balance, annual hours, start date, accrual frequency, optional balance cap, and workday length. Supports weekly, biweekly, semimonthly, monthly, annual, and per-hour-worked accrual.
+- [PTO Payout Calculator](https://www.easytimeoff.com/pto-payout-calculator): Estimate the gross cash value of unused PTO as hours multiplied by hourly rate, before taxes. Whether payout is required depends on employer policy and local law; the estimate is informational, not legal or tax advice.
+- [Working Days Calculator](https://www.easytimeoff.com/working-days-calculator): Count weekdays in a full year or between two dates. Weekends are always excluded. An optional toggle also excludes the 11 standard US federal holidays.
+
+## Guides
+
+- [How to Calculate PTO](https://www.easytimeoff.com/how-to-calculate-pto): Step-by-step guide: find the annual allowance, determine how it accrues, add what has accrued so far, subtract what has been used, and apply any maximum balance.
+- [How Does PTO Accrual Work?](https://www.easytimeoff.com/how-does-pto-accrual-work): Explains gradual PTO buildup instead of a lump-sum grant, common accrual schedules, balance caps, and a worked biweekly example. Also covers whether PTO accrues during leave and what can happen to unused PTO at year-end.
+- [PTO Hours to Days](https://www.easytimeoff.com/pto-hours-to-days): Conversion formula and 8-hour workday chart. PTO days equal PTO hours divided by hours per workday; multiply days by hours per day to convert the other way.
+- [PTO Payout](https://www.easytimeoff.com/pto-payout): Defines PTO payout as converting unused accrued paid time off into cash. Covers common triggers, the hours-times-rate formula, how legal requirements vary by location, and that payout is not the same as severance.
+- [PTO Accrual Policies](https://www.easytimeoff.com/pto-accrual): Explains accrual-based PTO, lump-sum or front-loaded PTO, unlimited PTO, year-end rollover and use-it-or-lose-it rules, and balance caps.
+
+## Company and legal
+
+- [Privacy Policy](https://www.easytimeoff.com/privacy): Last updated December 2026. Describes account and organization data collected, Stripe payment processing, use of data to operate the service, organization-scoped access, retention and deletion, and contact at support@easytimeoff.com. The policy states that Easy Time Off does not sell data to third parties and does not use PTO or employee data for advertising.
+- [Terms of Service](https://www.easytimeoff.com/terms): Last updated December 2026. Covers permitted use, subscriptions and billing, account roles, cancellation and data, no-warranty terms, changes to the terms, and contact at support@easytimeoff.com. New subscriptions include a 14-day free trial and convert to $3 per seat per month or $30 per seat per year unless cancelled first.
