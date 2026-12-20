@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSupabaseUser } from "@/lib/auth";
-import { SEAT_PRICE } from "@/lib/plan";
+import { SEAT_PRICE, TRIAL_CARD_DISCLOSURE } from "@/lib/plan";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { SignupForm } from "@/components/marketing/SignupForm";
@@ -29,7 +29,7 @@ export default async function SignupPage({
         <p className="mb-6 text-center text-sm text-ink-600">
           {next
             ? "Create your account to accept the invite and see your PTO balance."
-            : `14-day free trial, then $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year. Cancel anytime.`}
+            : `14-day free trial, then $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year. Cancel anytime. ${TRIAL_CARD_DISCLOSURE}`}
         </p>
         <Card>
           <SignupForm next={next} />

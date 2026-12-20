@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PayoutCalculator } from "@/components/calculators/PayoutCalculator";
+import { EmployerNextStep } from "@/components/marketing/EmployerNextStep";
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
@@ -46,6 +47,10 @@ export default function PayoutCalculatorPage() {
 
       <div className="mx-auto mt-10 max-w-2xl">
         <PayoutCalculator />
+      </div>
+
+      <div className="mx-auto mt-10 max-w-2xl">
+        <EmployerNextStep />
       </div>
 
       <div className="mx-auto mt-16 max-w-2xl space-y-8">
