@@ -27,6 +27,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/pto-tracker", label: "Why Easy Time Off" },
       { href: "/pricing", label: "Pricing" },
+      { href: "/compare", label: "Compare" },
       { href: "/signup", label: "Sign up" },
       { href: "/login", label: "Log in" },
     ],

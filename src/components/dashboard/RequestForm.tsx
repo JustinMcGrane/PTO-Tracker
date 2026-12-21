@@ -3,15 +3,29 @@
 import { useActionState } from "react";
 import { createTimeOffRequest, type ActionState } from "@/app/dashboard/actions";
 import { Button } from "@/components/ui/Button";
-import { FieldGroup, Input, Label } from "@/components/ui/Field";
+import { FieldGroup, Input, Label, Select } from "@/components/ui/Field";
 
 const initialState: ActionState = { error: null };
 
-export function RequestForm() {
+export function RequestForm({ policies }: { policies: { id: string; name: string }[] }) {
   const [state, formAction, isPending] = useActionState(createTimeOffRequest, initialState);
 
   return (
     <form action={formAction} className="space-y-1">
+      {policies.length > 1 ? (
+        <FieldGroup>
+          <Label htmlFor="r-policy">Leave type</Label>
+          <Select id="r-policy" name="policyId" defaultValue={policies[0]?.id} required>
+            {policies.map((policy) => (
+              <option key={policy.id} value={policy.id}>
+                {policy.name}
+              </option>
+            ))}
+          </Select>
+        </FieldGroup>
+      ) : (
+        <input type="hidden" name="policyId" value={policies[0]?.id} />
+      )}
       <FieldGroup>
         <Label htmlFor="r-name">Request name</Label>
         <Input id="r-name" name="name" placeholder="Summer trip to Portugal" required />

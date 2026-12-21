@@ -15,6 +15,16 @@ export const ACCRUAL_FREQUENCY_LABELS: Record<AccrualFrequency, string> = {
   PER_HOUR_WORKED: "Per hour worked",
 };
 
+export type PtoBucketType = "VACATION" | "SICK" | "PERSONAL" | "FLOATING_HOLIDAY" | "CUSTOM";
+
+export const PTO_BUCKET_TYPE_LABELS: Record<PtoBucketType, string> = {
+  VACATION: "Vacation",
+  SICK: "Sick Leave",
+  PERSONAL: "Personal",
+  FLOATING_HOLIDAY: "Floating Holiday",
+  CUSTOM: "Custom",
+};
+
 export const DEFAULT_HOURS_PER_DAY_MINUTES = 480;
 export const DEFAULT_HOURS_WORKED_PER_WEEK = 40;
 

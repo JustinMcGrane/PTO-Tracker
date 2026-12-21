@@ -5,6 +5,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const PUBLIC_PATHS = [
   "",
   "/pricing",
+  "/compare",
   "/pto-calculator",
   "/pto-accrual-calculator",
   "/pto-payout-calculator",

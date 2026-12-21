@@ -65,7 +65,7 @@ export default async function TeamPage() {
               >
                 <div>
                   <p className="font-medium text-ink-900">
-                    {request.member.user.email} · {request.name}
+                    {request.member.user.email} · {request.name} · {request.bucket.policy.name}
                   </p>
                   <p className="text-sm text-ink-600">
                     {formatDate(request.startDate)} – {formatDate(request.endDate)} ·{" "}

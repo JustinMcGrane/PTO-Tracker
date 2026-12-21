@@ -8,6 +8,7 @@ import { getMembership } from "@/lib/pto/queries";
 const BASE_LINKS = [
   { href: "/dashboard", label: "Overview" },
   { href: "/dashboard/requests", label: "Requests" },
+  { href: "/dashboard/calendar", label: "Calendar" },
   { href: "/dashboard/future", label: "Future PTO" },
   { href: "/dashboard/activity", label: "Activity" },
   { href: "/dashboard/settings", label: "Settings" },

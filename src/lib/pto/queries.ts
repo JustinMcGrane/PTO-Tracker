@@ -103,6 +103,7 @@ export async function listPendingInvites(organizationId: string) {
 export async function listRequestsForMember(memberId: string) {
   return prisma.timeOffRequest.findMany({
     where: { memberId },
+    include: { bucket: { include: { policy: true } } },
     orderBy: { startDate: "asc" },
   });
 }
@@ -110,6 +111,29 @@ export async function listRequestsForMember(memberId: string) {
 export async function listPendingRequestsForOrg(organizationId: string) {
   return prisma.timeOffRequest.findMany({
     where: { organizationId, status: "PENDING" },
+    include: { member: { include: { user: true } }, bucket: { include: { policy: true } } },
+    orderBy: { startDate: "asc" },
+  });
+}
+
+/** Email addresses of every OWNER/ADMIN in the organization, for notifications. */
+export async function listAdminEmails(organizationId: string): Promise<string[]> {
+  const admins = await prisma.organizationMember.findMany({
+    where: { organizationId, role: { in: ["OWNER", "ADMIN"] } },
+    include: { user: true },
+  });
+  return admins.map((admin) => admin.user.email);
+}
+
+/** Approved time off overlapping [start, end], for the shared team calendar. */
+export async function listApprovedRequestsInRange(organizationId: string, start: Date, end: Date) {
+  return prisma.timeOffRequest.findMany({
+    where: {
+      organizationId,
+      status: "APPROVED",
+      startDate: { lte: end },
+      endDate: { gte: start },
+    },
     include: { member: { include: { user: true } } },
     orderBy: { startDate: "asc" },
   });

@@ -11,11 +11,14 @@ import {
   getDefaultPolicy,
   getMembership,
   getOrCreateBucket,
+  listAdminEmails,
   requireDefaultPolicyAndBucket,
   requireMembership,
 } from "@/lib/pto/queries";
+import { formatDate } from "@/lib/pto/format";
 import { adjustSeatCount } from "@/lib/billing-actions";
 import { track } from "@/lib/analytics";
+import { sendEmail } from "@/lib/email";
 
 export type ActionState = { error: string | null; success?: boolean };
 
@@ -98,6 +101,42 @@ export async function updatePolicy(_prevState: ActionState, formData: FormData):
 
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/settings");
+  return { error: null, success: true };
+}
+
+const newPolicySchema = policySchema.extend({
+  type: z.enum(["VACATION", "SICK", "PERSONAL", "FLOATING_HOLIDAY", "CUSTOM"]),
+  name: z.string().trim().min(1, "Give this leave type a name.").max(60),
+});
+
+/** Adds another leave category (e.g. "Sick Leave") alongside the org's
+ * default policy, with its own accrual rules. Admin/owner only. */
+export async function createPolicy(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const { membership } = await requireAdminMembership();
+
+  const parsed = newPolicySchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
+  }
+  const data = parsed.data;
+  const maxBalanceMinutes = data.maxBalanceHours ? hoursToMinutes(Number(data.maxBalanceHours)) : null;
+
+  await prisma.ptoPolicy.create({
+    data: {
+      organizationId: membership.organizationId,
+      type: data.type,
+      name: data.name,
+      isDefault: false,
+      hoursPerDayMinutes: hoursToMinutes(data.hoursPerDay),
+      accrualAmountMinutes: hoursToMinutes(data.annualAccrualHours),
+      accrualFrequency: data.accrualFrequency,
+      hoursWorkedPerWeek: Math.round(data.hoursWorkedPerWeek),
+      maxBalanceMinutes,
+    },
+  });
+
+  revalidatePath("/dashboard/settings");
+  revalidatePath("/dashboard/requests");
   return { error: null, success: true };
 }
 
@@ -207,6 +246,7 @@ export async function updateMyBucket(_prevState: ActionState, formData: FormData
 
 const requestSchema = z
   .object({
+    policyId: z.string().min(1, "Select a leave type."),
     name: z.string().trim().min(1, "Give your request a name.").max(100),
     startDate: z.string().min(1, "Start date is required."),
     endDate: z.string().min(1, "End date is required."),
@@ -220,13 +260,18 @@ const requestSchema = z
 export async function createTimeOffRequest(_prevState: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireActiveSubscription();
   const membership = await requireMembership(user.id);
-  const { bucket } = await requireDefaultPolicyAndBucket(membership);
 
   const parsed = requestSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
   }
   const data = parsed.data;
+
+  const policy = await prisma.ptoPolicy.findFirst({
+    where: { id: data.policyId, organizationId: membership.organizationId },
+  });
+  if (!policy) return { error: "Leave type not found." };
+  const bucket = await getOrCreateBucket(policy.id, membership.id);
 
   await prisma.timeOffRequest.create({
     data: {
@@ -243,6 +288,16 @@ export async function createTimeOffRequest(_prevState: ActionState, formData: Fo
   track({ name: "vacation_created", hoursRequired: data.hoursRequired });
   revalidatePath("/dashboard/requests");
   revalidatePath("/dashboard");
+
+  const adminEmails = await listAdminEmails(membership.organizationId);
+  if (adminEmails.length > 0) {
+    await sendEmail(
+      adminEmails,
+      `New time-off request from ${user.email}`,
+      `${user.email} requested "${data.name}" (${policy.name}) from ${data.startDate} to ${data.endDate}. Review it at ${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/dashboard/team`
+    );
+  }
+
   return { error: null, success: true };
 }
 
@@ -260,13 +315,26 @@ export async function cancelTimeOffRequest(requestId: string) {
 export async function reviewTimeOffRequest(requestId: string, decision: "APPROVED" | "DENIED") {
   const { membership } = await requireAdminMembership();
 
-  await prisma.timeOffRequest.updateMany({
+  const request = await prisma.timeOffRequest.findFirst({
     where: { id: requestId, organizationId: membership.organizationId, status: "PENDING" },
+    include: { member: { include: { user: true } } },
+  });
+  if (!request) return;
+
+  await prisma.timeOffRequest.update({
+    where: { id: request.id },
     data: { status: decision, reviewedByMemberId: membership.id, reviewedAt: new Date() },
   });
 
   revalidatePath("/dashboard/team");
   revalidatePath("/dashboard/requests");
+
+  const verb = decision === "APPROVED" ? "approved" : "denied";
+  await sendEmail(
+    request.member.user.email,
+    `Your time-off request was ${verb}`,
+    `Your request "${request.name}" (${formatDate(request.startDate)} – ${formatDate(request.endDate)}) was ${verb}.`
+  );
 }
 
 const transactionSchema = z.object({
