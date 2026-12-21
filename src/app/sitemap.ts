@@ -16,17 +16,17 @@ const PUBLIC_PATHS = [
   "/pto-accrual",
   "/pto-tracker",
   "/working-days-calculator",
+  "/public-holidays-2027",
   "/about",
   "/privacy",
   "/terms",
 ];
 
+// lastModified is left out on purpose: stamping every URL with the build time
+// tells Google nothing and teaches it to ignore the field.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
   return PUBLIC_PATHS.map((path) => ({
     url: `${siteUrl}${path}`,
-    lastModified,
     changeFrequency: "weekly" as const,
     priority:
       path === ""
