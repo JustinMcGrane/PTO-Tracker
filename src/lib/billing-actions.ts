@@ -1,21 +1,19 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { requireUser } from "@/lib/auth";
+import { requireAdminMembership } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { stripe, STRIPE_PRICE_IDS } from "@/lib/stripe";
-import { getMembership } from "@/lib/pto/queries";
 import { track } from "@/lib/analytics";
 
 /** Starts a per-seat subscription for the current user's organization,
  * quantity = current member count (at least 1, covering the owner's own
  * seat). A card is required to start, but the subscription includes a
  * 14-day free trial before the first charge — cancel anytime during the
- * trial to avoid being billed. */
+ * trial to avoid being billed. Owner/admin only, like the rest of org
+ * management. */
 export async function startCheckout(plan: "monthly" | "annual") {
-  const user = await requireUser();
-  const membership = await getMembership(user.id);
-  if (!membership) redirect("/dashboard/onboarding");
+  const { user, membership } = await requireAdminMembership();
 
   const organizationId = membership.organizationId;
   const subscription = await prisma.subscription.findUnique({ where: { organizationId } });
@@ -31,7 +29,9 @@ export async function startCheckout(plan: "monthly" | "annual") {
     await prisma.subscription.upsert({
       where: { organizationId },
       update: { stripeCustomerId: customerId },
-      create: { organizationId, stripeCustomerId: customerId, status: "ACTIVE" },
+      // Not paid yet: only the Stripe webhook moves this to TRIALING/ACTIVE,
+      // from Stripe's real subscription status.
+      create: { organizationId, stripeCustomerId: customerId, status: "INCOMPLETE" },
     });
   }
 
@@ -40,7 +40,7 @@ export async function startCheckout(plan: "monthly" | "annual") {
     mode: "subscription",
     customer: customerId,
     line_items: [{ price: STRIPE_PRICE_IDS[plan], quantity: Math.max(memberCount, 1) }],
-    subscription_data: { trial_period_days: 14 },
+    subscription_data: { trial_period_days: 14, metadata: { organizationId } },
     success_url: `${siteUrl}/dashboard/billing?checkout=success`,
     cancel_url: `${siteUrl}/dashboard/billing?checkout=cancelled`,
     client_reference_id: organizationId,
@@ -53,10 +53,9 @@ export async function startCheckout(plan: "monthly" | "annual") {
   redirect(session.url);
 }
 
+/** Owner/admin only — the portal can cancel the plan or change the card. */
 export async function openBillingPortal() {
-  const user = await requireUser();
-  const membership = await getMembership(user.id);
-  if (!membership) redirect("/dashboard/onboarding");
+  const { membership } = await requireAdminMembership();
 
   const subscription = await prisma.subscription.findUnique({
     where: { organizationId: membership.organizationId },

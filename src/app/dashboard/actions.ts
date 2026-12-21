@@ -376,13 +376,18 @@ export async function reviewTimeOffRequest(requestId: string, decision: "APPROVE
   });
   if (!request) return;
 
-  await prisma.timeOffRequest.update({
-    where: { id: request.id },
+  // Conditional update: only flips a request that is still PENDING in this
+  // org, so a double-click or two admins deciding at once (or a cancel in
+  // between) can't decide it twice or send duplicate/contradicting notices.
+  const { count } = await prisma.timeOffRequest.updateMany({
+    where: { id: request.id, organizationId: membership.organizationId, status: "PENDING" },
     data: { status: decision, reviewedByMemberId: membership.id, reviewedAt: new Date() },
   });
 
   revalidatePath("/dashboard/team");
   revalidatePath("/dashboard/requests");
+
+  if (count !== 1) return;
 
   const verb = decision === "APPROVED" ? "approved" : "denied";
   await sendEmail(
