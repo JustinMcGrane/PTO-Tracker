@@ -4,6 +4,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 const PUBLIC_PATHS = [
   "",
+  "/pricing",
   "/pto-calculator",
   "/pto-accrual-calculator",
   "/pto-payout-calculator",
@@ -29,7 +30,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority:
       path === ""
         ? 1
-        : path.includes("accrual-calculator")
+        : path === "/pricing"
+          ? 0.9
+          : path.includes("accrual-calculator")
           ? 0.9
           : path === "/privacy" || path === "/terms"
             ? 0.3

@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
 const TOOL_LINKS = [
+  { href: "/pricing", label: "Pricing" },
   { href: "/pto-calculator", label: "PTO Calculator" },
   { href: "/pto-accrual-calculator", label: "Accrual Calculator" },
   { href: "/pto-payout-calculator", label: "Payout Calculator" },

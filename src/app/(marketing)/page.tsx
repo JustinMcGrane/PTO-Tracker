@@ -90,7 +90,10 @@ export default function HomePage() {
             </ButtonLink>
           </div>
           <p className="mt-5 text-sm text-ink-500">
-            14-day free trial · ${SEAT_PRICE.monthly}/seat/mo after · Cancel anytime
+            14-day free trial · ${SEAT_PRICE.monthly}/seat/mo after · Cancel anytime ·{" "}
+            <Link href="/pricing" className="font-medium text-brand-700 hover:text-brand-800">
+              See pricing
+            </Link>
           </p>
         </Container>
       </section>
