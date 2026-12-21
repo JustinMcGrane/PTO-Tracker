@@ -37,7 +37,7 @@ export function WorkingDaysCalculator() {
     return { start: startDate, end: endDate };
   }, [mode, year, startDate, endDate]);
 
-  const result = countWorkingDays(range.start, range.end, excludeHolidays);
+  const result = countWorkingDays(range.start, range.end, excludeHolidays, true);
 
   function markCompleted() {
     if (!hasInteracted) {
@@ -115,7 +115,10 @@ export function WorkingDaysCalculator() {
         />
         Exclude US federal holidays
       </label>
-      <HelpText>Weekends are always excluded. Holidays use the standard 11 US federal holidays.</HelpText>
+      <HelpText>
+        Weekends are always excluded. Holidays use the 11 US federal holidays on their observed
+        days off: a Saturday holiday counts on Friday, a Sunday holiday on Monday.
+      </HelpText>
 
       <div className="mt-4 rounded-xl bg-brand-50 p-6 text-center">
         <p className="text-sm font-medium text-brand-800">Working days</p>
