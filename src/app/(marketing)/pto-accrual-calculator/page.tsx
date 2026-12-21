@@ -5,9 +5,9 @@ import { EmployerNextStep } from "@/components/marketing/EmployerNextStep";
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
-const title = "PTO Accrual Calculator — Project Your Balance";
+const title = "Free PTO Accrual Calculator by Hours Worked";
 const description =
-  "Free PTO accrual calculator: project your time off balance by any date. Supports weekly, biweekly, semimonthly, monthly, and per-hour-worked schedules.";
+  "Free PTO accrual calculator: project accrued time off on any date, per pay period or per hours worked (weekly, biweekly, monthly). No sign-up.";
 
 export const metadata: Metadata = {
   title,
@@ -77,9 +77,12 @@ export default function AccrualCalculatorPage() {
             portion of it to your balance each pay period. If you&apos;re granted 120 hours a year
             and paid biweekly, you accrue roughly 4.6 hours (120 ÷ 26) every two weeks. Your balance
             grows steadily from your employment start date, capped at any maximum your employer
-            sets. Some people call this an &quot;accrued PTO calculator,&quot; a &quot;PTO
-            accumulation calculator,&quot; or a &quot;time off accrual calculator&quot; — they all
-            mean the same thing.
+            sets. Your available balance on any date is the PTO you&apos;ve accrued (accumulated) so
+            far, minus anything you&apos;ve used. For the full explanation, see{" "}
+            <Link href="/how-does-pto-accrual-work" className="font-medium text-brand-700 hover:text-brand-800">
+              how PTO accrual works
+            </Link>
+            .
           </p>
         </section>
 
@@ -106,6 +109,13 @@ export default function AccrualCalculatorPage() {
               hourly and part-time roles
             </li>
           </ul>
+          <p className="mt-3 text-ink-600">
+            Converting an annual allowance into a daily or hourly rate? Start from the number of{" "}
+            <Link href="/working-days-calculator" className="font-medium text-brand-700 hover:text-brand-800">
+              working days in a year
+            </Link>
+            .
+          </p>
         </section>
 
         <section>
