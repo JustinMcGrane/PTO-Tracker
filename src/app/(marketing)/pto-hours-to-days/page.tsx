@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArticleLayout } from "@/components/marketing/ArticleLayout";
 import { ButtonLink } from "@/components/ui/Button";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
 const title = "PTO Hours to Days Conversion Chart";
 const description =
-  "Convert PTO hours to days (and back) with a quick reference chart for 8-hour and other workday lengths.";
+  "Convert PTO hours to days and back: 8 hours = 1 day, 40 hours = 5 days. Quick reference chart for 8-hour and custom workday lengths.";
 
 const FAQS = [
   {
@@ -50,6 +51,13 @@ export default function PtoHoursToDaysPage() {
           To go the other way, multiply days by your hours-per-day figure. Most full-time roles
           use an 8-hour day, but part-time schedules or compressed workweeks (like four 10-hour
           days) will differ — use whatever matches your actual schedule.
+        </p>
+        <p className="mt-3 text-ink-600">
+          Planning a trip? Once you know how many days your PTO covers,{" "}
+          <Link href="/working-days-calculator" className="font-medium text-brand-700 hover:text-brand-800">
+            count working days for a trip
+          </Link>{" "}
+          to see how many of them you actually need to book off.
         </p>
       </section>
 
