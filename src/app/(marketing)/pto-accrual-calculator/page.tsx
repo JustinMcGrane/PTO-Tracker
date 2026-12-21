@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AccrualCalculator } from "@/components/calculators/AccrualCalculator";
+import { EmployerNextStep } from "@/components/marketing/EmployerNextStep";
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
@@ -62,6 +63,10 @@ export default function AccrualCalculatorPage() {
 
       <div className="mx-auto mt-10 max-w-3xl">
         <AccrualCalculator />
+      </div>
+
+      <div className="mx-auto mt-10 max-w-2xl">
+        <EmployerNextStep />
       </div>
 
       <div className="mx-auto mt-16 max-w-2xl space-y-8">
