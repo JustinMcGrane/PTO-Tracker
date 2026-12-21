@@ -56,7 +56,12 @@ export default function HowToCalculatePtoPage() {
             This is the total PTO your employer grants per year, usually stated in your offer
             letter, employee handbook, or HR portal — for example, &quot;15 days&quot; or
             &quot;120 hours.&quot; If it&apos;s in days, convert it to hours by multiplying by your
-            standard workday length (8 hours is typical).
+            standard workday length (8 hours is typical). To turn a yearly allowance
+            into a per-day figure, it helps to know{" "}
+            <Link href="/working-days-calculator" className="font-medium text-brand-700 hover:text-brand-800">
+              how many working days are in a year
+            </Link>
+            .
           </p>
         </section>
 
