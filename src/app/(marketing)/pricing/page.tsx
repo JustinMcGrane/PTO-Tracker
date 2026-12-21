@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { ButtonLink } from "@/components/ui/Button";
@@ -9,11 +10,14 @@ import { SEAT_PRICE } from "@/lib/plan";
 
 const description = `Easy Time Off is $${SEAT_PRICE.monthly} per seat per month, or $${SEAT_PRICE.annual}/seat/year, with a 14-day free trial. One plan, every feature included — no tiers to navigate.`;
 
+// Price comes from SEAT_PRICE so the title can never drift from the real plan price.
+const title = `PTO Tracking Software Pricing: $${SEAT_PRICE.monthly} per Seat`;
+
 export const metadata: Metadata = {
-  title: "Pricing",
+  title,
   description,
   alternates: { canonical: "/pricing" },
-  openGraph: { title: "Pricing | Easy Time Off", description, url: "/pricing" },
+  openGraph: { title: `${title} | Easy Time Off`, description, url: "/pricing" },
 };
 
 const FEATURES = [
@@ -105,6 +109,13 @@ export default function PricingPage() {
                 No credit card to sign up. Cancel anytime.
               </p>
             </Card>
+            <p className="mt-6 text-center text-sm text-ink-600">
+              Want a closer look first?{" "}
+              <Link href="/pto-tracker" className="font-medium text-brand-700 hover:text-brand-800">
+                See how the PTO tracker works
+              </Link>
+              .
+            </p>
           </div>
         </Container>
       </section>
