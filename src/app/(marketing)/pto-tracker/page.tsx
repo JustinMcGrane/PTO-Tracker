@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArticleLayout } from "@/components/marketing/ArticleLayout";
 import { Card } from "@/components/ui/Card";
 import { IconBadge } from "@/components/marketing/IconBadge";
@@ -6,9 +7,9 @@ import { UsersIcon, ClipboardCheckIcon, SlidersIcon, HistoryIcon } from "@/compo
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { SEAT_PRICE } from "@/lib/plan";
 
-const title = "Easy Time Off — Leave Management Software for Small Teams";
+const title = "PTO Tracker & Employee Leave Tracker | Easy Time Off";
 const description =
-  "Easy Time Off is leave management software for small teams: automatic accrual, employee time-off requests, admin approvals, and a live balance for everyone.";
+  "Track PTO and leave for your whole team: automatic accrual, time-off requests, one-click approvals and a live balance for everyone. 14-day free trial.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -83,7 +84,16 @@ export default function PtoTrackerPage() {
           emails each time someone asks how much time they have left. That works until the
           numbers get stale — a missed accrual, an approved vacation nobody updated, or a policy
           detail someone misremembered. Easy Time Off removes the guesswork by keeping your
-          policy, every employee&apos;s accrual, and every request in one place.
+          policy, every employee&apos;s accrual, and every request in one place. Want to see the
+          math first? Try the{" "}
+          <Link href="/pto-accrual-calculator" className="font-medium text-brand-700 hover:text-brand-800">
+            free PTO accrual calculator
+          </Link>{" "}
+          or read{" "}
+          <Link href="/how-to-calculate-pto" className="font-medium text-brand-700 hover:text-brand-800">
+            how to calculate PTO
+          </Link>
+          .
         </p>
       </section>
 
@@ -100,6 +110,17 @@ export default function PtoTrackerPage() {
             </Card>
           ))}
         </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl">Vacation, sick leave and other leave types</h2>
+        <p className="mt-3 text-ink-600">
+          Track more than vacation. Add named leave categories such as sick leave, personal days,
+          floating holidays or a custom type, each with its own accrual rules and balance. Approved
+          time off shows on the team calendar, so you can see who is out before you approve
+          the next request. Easy Time Off tracks balances and requests; it doesn&apos;t manage
+          legal leave-of-absence cases such as FMLA paperwork.
+        </p>
       </section>
 
       <section className="mt-10">
