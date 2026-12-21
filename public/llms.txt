@@ -15,7 +15,7 @@ Public calculators and guides on this site are provided for informational purpos
 - [PTO Calculator](https://www.easytimeoff.com/pto-calculator): Convert PTO hours to days and see available paid time off. Enter earned hours, used hours, and hours in a workday; the calculator subtracts used from earned and shows the balance in hours and workdays. Nothing is saved unless you subscribe to track PTO automatically.
 - [PTO Accrual Calculator](https://www.easytimeoff.com/pto-accrual-calculator): Project a PTO balance on any future date from starting balance, annual hours, start date, accrual frequency, optional balance cap, and workday length. Supports weekly, biweekly, semimonthly, monthly, annual, and per-hour-worked accrual.
 - [PTO Payout Calculator](https://www.easytimeoff.com/pto-payout-calculator): Estimate the gross cash value of unused PTO as hours multiplied by hourly rate, before taxes. Whether payout is required depends on employer policy and local law; the estimate is informational, not legal or tax advice.
-- [Working Days Calculator](https://www.easytimeoff.com/working-days-calculator): Count weekdays in a full year or between two dates. Weekends are always excluded. An optional toggle also excludes the 11 standard US federal holidays.
+- [Working Days Calculator](https://www.easytimeoff.com/working-days-calculator): Count weekdays in a full year or between two dates. Weekends are always excluded. An optional toggle also excludes the 11 US federal holidays on their observed days off (Saturday holidays on the Friday before, Sunday holidays on the Monday after). Includes a 2025-2030 table; 2027 has 261 weekdays and 249 working days.
 
 ## Guides
 
@@ -24,6 +24,7 @@ Public calculators and guides on this site are provided for informational purpos
 - [PTO Hours to Days](https://www.easytimeoff.com/pto-hours-to-days): Conversion formula and 8-hour workday chart. PTO days equal PTO hours divided by hours per workday; multiply days by hours per day to convert the other way.
 - [PTO Payout](https://www.easytimeoff.com/pto-payout): Defines PTO payout as converting unused accrued paid time off into cash. Covers common triggers, the hours-times-rate formula, how legal requirements vary by location, and that payout is not the same as severance.
 - [PTO Accrual Policies](https://www.easytimeoff.com/pto-accrual): Explains accrual-based PTO, lump-sum or front-loaded PTO, unlimited PTO, year-end rollover and use-it-or-lose-it rules, and balance caps.
+- [US Public Holidays 2027](https://www.easytimeoff.com/public-holidays-2027): The 11 US federal holidays in 2027 with calendar dates and observed days off (Juneteenth on Friday June 18, Independence Day on Monday July 5, Christmas on Friday December 24), New Year's Day 2028 observed Friday December 31 2027, three-day weekends, and 249 working days.
 
 ## Company and legal
 
