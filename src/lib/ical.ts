@@ -18,7 +18,13 @@ function formatDateUTC(date: Date): string {
 }
 
 function escapeText(text: string): string {
-  return text.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  // CRLF/CR are turned into an escaped newline too; a raw \r would end the
+  // content line and let user text inject extra iCal properties.
+  return text
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\r\n|\r|\n/g, "\\n");
 }
 
 /** RFC 5545 requires folding lines longer than 75 octets, continued on the

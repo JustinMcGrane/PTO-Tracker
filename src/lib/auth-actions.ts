@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { track } from "@/lib/analytics";
+import { safeNextPath } from "@/lib/safe-next-path";
 
 const credentialsSchema = z.object({
   email: z.string().email("Enter a valid email address."),
@@ -12,10 +13,8 @@ const credentialsSchema = z.object({
 
 export type AuthActionState = { error: string | null; needsConfirmation?: boolean };
 
-function safeNextPath(formData: FormData): string | null {
-  const next = formData.get("next");
-  if (typeof next !== "string" || !next.startsWith("/") || next.startsWith("//")) return null;
-  return next;
+function safeNextPathFromForm(formData: FormData): string | null {
+  return safeNextPath(formData.get("next"));
 }
 
 export async function signIn(_prevState: AuthActionState, formData: FormData): Promise<AuthActionState> {
@@ -33,7 +32,7 @@ export async function signIn(_prevState: AuthActionState, formData: FormData): P
     return { error: "Incorrect email or password." };
   }
 
-  redirect(safeNextPath(formData) ?? "/dashboard");
+  redirect(safeNextPathFromForm(formData) ?? "/dashboard");
 }
 
 export async function signUp(_prevState: AuthActionState, formData: FormData): Promise<AuthActionState> {
@@ -45,7 +44,7 @@ export async function signUp(_prevState: AuthActionState, formData: FormData): P
     return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
   }
 
-  const next = safeNextPath(formData);
+  const next = safeNextPathFromForm(formData);
   const callbackUrl = new URL("/auth/callback", process.env.NEXT_PUBLIC_SITE_URL);
   if (next) callbackUrl.searchParams.set("next", next);
 
