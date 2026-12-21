@@ -24,6 +24,7 @@ export default async function BillingPage() {
   ]);
   const subscribed = hasActiveSubscription(subscription);
   const trialing = subscription?.status === "TRIALING";
+  const isAdmin = membership.role === "OWNER" || membership.role === "ADMIN";
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -60,12 +61,20 @@ export default async function BillingPage() {
                 Set up your company
               </ButtonLink>
             )}
-            <form action={openBillingPortal}>
-              <Button type="submit" variant="secondary" size="sm">
-                Manage billing
-              </Button>
-            </form>
+            {isAdmin && (
+              <form action={openBillingPortal}>
+                <Button type="submit" variant="secondary" size="sm">
+                  Manage billing
+                </Button>
+              </form>
+            )}
           </div>
+        </Card>
+      ) : !isAdmin ? (
+        <Card>
+          <p className="text-sm text-ink-600">
+            Your company doesn&apos;t have an active subscription. Ask an owner or admin to start one.
+          </p>
         </Card>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
