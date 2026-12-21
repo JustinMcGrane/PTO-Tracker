@@ -9,7 +9,7 @@ import { SoftwareAppJsonLd } from "@/components/seo/SoftwareAppJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { SEAT_PRICE, TRIAL_CARD_DISCLOSURE } from "@/lib/plan";
 
-const title = "Easy Time Off — Leave Management for Small Teams";
+const title = "Leave Management System for Small Teams | Easy Time Off";
 const description =
   "Track PTO accrual, approve time-off requests, and see your whole team's balance in one place — simple leave management software for small businesses.";
 
@@ -57,6 +57,11 @@ const TOOLS = [
     href: "/pto-payout-calculator",
     title: "PTO Payout Calculator",
     description: "Estimate what unused PTO could be worth if it were paid out in cash.",
+  },
+  {
+    href: "/working-days-calculator",
+    title: "Working Days Calculator",
+    description: "Count working days in a year or between two dates, with US federal holidays excluded.",
   },
 ];
 
@@ -109,7 +114,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TOOLS.map((tool) => (
               <Link key={tool.href} href={tool.href}>
                 <Card className="h-full transition-all hover:-translate-y-0.5 hover:shadow-md">
