@@ -7,6 +7,7 @@ import { OrganizationForm } from "@/components/dashboard/OrganizationForm";
 import { MyBucketForm } from "@/components/dashboard/MyBucketForm";
 import { PolicyForm } from "@/components/dashboard/PolicyForm";
 import { CopyLinkButton } from "@/components/dashboard/CopyLinkButton";
+import { IntegrationsForm } from "@/components/dashboard/IntegrationsForm";
 import { regenerateCalendarToken } from "@/app/dashboard/actions";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
@@ -54,6 +55,7 @@ export default async function SettingsPage() {
               accrualFrequency: policy.accrualFrequency,
               hoursWorkedPerWeek: policy.hoursWorkedPerWeek,
               maxBalanceHours: policy.maxBalanceMinutes != null ? String(minutesToHours(policy.maxBalanceMinutes)) : "",
+              excludeUsHolidays: policy.excludeUsHolidays,
             }}
           />
         </Card>
@@ -104,6 +106,22 @@ export default async function SettingsPage() {
               Regenerate link
             </button>
           </form>
+        </Card>
+      )}
+
+      {isAdmin && (
+        <Card>
+          <h2 className="mb-1 text-lg text-ink-900">Chat notifications</h2>
+          <p className="mb-4 text-sm text-ink-600">
+            Post a message to Slack or Microsoft Teams whenever someone requests time off, or an
+            admin approves or denies a request.
+          </p>
+          <IntegrationsForm
+            defaults={{
+              slackWebhookUrl: membership.organization.slackWebhookUrl ?? "",
+              teamsWebhookUrl: membership.organization.teamsWebhookUrl ?? "",
+            }}
+          />
         </Card>
       )}
     </div>

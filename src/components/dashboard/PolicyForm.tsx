@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { createPolicy, type ActionState } from "@/app/dashboard/actions";
 import { ACCRUAL_FREQUENCY_LABELS, PTO_BUCKET_TYPE_LABELS } from "@/lib/pto/types";
 import { Button } from "@/components/ui/Button";
-import { FieldGroup, HelpText, Input, Label, Select } from "@/components/ui/Field";
+import { CheckboxField, FieldGroup, HelpText, Input, Label, Select } from "@/components/ui/Field";
 
 const initialState: ActionState = { error: null };
 
@@ -64,6 +64,12 @@ export function PolicyForm() {
           <Input id="p-max-balance" name="maxBalanceHours" type="number" inputMode="decimal" min={0} placeholder="No cap" />
         </FieldGroup>
       </div>
+
+      <FieldGroup>
+        <CheckboxField id="p-exclude-holidays" name="excludeUsHolidays">
+          Skip US federal holidays when suggesting hours
+        </CheckboxField>
+      </FieldGroup>
 
       {state.error && <p className="mb-4 text-sm text-red-600">{state.error}</p>}
       {state.success && <p className="mb-4 text-sm text-brand-700">Leave type added.</p>}

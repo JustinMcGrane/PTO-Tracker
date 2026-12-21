@@ -88,7 +88,14 @@ export default async function RequestsPage() {
 
       <Card>
         <h2 className="mb-4 text-lg text-ink-900">Request time off</h2>
-        <RequestForm policies={policies.map((p) => ({ id: p.id, name: p.name }))} />
+        <RequestForm
+          policies={policies.map((p) => ({
+            id: p.id,
+            name: p.name,
+            hoursPerDayMinutes: p.hoursPerDayMinutes,
+            excludeUsHolidays: p.excludeUsHolidays,
+          }))}
+        />
       </Card>
 
       <div className="space-y-4">

@@ -19,6 +19,7 @@ import { formatDate } from "@/lib/pto/format";
 import { adjustSeatCount } from "@/lib/billing-actions";
 import { track } from "@/lib/analytics";
 import { sendEmail } from "@/lib/email";
+import { notifyChat } from "@/lib/chat-notify";
 
 export type ActionState = { error: string | null; success?: boolean };
 
@@ -29,6 +30,7 @@ const orgSchema = z.object({
   accrualFrequency: z.enum(["WEEKLY", "BIWEEKLY", "SEMIMONTHLY", "MONTHLY", "ANNUALLY", "PER_HOUR_WORKED"]),
   hoursWorkedPerWeek: z.coerce.number().min(1).max(80).default(40),
   maxBalanceHours: z.string().optional(),
+  excludeUsHolidays: z.coerce.boolean().default(false),
 });
 
 /** Creates the organization, the owner's membership, and the default
@@ -63,6 +65,7 @@ export async function createOrganization(_prevState: ActionState, formData: Form
           accrualFrequency: data.accrualFrequency,
           hoursWorkedPerWeek: Math.round(data.hoursWorkedPerWeek),
           maxBalanceMinutes,
+          excludeUsHolidays: data.excludeUsHolidays,
         },
       },
     },
@@ -96,6 +99,7 @@ export async function updatePolicy(_prevState: ActionState, formData: FormData):
       accrualFrequency: data.accrualFrequency,
       hoursWorkedPerWeek: Math.round(data.hoursWorkedPerWeek),
       maxBalanceMinutes,
+      excludeUsHolidays: data.excludeUsHolidays,
     },
   });
 
@@ -132,6 +136,7 @@ export async function createPolicy(_prevState: ActionState, formData: FormData):
       accrualFrequency: data.accrualFrequency,
       hoursWorkedPerWeek: Math.round(data.hoursWorkedPerWeek),
       maxBalanceMinutes,
+      excludeUsHolidays: data.excludeUsHolidays,
     },
   });
 
@@ -175,6 +180,34 @@ export async function regenerateCalendarToken() {
     data: { calendarToken: randomBytes(16).toString("hex") },
   });
   revalidatePath("/dashboard/settings");
+}
+
+const integrationsSchema = z.object({
+  slackWebhookUrl: z.string().trim().url("Enter a valid URL.").optional().or(z.literal("")),
+  teamsWebhookUrl: z.string().trim().url("Enter a valid URL.").optional().or(z.literal("")),
+});
+
+/** Admin-pasted Slack/Teams "Incoming Webhook" URLs for chat notifications
+ * — no app install or OAuth needed on either side. */
+export async function updateIntegrations(_prevState: ActionState, formData: FormData): Promise<ActionState> {
+  const { membership } = await requireAdminMembership();
+
+  const parsed = integrationsSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
+  }
+  const data = parsed.data;
+
+  await prisma.organization.update({
+    where: { id: membership.organizationId },
+    data: {
+      slackWebhookUrl: data.slackWebhookUrl || null,
+      teamsWebhookUrl: data.teamsWebhookUrl || null,
+    },
+  });
+
+  revalidatePath("/dashboard/settings");
+  return { error: null, success: true };
 }
 
 export async function revokeInvite(inviteId: string) {
@@ -308,6 +341,10 @@ export async function createTimeOffRequest(_prevState: ActionState, formData: Fo
       `${user.email} requested "${data.name}" (${policy.name}) from ${data.startDate} to ${data.endDate}. Review it at ${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/dashboard/team`
     );
   }
+  await notifyChat(
+    membership.organization,
+    `📝 *${user.email}* requested time off: "${data.name}" (${policy.name}), ${data.startDate} to ${data.endDate}.`
+  );
 
   return { error: null, success: true };
 }
@@ -345,6 +382,11 @@ export async function reviewTimeOffRequest(requestId: string, decision: "APPROVE
     request.member.user.email,
     `Your time-off request was ${verb}`,
     `Your request "${request.name}" (${formatDate(request.startDate)} – ${formatDate(request.endDate)}) was ${verb}.`
+  );
+  const emoji = decision === "APPROVED" ? "✅" : "❌";
+  await notifyChat(
+    membership.organization,
+    `${emoji} *${request.member.user.email}*'s request "${request.name}" was ${verb}.`
   );
 }
 

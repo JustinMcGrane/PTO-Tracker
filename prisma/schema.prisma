@@ -90,6 +90,11 @@ model Organization {
   /// for subscribing in Google Calendar/Outlook/Apple Calendar). Rotatable
   /// without affecting anything else, since it's just a capability token.
   calendarToken String @unique @default(cuid())
+  /// Optional Slack/Teams "Incoming Webhook" URLs an admin pastes in to get
+  /// chat notifications on new requests and decisions — no app install or
+  /// OAuth required on either side.
+  slackWebhookUrl String?
+  teamsWebhookUrl String?
 
   members      OrganizationMember[]
   invites      Invite[]
@@ -150,6 +155,9 @@ model PtoPolicy {
   /// Only meaningful when accrualFrequency is PER_HOUR_WORKED.
   hoursWorkedPerWeek   Int              @default(40)
   maxBalanceMinutes    Int?
+  /// When true, the request form's suggested-hours calculation skips US
+  /// federal holidays in addition to weekends for this leave type.
+  excludeUsHolidays    Boolean          @default(false)
   createdAt            DateTime         @default(now())
   updatedAt            DateTime         @updatedAt
 

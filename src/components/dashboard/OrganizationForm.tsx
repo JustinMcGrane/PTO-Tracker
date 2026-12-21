@@ -6,7 +6,7 @@ import { createOrganization, updatePolicy, type ActionState } from "@/app/dashbo
 import { ACCRUAL_FREQUENCY_LABELS } from "@/lib/pto/types";
 import type { AccrualFrequency } from "@/lib/pto/types";
 import { Button } from "@/components/ui/Button";
-import { FieldGroup, HelpText, Input, Label, Select } from "@/components/ui/Field";
+import { CheckboxField, FieldGroup, HelpText, Input, Label, Select } from "@/components/ui/Field";
 
 const initialState: ActionState = { error: null };
 
@@ -17,6 +17,7 @@ export interface OrgFormDefaults {
   accrualFrequency: AccrualFrequency;
   hoursWorkedPerWeek: number;
   maxBalanceHours: string;
+  excludeUsHolidays?: boolean;
 }
 
 const EMPTY_DEFAULTS: OrgFormDefaults = {
@@ -26,6 +27,7 @@ const EMPTY_DEFAULTS: OrgFormDefaults = {
   accrualFrequency: "BIWEEKLY",
   hoursWorkedPerWeek: 40,
   maxBalanceHours: "",
+  excludeUsHolidays: false,
 };
 
 /** Used both for first-time org creation (onboarding, includes the
@@ -132,6 +134,20 @@ export function OrganizationForm({
           />
         </FieldGroup>
       </div>
+
+      <FieldGroup>
+        <CheckboxField
+          id="excludeUsHolidays"
+          name="excludeUsHolidays"
+          defaultChecked={defaults.excludeUsHolidays}
+        >
+          Skip US federal holidays when suggesting hours
+        </CheckboxField>
+        <HelpText>
+          When checked, the request form won&apos;t count US federal holidays as time off when
+          suggesting hours for a date range.
+        </HelpText>
+      </FieldGroup>
 
       {state.error && <p className="mb-4 text-sm text-red-600">{state.error}</p>}
       {state.success && !redirectOnSuccess && <p className="mb-4 text-sm text-brand-700">Saved.</p>}
