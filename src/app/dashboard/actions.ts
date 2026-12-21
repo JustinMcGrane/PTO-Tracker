@@ -164,6 +164,7 @@ export async function createInvite(_prevState: ActionState, formData: FormData):
       email: parsed.data.email,
       role: parsed.data.role,
       token: randomBytes(24).toString("base64url"),
+      expiresAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
     },
   });
 
@@ -228,6 +229,12 @@ export async function acceptInvite(token: string): Promise<{ error: string | nul
   const invite = await prisma.invite.findUnique({ where: { token } });
   if (!invite || invite.status !== "PENDING") {
     return { error: "This invite link is no longer valid." };
+  }
+  if (invite.expiresAt && invite.expiresAt < new Date()) {
+    return { error: "This invite link has expired. Ask an admin to send a new one." };
+  }
+  if (invite.email.toLowerCase() !== user.email.toLowerCase()) {
+    return { error: "This invite was sent to a different email address. Log in with that address to accept it." };
   }
 
   const alreadyMember = await prisma.organizationMember.findUnique({

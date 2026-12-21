@@ -24,7 +24,7 @@ export async function DashboardNav() {
   return (
     <header className="border-b border-ink-200 bg-white">
       <Container className="flex h-16 items-center justify-between">
-        <Link href="/dashboard" className="flex items-center">
+        <Link href={membership ? "/dashboard" : "/dashboard/onboarding"} className="flex items-center">
           <Image src="/logo.webp" alt="Easy Time Off" width={240} height={80} className="h-8 w-auto" priority />
         </Link>
         <nav className="hidden items-center gap-5 md:flex">
