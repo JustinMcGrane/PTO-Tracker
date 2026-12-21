@@ -16,8 +16,29 @@ function isWeekday(date: Date): boolean {
   return day !== 0 && day !== 6;
 }
 
-/** US federal holidays for a given year, as fixed or nth-weekday rules. */
-export function usFederalHolidays(year: number): Date[] {
+export interface FederalHoliday {
+  name: string;
+  /** The holiday's calendar date. */
+  date: Date;
+  /**
+   * The day off for federal employees (5 U.S.C. 6103(b), as applied by OPM):
+   * a Saturday holiday is observed the Friday before, a Sunday holiday the
+   * Monday after. New Year's Day on a Saturday is observed on Dec 31 of the
+   * previous year.
+   */
+  observed: Date;
+}
+
+/** Saturday → previous Friday, Sunday → following Monday, otherwise unchanged. */
+export function observedDate(date: Date): Date {
+  const day = date.getUTCDay();
+  if (day === 6) return new Date(date.getTime() - MS_PER_DAY);
+  if (day === 0) return new Date(date.getTime() + MS_PER_DAY);
+  return date;
+}
+
+/** The 11 US federal holidays for a year (5 U.S.C. 6103), with names and observed dates. */
+export function usFederalHolidayList(year: number): FederalHoliday[] {
   const nthWeekdayOfMonth = (month: number, weekday: number, n: number): Date => {
     const first = new Date(Date.UTC(year, month, 1));
     const offset = (weekday - first.getUTCDay() + 7) % 7;
@@ -29,25 +50,44 @@ export function usFederalHolidays(year: number): Date[] {
     return new Date(Date.UTC(year, month, last.getUTCDate() - offset));
   };
 
-  return [
-    new Date(Date.UTC(year, 0, 1)), // New Year's Day
-    nthWeekdayOfMonth(0, 1, 3), // MLK Day: 3rd Monday of January
-    nthWeekdayOfMonth(1, 1, 3), // Washington's Birthday: 3rd Monday of February
-    lastWeekdayOfMonth(4, 1), // Memorial Day: last Monday of May
-    new Date(Date.UTC(year, 5, 19)), // Juneteenth
-    new Date(Date.UTC(year, 6, 4)), // Independence Day
-    nthWeekdayOfMonth(8, 1, 1), // Labor Day: 1st Monday of September
-    nthWeekdayOfMonth(9, 1, 2), // Columbus Day: 2nd Monday of October
-    new Date(Date.UTC(year, 10, 11)), // Veterans Day
-    nthWeekdayOfMonth(10, 4, 4), // Thanksgiving: 4th Thursday of November
-    new Date(Date.UTC(year, 11, 25)), // Christmas Day
+  const holidays: Array<[string, Date]> = [
+    ["New Year's Day", new Date(Date.UTC(year, 0, 1))],
+    ["Birthday of Martin Luther King, Jr.", nthWeekdayOfMonth(0, 1, 3)], // 3rd Monday of January
+    ["Washington's Birthday", nthWeekdayOfMonth(1, 1, 3)], // 3rd Monday of February
+    ["Memorial Day", lastWeekdayOfMonth(4, 1)], // last Monday of May
+    ["Juneteenth National Independence Day", new Date(Date.UTC(year, 5, 19))],
+    ["Independence Day", new Date(Date.UTC(year, 6, 4))],
+    ["Labor Day", nthWeekdayOfMonth(8, 1, 1)], // 1st Monday of September
+    ["Columbus Day", nthWeekdayOfMonth(9, 1, 2)], // 2nd Monday of October
+    ["Veterans Day", new Date(Date.UTC(year, 10, 11))],
+    ["Thanksgiving Day", nthWeekdayOfMonth(10, 4, 4)], // 4th Thursday of November
+    ["Christmas Day", new Date(Date.UTC(year, 11, 25))],
   ];
+  return holidays.map(([name, date]) => ({ name, date, observed: observedDate(date) }));
 }
 
-function holidaySetForRange(fromYear: number, toYear: number): Set<number> {
+/** US federal holidays for a given year, on their calendar (not observed) dates. */
+export function usFederalHolidays(year: number): Date[] {
+  return usFederalHolidayList(year).map((h) => h.date);
+}
+
+/** Observed days off for the holidays of a given year (may include Dec 31 of the year before). */
+export function usFederalHolidaysObserved(year: number): Date[] {
+  return usFederalHolidayList(year).map((h) => h.observed);
+}
+
+function holidaySetForRange(fromYear: number, toYear: number, observed: boolean): Set<number> {
   const set = new Set<number>();
-  for (let y = fromYear; y <= toYear; y += 1) {
-    for (const h of usFederalHolidays(y)) set.add(h.getTime());
+  if (!observed) {
+    // Original rule (used by the dashboard request form): calendar dates only.
+    for (let y = fromYear; y <= toYear; y += 1) {
+      for (const h of usFederalHolidays(y)) set.add(h.getTime());
+    }
+    return set;
+  }
+  // toYear + 1: a Saturday New Year's Day is observed on Dec 31 of toYear.
+  for (let y = fromYear; y <= toYear + 1; y += 1) {
+    for (const h of usFederalHolidaysObserved(y)) set.add(h.getTime());
   }
   return set;
 }
@@ -59,11 +99,18 @@ export interface WorkingDaysResult {
   workingDays: number;
 }
 
-/** Counts working days in [start, end], inclusive of both endpoints. */
+/**
+ * Counts working days in [start, end], inclusive of both endpoints. When
+ * `excludeUsHolidays` is on, US federal holidays are removed: on their calendar
+ * date by default (what the dashboard request form has always used), or, when
+ * `observedHolidays` is on (public calculator pages), on their
+ * observed weekday (Saturday holidays on Friday, Sunday holidays on Monday).
+ */
 export function countWorkingDays(
   start: Date | string,
   end: Date | string,
-  excludeUsHolidays = false
+  excludeUsHolidays = false,
+  observedHolidays = false
 ): WorkingDaysResult {
   const from = toUTCDate(start);
   const to = toUTCDate(end);
@@ -73,7 +120,7 @@ export function countWorkingDays(
 
   const totalDays = Math.round((to.getTime() - from.getTime()) / MS_PER_DAY) + 1;
   const holidays = excludeUsHolidays
-    ? holidaySetForRange(from.getUTCFullYear(), to.getUTCFullYear())
+    ? holidaySetForRange(from.getUTCFullYear(), to.getUTCFullYear(), observedHolidays)
     : new Set<number>();
 
   let weekendDays = 0;
@@ -95,10 +142,11 @@ export function countWorkingDays(
 }
 
 /** Counts working days in a full calendar year. */
-export function countWorkingDaysInYear(year: number, excludeUsHolidays = false): WorkingDaysResult {
+export function countWorkingDaysInYear(year: number, excludeUsHolidays = false, observedHolidays = false): WorkingDaysResult {
   return countWorkingDays(
     new Date(Date.UTC(year, 0, 1)),
     new Date(Date.UTC(year, 11, 31)),
-    excludeUsHolidays
+    excludeUsHolidays,
+    observedHolidays
   );
 }

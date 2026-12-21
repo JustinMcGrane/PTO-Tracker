@@ -5,7 +5,7 @@ import { EmployerNextStep } from "@/components/marketing/EmployerNextStep";
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
-const title = "PTO Payout Calculator — Unused Time Off Value";
+const title = "PTO Payout Calculator: Value of Unused PTO";
 const description =
   "Estimate how much your unused PTO could be worth in cash. Enter your hourly rate or salary to calculate an estimated gross PTO payout.";
 
@@ -62,7 +62,11 @@ export default function PayoutCalculatorPage() {
             hours multiplied by your hourly rate — but{" "}
             <strong>whether it&apos;s required at all depends on your employer&apos;s policy and
             your jurisdiction</strong>. This tool gives you an estimate so you know roughly what to
-            expect; it is not legal or tax advice.
+            expect; it is not legal or tax advice. Read{" "}
+            <Link href="/pto-payout" className="font-medium text-brand-700 hover:text-brand-800">
+              when PTO payout is required
+            </Link>{" "}
+            for the common rules.
           </p>
         </section>
 

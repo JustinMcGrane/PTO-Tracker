@@ -65,7 +65,14 @@ export default function PtoAccrualPage() {
               >
                 how PTO accrual works
               </Link>{" "}
-              for the mechanics.
+              for the mechanics, or project your own balance with the{" "}
+              <Link
+                href="/pto-accrual-calculator"
+                className="font-medium text-brand-700 hover:text-brand-800"
+              >
+                PTO accrual calculator
+              </Link>
+              .
             </p>
           </section>
 

@@ -94,7 +94,11 @@ export default function HowAccrualWorksPage() {
             Say you&apos;re granted 104 hours a year (13 days), accrued biweekly, with no starting
             balance. That&apos;s 104 ÷ 26 = 4 hours added every two weeks. After 6 months (about
             13 pay periods), you&apos;d have roughly 52 hours — about 6.5 days — assuming
-            you haven&apos;t used any yet.
+            you haven&apos;t used any yet. To subtract time you&apos;ve taken and{" "}
+            <Link href="/how-to-calculate-pto" className="font-medium text-brand-700 hover:text-brand-800">
+              calculate your PTO balance step by step
+            </Link>
+            , follow the full guide.
           </p>
         </section>
       </div>

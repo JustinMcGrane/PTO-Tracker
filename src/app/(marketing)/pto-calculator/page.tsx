@@ -5,9 +5,9 @@ import { EmployerNextStep } from "@/components/marketing/EmployerNextStep";
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
-const title = "Free PTO Calculator — Hours to Days";
+const title = "Free PTO Calculator: Time Off Hours to Days";
 const description =
-  "Free PTO calculator: convert PTO hours to days, subtract time already used, and see exactly how much paid time off you have available — no sign-up needed.";
+  "Free PTO and paid time off calculator: subtract time used from time earned and see your available balance in hours and days. No sign-up needed.";
 
 export const metadata: Metadata = {
   title,
@@ -66,9 +66,11 @@ export default function PtoCalculatorPage() {
             Enter how many PTO hours you&apos;ve earned so far and how many you&apos;ve already used.
             The calculator subtracts the two and shows your available balance in both hours and
             workdays, using whatever hours-per-day figure matches your schedule (8 hours is the
-            default for a standard full-time day). It works the same whether you think of it as a
-            PTO calculator, a time off calculator, or a paid time off calculator — they&apos;re all
-            answering the same question.
+            default for a standard full-time day). Want to check the math yourself? Here&apos;s{" "}
+            <Link href="/how-to-calculate-pto" className="font-medium text-brand-700 hover:text-brand-800">
+              how to calculate PTO by hand
+            </Link>
+            .
           </p>
         </section>
 
@@ -81,6 +83,13 @@ export default function PtoCalculatorPage() {
             <li>40 PTO hours = 5 days (one work week)</li>
             <li>80 PTO hours = 10 days (two work weeks)</li>
           </ul>
+          <p className="mt-3 text-ink-600">
+            For more values and the formula for other workday lengths, see the{" "}
+            <Link href="/pto-hours-to-days" className="font-medium text-brand-700 hover:text-brand-800">
+              PTO hours to days chart
+            </Link>
+            .
+          </p>
         </section>
 
         <section>
