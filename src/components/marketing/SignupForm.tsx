@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { signUp, type AuthActionState } from "@/lib/auth-actions";
 import { Button } from "@/components/ui/Button";
 import { FieldGroup, HelpText, Input, Label } from "@/components/ui/Field";
+import { TRIAL_CARD_DISCLOSURE } from "@/lib/plan";
 
 const initialState: AuthActionState = { error: null };
 
@@ -40,6 +41,9 @@ export function SignupForm({ next }: { next?: string }) {
       <Button type="submit" className="w-full" disabled={isPending}>
         {isPending ? "Creating account…" : isInvite ? "Create account & join team" : "Create account & start free trial"}
       </Button>
+      {!isInvite && (
+        <p className="pt-3 text-center text-xs text-ink-500">{TRIAL_CARD_DISCLOSURE}</p>
+      )}
     </form>
   );
 }

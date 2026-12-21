@@ -1,5 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
-import { SEAT_PRICE } from "@/lib/plan";
+import { SEAT_PRICE, TRIAL_CARD_DISCLOSURE } from "@/lib/plan";
 import { CheckIcon } from "@/components/marketing/icons";
 
 const POINTS = [
@@ -31,6 +31,7 @@ export function SidebarCta() {
       <p className="mt-3 text-center text-xs text-ink-500">
         14-day free trial, then ${SEAT_PRICE.monthly}/seat/mo. Cancel anytime.
       </p>
+      <p className="mt-2 text-center text-xs text-ink-500">{TRIAL_CARD_DISCLOSURE}</p>
     </div>
   );
 }

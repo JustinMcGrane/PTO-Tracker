@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { WorkingDaysCalculator } from "@/components/calculators/WorkingDaysCalculator";
+import { EmployerNextStep } from "@/components/marketing/EmployerNextStep";
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
@@ -47,6 +48,10 @@ export default function WorkingDaysCalculatorPage() {
 
       <div className="mx-auto mt-10 max-w-2xl">
         <WorkingDaysCalculator />
+      </div>
+
+      <div className="mx-auto mt-10 max-w-2xl">
+        <EmployerNextStep />
       </div>
 
       <div className="mx-auto mt-16 max-w-2xl space-y-8">

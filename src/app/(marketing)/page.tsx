@@ -7,7 +7,7 @@ import { IconBadge } from "@/components/marketing/IconBadge";
 import { CalculatorIcon, CheckIcon, ClipboardCheckIcon } from "@/components/marketing/icons";
 import { SoftwareAppJsonLd } from "@/components/seo/SoftwareAppJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
-import { SEAT_PRICE } from "@/lib/plan";
+import { SEAT_PRICE, TRIAL_CARD_DISCLOSURE } from "@/lib/plan";
 
 const title = "Easy Time Off — Leave Management for Small Teams";
 const description =
@@ -95,6 +95,7 @@ export default function HomePage() {
               See pricing
             </Link>
           </p>
+          <p className="mt-2 text-sm text-ink-500">{TRIAL_CARD_DISCLOSURE}</p>
         </Container>
       </section>
 
@@ -161,6 +162,7 @@ export default function HomePage() {
               <p className="mt-2 text-sm text-ink-500">
                 ${SEAT_PRICE.monthly}/seat/mo after your trial. Cancel anytime.
               </p>
+              <p className="mt-2 text-sm text-ink-500">{TRIAL_CARD_DISCLOSURE}</p>
             </div>
           </div>
 
