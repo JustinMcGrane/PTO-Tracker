@@ -85,6 +85,10 @@ export async function getSubscription(organizationId: string) {
   return prisma.subscription.findUnique({ where: { organizationId } });
 }
 
+export async function getOrganizationByCalendarToken(token: string): Promise<Organization | null> {
+  return prisma.organization.findUnique({ where: { calendarToken: token } });
+}
+
 export async function listOrgMembers(organizationId: string) {
   return prisma.organizationMember.findMany({
     where: { organizationId },

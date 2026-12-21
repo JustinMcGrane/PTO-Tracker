@@ -86,6 +86,10 @@ model Organization {
   name      String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  /// Secret token for the org's read-only iCal feed URL (approved time off,
+  /// for subscribing in Google Calendar/Outlook/Apple Calendar). Rotatable
+  /// without affecting anything else, since it's just a capability token.
+  calendarToken String @unique @default(cuid())
 
   members      OrganizationMember[]
   invites      Invite[]

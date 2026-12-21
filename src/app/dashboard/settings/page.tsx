@@ -6,6 +6,10 @@ import { Card } from "@/components/ui/Card";
 import { OrganizationForm } from "@/components/dashboard/OrganizationForm";
 import { MyBucketForm } from "@/components/dashboard/MyBucketForm";
 import { PolicyForm } from "@/components/dashboard/PolicyForm";
+import { CopyLinkButton } from "@/components/dashboard/CopyLinkButton";
+import { regenerateCalendarToken } from "@/app/dashboard/actions";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 
 function toDateInputValue(date: Date | null): string {
   if (!date) return "";
@@ -78,6 +82,28 @@ export default async function SettingsPage() {
             own accrual rules. Every employee gets their own balance for it automatically.
           </p>
           <PolicyForm />
+        </Card>
+      )}
+
+      {isAdmin && (
+        <Card>
+          <h2 className="mb-1 text-lg text-ink-900">Calendar sync</h2>
+          <p className="mb-4 text-sm text-ink-600">
+            Subscribe to this link in Google Calendar, Outlook, or Apple Calendar to see
+            everyone&apos;s approved time off alongside the rest of your team&apos;s calendar. Anyone
+            with this link can see it, so keep it private and regenerate it if it ever leaks.
+          </p>
+          <div className="flex items-center justify-between gap-3 rounded-lg bg-ink-50 p-4">
+            <code className="truncate text-sm text-ink-700">
+              {siteUrl}/api/calendar/{membership.organization.calendarToken}
+            </code>
+            <CopyLinkButton link={`${siteUrl}/api/calendar/${membership.organization.calendarToken}`} />
+          </div>
+          <form action={regenerateCalendarToken} className="mt-3">
+            <button type="submit" className="text-sm text-ink-400 hover:text-red-600">
+              Regenerate link
+            </button>
+          </form>
         </Card>
       )}
     </div>

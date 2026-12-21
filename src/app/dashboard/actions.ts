@@ -166,6 +166,17 @@ export async function createInvite(_prevState: ActionState, formData: FormData):
   return { error: null, success: true };
 }
 
+/** Rotates the org's calendar feed token, e.g. if the link leaked. Any
+ * calendar app already subscribed to the old URL stops receiving updates. */
+export async function regenerateCalendarToken() {
+  const { membership } = await requireAdminMembership();
+  await prisma.organization.update({
+    where: { id: membership.organizationId },
+    data: { calendarToken: randomBytes(16).toString("hex") },
+  });
+  revalidatePath("/dashboard/settings");
+}
+
 export async function revokeInvite(inviteId: string) {
   const { membership } = await requireAdminMembership();
   await prisma.invite.updateMany({
