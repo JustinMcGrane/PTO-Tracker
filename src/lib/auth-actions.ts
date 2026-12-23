@@ -1,4 +1,5 @@
 "use server";
+import { siteOrigin } from "./runtime-urls";
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -45,7 +46,7 @@ export async function signUp(_prevState: AuthActionState, formData: FormData): P
   }
 
   const next = safeNextPathFromForm(formData);
-  const callbackUrl = new URL("/auth/callback", process.env.NEXT_PUBLIC_SITE_URL);
+  const callbackUrl = new URL("/auth/callback", siteOrigin(process.env.VERCEL_ENV, process.env.NEXT_PUBLIC_SITE_URL));
   if (next) callbackUrl.searchParams.set("next", next);
 
   const supabase = await createClient();

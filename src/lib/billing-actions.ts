@@ -1,4 +1,5 @@
 "use server";
+import { siteOrigin } from "./runtime-urls";
 
 import { redirect } from "next/navigation";
 import { requireAdminMembership } from "@/lib/auth";
@@ -35,7 +36,7 @@ export async function startCheckout(plan: "monthly" | "annual") {
     });
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const siteUrl = siteOrigin(process.env.VERCEL_ENV, process.env.NEXT_PUBLIC_SITE_URL);
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     customer: customerId,
@@ -64,7 +65,7 @@ export async function openBillingPortal() {
     redirect("/dashboard/billing");
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const siteUrl = siteOrigin(process.env.VERCEL_ENV, process.env.NEXT_PUBLIC_SITE_URL);
   const portalSession = await stripe.billingPortal.sessions.create({
     customer: subscription.stripeCustomerId,
     return_url: `${siteUrl}/dashboard/billing`,

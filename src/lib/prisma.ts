@@ -1,3 +1,4 @@
+import { prismaUrl } from "./runtime-urls";
 import { PrismaClient } from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as {
@@ -7,6 +8,7 @@ const globalForPrisma = globalThis as unknown as {
 export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
+    datasourceUrl: prismaUrl(process.env.DATABASE_URL),
     log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
   });
 
