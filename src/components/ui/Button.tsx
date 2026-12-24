@@ -4,7 +4,7 @@ import { clsx } from "@/lib/clsx";
 
 const VARIANT_CLASSES = {
   primary:
-    "bg-brand-600 text-white shadow-sm shadow-brand-600/20 hover:bg-brand-700 hover:shadow-md hover:shadow-brand-600/25 focus-visible:outline-brand-600",
+    "bg-brand-700 text-white shadow-sm shadow-brand-600/20 hover:bg-brand-800 hover:shadow-md hover:shadow-brand-600/25 focus-visible:outline-brand-600",
   secondary:
     "bg-white text-ink-800 border border-ink-300 hover:bg-ink-50 focus-visible:outline-ink-400",
   ghost: "text-ink-700 hover:bg-ink-100 focus-visible:outline-ink-400",
