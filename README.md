@@ -57,10 +57,14 @@ cp .env.example .env.local
 
 Fill in the Supabase and database values from step 2. Stripe values can be added in step 5.
 
-### 4. Set up the database
+### 4. Set up a new empty development database
+
+Confirm DATABASE_URL and DIRECT_URL both target the same disposable, empty development database. The December B2B redesign creates the complete starting schema. The earlier single-user schema in prisma/legacy is retained for reference only. Applying both creates duplicate types and tables.
+
+For an existing installation, stop here. Verify the database backup, applied migration history and actual schema separately. If Prisma history is absent, require a reviewed baseline that accounts for the schema already present. Never reset an existing database or mark migrations applied based on a date alone.
 
 ```bash
-npx prisma migrate dev --name init
+npx prisma migrate deploy
 npm run prisma:seed   # optional demo data
 ```
 
@@ -105,7 +109,7 @@ npm run lint
 1. Push this repo to GitHub and import it into Vercel.
 2. Add all variables from `.env.example` in the Vercel project settings, using your production Supabase and Stripe (live mode) values, and set `NEXT_PUBLIC_SITE_URL` to your production domain.
 3. Add a Stripe webhook endpoint pointing at `https://<your-domain>/api/stripe/webhook` and use its signing secret for `STRIPE_WEBHOOK_SECRET`.
-4. Run `npx prisma migrate deploy` against the production database (e.g. via a Vercel build step or manually) before the first deploy.
+4. For an empty database only, review Local setup step 4 before provisioning. Keep migrations out of website builds. Existing databases need a separate migration review before deployment.
 
 ## Notes on the calculation model
 
