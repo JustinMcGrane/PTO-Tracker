@@ -8,7 +8,7 @@ import {
   minutesToHours,
   perHourWorkedRateMinutes,
   periodsPerYear,
-  projectBalanceMinutes,
+  balanceAfterLeave,
 } from "@/lib/pto/calculations";
 import type { AccrualFrequency } from "@/lib/pto/types";
 import { ACCRUAL_FREQUENCY_LABELS } from "@/lib/pto/types";
@@ -21,6 +21,7 @@ const todayISO = () => new Date().toISOString().slice(0, 10);
 
 export function AccrualCalculator() {
   const [startingBalance, setStartingBalance] = useState("0");
+  const [usedHours, setUsedHours] = useState("");
   const [annualAccrual, setAnnualAccrual] = useState("120");
   const [frequency, setFrequency] = useState<AccrualFrequency>("BIWEEKLY");
   const [hoursWorkedPerWeek, setHoursWorkedPerWeek] = useState("40");
@@ -49,7 +50,8 @@ export function AccrualCalculator() {
   const hoursPerDayMinutes = hoursToMinutes(num(hoursPerDay) || 8);
   const target = new Date(`${calculationDate}T00:00:00.000Z`);
 
-  const currentBalanceMinutes = projectBalanceMinutes(config, target);
+  const usedMinutes = hoursToMinutes(Math.max(0, num(usedHours)));
+  const currentBalanceMinutes = balanceAfterLeave(config, target, usedMinutes);
   const perPeriodMinutes =
     frequency === "PER_HOUR_WORKED"
       ? null
@@ -63,7 +65,7 @@ export function AccrualCalculator() {
     { label: "In 30 days", date: addDays(target, 30) },
     { label: "In 90 days", date: addDays(target, 90) },
     { label: "In 1 year", date: addDays(target, 365) },
-  ].map((p) => ({ ...p, minutes: projectBalanceMinutes(config, p.date) }));
+  ].map((p) => ({ ...p, minutes: balanceAfterLeave(config, target, usedMinutes, p.date) }));
 
   function markCompleted() {
     if (!hasInteracted) {
@@ -182,6 +184,18 @@ export function AccrualCalculator() {
               markCompleted();
             }}
           />
+        </FieldGroup>
+
+        <FieldGroup>
+          <Label htmlFor="used-hours">PTO used (hours)</Label>
+          <Input id="used-hours" type="number" min={0} step="any" inputMode="decimal"
+            value={usedHours} onChange={(e) => { setUsedHours(e.target.value); markCompleted(); }} />
+          <HelpText>
+            Enter leave taken since your starting balance. We deduct it on the calculation date,
+            after applying the cap. Earlier leave could have freed up room to earn more.
+            For example, 120 hours earned minus 16 used leaves 104 hours with no cap.
+          </HelpText>
+          {num(usedHours) < 0 && <p role="alert">Enter zero or more hours. Negative entries count as zero.</p>}
         </FieldGroup>
 
         <FieldGroup>

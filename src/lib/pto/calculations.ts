@@ -140,6 +140,14 @@ export function projectBalanceMinutes(config: AccrualConfig, targetDate: Date): 
   return raw;
 }
 
+/** One deduction at the selected date, then resume the original accrual schedule. */
+export function balanceAfterLeave(config: AccrualConfig, asOf: Date, usedMinutes: number, through: Date = asOf): number {
+  const available = projectBalanceMinutes(config, asOf) - Math.max(0, usedMinutes);
+  const uncapped = { ...config, maxBalanceMinutes: null };
+  const earned = projectBalanceMinutes(uncapped, through) - projectBalanceMinutes(uncapped, asOf);
+  return Math.min(available + earned, config.maxBalanceMinutes ?? Infinity);
+}
+
 /**
  * Projected balance on `targetDate` after subtracting any planned vacation
  * that starts on or before that date. Intentionally not clamped at zero, so

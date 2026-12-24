@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   accruedMinutesBetween,
+  balanceAfterLeave,
   calculatePtoPayout,
   calculateVacationPlan,
   countPeriodsElapsed,
@@ -193,5 +194,25 @@ describe("PTO payout", () => {
   it("computes a gross payout rounded to the nearest cent", () => {
     expect(calculatePtoPayout(10, 25)).toBe(250);
     expect(calculatePtoPayout(3.333, 20.005)).toBeCloseTo(66.68, 2);
+  });
+});
+
+describe("balance after PTO used", () => {
+  const policy: AccrualConfig = {
+    asOfDate: d("2026-01-01"), startingBalanceMinutes: 600,
+    maxBalanceMinutes: 600, annualAccrualMinutes: 52 * 60, frequency: "WEEKLY",
+  };
+  it("deducts once after the cap and keeps the weekly accrual boundary", () => {
+    const asOf = d("2026-01-13");
+    expect(balanceAfterLeave(policy, asOf, 120)).toBe(480);
+    expect(balanceAfterLeave(policy, asOf, 120, d("2026-01-15"))).toBe(540);
+    expect(balanceAfterLeave(policy, asOf, 120, d("2026-02-15"))).toBe(600);
+  });
+  it("allows a shortfall and never credits negative usage", () => {
+    expect(balanceAfterLeave(policy, policy.asOfDate, 660)).toBe(-60);
+    expect(balanceAfterLeave(policy, policy.asOfDate, -60)).toBe(600);
+  });
+  it("keeps partial hours in minutes without a cap", () => {
+    expect(balanceAfterLeave({ ...policy, maxBalanceMinutes: null }, d("2026-01-08"), 15)).toBe(645);
   });
 });
