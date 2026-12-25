@@ -1,3 +1,4 @@
+import { approvedForBucket } from "@/lib/pto/approved";
 import { requireAdminMembership } from "@/lib/auth";
 import {
   bucketToAccrualConfig,
@@ -40,7 +41,7 @@ export default async function TeamPage() {
         members.map(async (member) => {
           const bucket = await getOrCreateBucket(policy.id, member.id);
           const config = bucketToAccrualConfig(bucket, policy);
-          const balanceMinutes = projectBalanceWithVacations(config, now, []);
+          const balanceMinutes = projectBalanceWithVacations(config, now, approvedForBucket(member.requests, bucket.id));
           return { memberId: member.id, hours: minutesToHours(balanceMinutes) };
         })
       )

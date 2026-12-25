@@ -1,3 +1,4 @@
+import { approvedForBucket } from "@/lib/pto/approved";
 import { requireActiveSubscription } from "@/lib/auth";
 import {
   bucketToAccrualConfig,
@@ -15,9 +16,7 @@ export default async function FuturePtoPage() {
   const requests = await listRequestsForMember(membership.id);
 
   const config = bucketToAccrualConfig(bucket, policy);
-  const approvedImpacts = requests
-    .filter((r) => r.status === "APPROVED")
-    .map((r) => ({ startDate: r.startDate, hoursRequiredMinutes: r.hoursRequiredMinutes }));
+  const approvedImpacts = approvedForBucket(requests, bucket.id);
 
   return (
     <div className="mx-auto max-w-xl space-y-6">

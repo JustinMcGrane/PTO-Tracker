@@ -1,3 +1,4 @@
+import { approvedForBucket } from "@/lib/pto/approved";
 import { requireActiveSubscription } from "@/lib/auth";
 import {
   bucketToAccrualConfig,
@@ -30,9 +31,7 @@ export default async function DashboardPage() {
   const config = bucketToAccrualConfig(bucket, policy);
   // Only approved requests reduce projected balance — pending ones aren't
   // reserved until an admin signs off.
-  const approvedImpacts = requests
-    .filter((r) => r.status === "APPROVED")
-    .map((r) => ({ startDate: r.startDate, hoursRequiredMinutes: r.hoursRequiredMinutes }));
+  const approvedImpacts = approvedForBucket(requests, bucket.id);
 
   const now = new Date();
   const currentBalanceMinutes = projectBalanceWithVacations(config, now, approvedImpacts);
