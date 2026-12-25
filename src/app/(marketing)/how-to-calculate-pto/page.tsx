@@ -4,9 +4,9 @@ import { ArticleLayout } from "@/components/marketing/ArticleLayout";
 import { ButtonLink } from "@/components/ui/Button";
 import { HowToJsonLd } from "@/components/seo/HowToJsonLd";
 
-const title = "How to Calculate PTO (Step by Step)";
+const title = "How to Calculate PTO with a Formula and Example";
 const description =
-  "A step-by-step guide to calculating your paid time off balance by hand, including accrual, usage, and what to do if your employer caps your balance.";
+  "Divide annual PTO hours by pay periods to find your accrual rate. See how earned hours, time off and balance caps affect your available PTO.";
 
 const STEPS = [
   {
@@ -44,9 +44,19 @@ export default function HowToCalculatePtoPage() {
       <HowToJsonLd name={title} description={description} steps={STEPS} />
       <h1 className="text-3xl sm:text-4xl">How to Calculate PTO</h1>
       <p className="mt-3 text-lg text-ink-600">
-        Whether you&apos;re checking your current balance or estimating what you&apos;ll have
-        before a trip, calculating PTO comes down to three numbers: what you&apos;ve earned, what
-        you&apos;ve used, and any cap your employer sets.
+        <strong>Available PTO = starting balance + hours earned − hours used.</strong>{" "}
+        For a fixed accrual schedule, divide your annual PTO hours by the number of pay
+        periods in the year to find how much you earn each period.
+      </p>
+      <p className="mt-3 text-ink-600">
+        For example, 120 hours a year over 24 pay periods gives you 5 hours per period.
+        If you start with 8 hours, work four pay periods and use 12 hours, you have
+        8 + (4 × 5) − 12 = <strong>16 hours left</strong>.
+      </p>
+      <p className="mt-3 text-ink-600">
+        If your employer caps your balance, apply the cap each time you earn PTO.
+        At a 24-hour cap, taking 8 hours leaves 16. Earning 10 hours afterward brings
+        you back to 24, because only 8 of those hours fit under the cap.
       </p>
 
       <div className="mt-10 space-y-8">
