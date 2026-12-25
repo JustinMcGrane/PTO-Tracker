@@ -92,7 +92,13 @@ export async function getOrganizationByCalendarToken(token: string): Promise<Org
 export async function listOrgMembers(organizationId: string) {
   return prisma.organizationMember.findMany({
     where: { organizationId },
-    include: { user: true },
+    include: {
+      user: true,
+      requests: {
+        where: { organizationId, status: "APPROVED" },
+        select: { status: true, bucketId: true, startDate: true, hoursRequiredMinutes: true },
+      },
+    },
     orderBy: { createdAt: "asc" },
   });
 }
