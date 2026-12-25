@@ -158,11 +158,30 @@ export function projectBalanceWithVacations(
   targetDate: Date,
   vacations: VacationImpact[]
 ): number {
-  const base = projectBalanceMinutes(config, targetDate);
-  const consumed = vacations
-    .filter((v) => isSameOrBefore(v.startDate, targetDate))
-    .reduce((sum, v) => sum + v.hoursRequiredMinutes, 0);
-  return base - consumed;
+  const cap = config.maxBalanceMinutes;
+  const taken = vacations.filter((v) => isSameOrBefore(v.startDate, targetDate));
+  if (cap == null || taken.length === 0) {
+    return projectBalanceMinutes(config, targetDate)
+      - taken.reduce((sum, v) => sum + v.hoursRequiredMinutes, 0);
+  }
+
+  // Use cumulative earnings from the original anchor so leave never shifts
+  // a pay date or introduces rounding at each deduction. Credit pay first
+  // on a shared date, discarding any excess before deducting leave.
+  let balance = config.startingBalanceMinutes;
+  let credited = 0;
+  const advance = (date: Date) => {
+    const earned = accruedMinutesBetween(config, config.asOfDate, date);
+    balance = Math.min(cap, balance + (earned - credited));
+    credited = earned;
+  };
+  taken.sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
+  for (const vacation of taken) {
+    advance(vacation.startDate);
+    balance -= vacation.hoursRequiredMinutes;
+  }
+  advance(targetDate);
+  return balance;
 }
 
 export interface VacationPlanResult {

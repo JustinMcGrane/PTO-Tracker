@@ -7,7 +7,7 @@ import { UsersIcon, ClipboardCheckIcon, SlidersIcon, HistoryIcon } from "@/compo
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { SEAT_PRICE } from "@/lib/plan";
 
-const title = "PTO Tracker & Employee Leave Tracker | Easy Time Off";
+const title = "PTO Tracker for Small Teams | Balances & Approvals";
 const description =
   "Track PTO and leave for your whole team: automatic accrual, time-off requests, one-click approvals and a live balance for everyone. 14-day free trial.";
 
@@ -71,10 +71,11 @@ export default function PtoTrackerPage() {
   return (
     <ArticleLayout>
       <FaqJsonLd faqs={FAQS} />
-      <h1 className="text-3xl sm:text-4xl">Leave management, without the spreadsheet</h1>
+      <h1 className="text-3xl sm:text-4xl">PTO tracker for small teams</h1>
       <p className="mt-3 text-lg text-ink-600">
-        A calculator gives you a snapshot. Easy Time Off keeps that snapshot accurate for your
-        entire team — automatically — as PTO accrues, requests come in, and time off is taken.
+        Employees can check their PTO balance and request time off. Managers can review
+        requests and see who is away on the team calendar. Each approved day off counts
+        against the employee&apos;s balance when the leave starts.
       </p>
 
       <section className="mt-10">
