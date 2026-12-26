@@ -1,7 +1,8 @@
+import { acceptsEvent, canSync } from "@/lib/billing-guard";
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { prisma } from "@/lib/prisma";
-import { stripe, STRIPE_PRICE_IDS } from "@/lib/stripe";
+import { getStripe, STRIPE_PRICE_IDS } from "@/lib/stripe";
 import { track } from "@/lib/analytics";
 
 const STATUS_MAP: Record<Stripe.Subscription.Status, "ACTIVE" | "TRIALING" | "PAST_DUE" | "CANCELED" | "INCOMPLETE" | "UNPAID"> = {
@@ -25,7 +26,8 @@ export async function POST(request: Request) {
 
   let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!);
+    event = getStripe().webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!);
+    if (!acceptsEvent(event.livemode)) throw new Error("Wrong Stripe environment.");
   } catch {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
@@ -38,7 +40,7 @@ export async function POST(request: Request) {
         typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
       if (organizationId && subscriptionId) {
         const priceId = await syncSubscription(organizationId, subscriptionId);
-        track({ name: "subscription_created", plan: priceId === STRIPE_PRICE_IDS.annual ? "annual" : "monthly" });
+        if (priceId) track({ name: "subscription_created", plan: priceId === STRIPE_PRICE_IDS.annual ? "annual" : "monthly" });
       }
       break;
     }
@@ -51,7 +53,7 @@ export async function POST(request: Request) {
         : await prisma.subscription.findFirst({ where: { stripeCustomerId: stripeSub.customer as string } });
       const resolvedOrgId = organizationId ?? existing?.organizationId;
       if (resolvedOrgId) {
-        await syncSubscription(resolvedOrgId, stripeSub.id, stripeSub);
+        await syncSubscription(resolvedOrgId, stripeSub.id);
       }
       break;
     }
@@ -64,10 +66,12 @@ export async function POST(request: Request) {
 
 async function syncSubscription(
   organizationId: string,
-  stripeSubscriptionId: string,
-  preloaded?: Stripe.Subscription
+  stripeSubscriptionId: string
 ): Promise<string | undefined> {
-  const stripeSub = preloaded ?? (await stripe.subscriptions.retrieve(stripeSubscriptionId));
+  const stripeSub = await getStripe().subscriptions.retrieve(stripeSubscriptionId);
+  const current = await prisma.subscription.findUnique({ where: { organizationId } });
+  if (!canSync(current?.stripeSubscriptionId, current?.status, stripeSub.id, stripeSub.status)) return;
+  if (current?.stripeCustomerId && current.stripeCustomerId !== stripeSub.customer) return;
   const status = STATUS_MAP[stripeSub.status];
   const item = stripeSub.items.data[0];
   const priceId = item?.price.id;
