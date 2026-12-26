@@ -1,10 +1,11 @@
 "use server";
 import { siteOrigin } from "./runtime-urls";
 
+import { blocksCheckout, billingOrigin, subscriptionCheckout } from "@/lib/billing-guard";
 import { redirect } from "next/navigation";
 import { requireAdminMembership } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { stripe, STRIPE_PRICE_IDS } from "@/lib/stripe";
+import { getStripe, STRIPE_PRICE_IDS } from "@/lib/stripe";
 import { track } from "@/lib/analytics";
 
 /** Starts a per-seat subscription for the current user's organization,
@@ -14,18 +15,31 @@ import { track } from "@/lib/analytics";
  * trial to avoid being billed. Owner/admin only, like the rest of org
  * management. */
 export async function startCheckout(plan: "monthly" | "annual") {
+  try {
+    return await beginCheckout(plan);
+  } catch (error) {
+    const type = (error as { type?: string } | null)?.type;
+    if (type !== "StripeAuthenticationError" && type !== "StripePermissionError") throw error;
+    // Log only the category. Stripe messages can contain credential fragments.
+    console.error("Checkout unavailable", type);
+    redirect("/dashboard/billing?checkout=unavailable");
+  }
+}
+
+async function beginCheckout(plan: "monthly" | "annual") {
   const { user, membership } = await requireAdminMembership();
 
   const organizationId = membership.organizationId;
   const subscription = await prisma.subscription.findUnique({ where: { organizationId } });
   const memberCount = await prisma.organizationMember.count({ where: { organizationId } });
 
+  if (blocksCheckout(subscription?.status)) redirect("/dashboard/billing");
   let customerId = subscription?.stripeCustomerId ?? null;
   if (!customerId) {
-    const customer = await stripe.customers.create({
+    const customer = await getStripe().customers.create({
       email: user.email,
       metadata: { organizationId },
-    });
+    }, { idempotencyKey: `pto:customer:${organizationId}` });
     customerId = customer.id;
     await prisma.subscription.upsert({
       where: { organizationId },
@@ -36,8 +50,8 @@ export async function startCheckout(plan: "monthly" | "annual") {
     });
   }
 
-  const siteUrl = siteOrigin(process.env.VERCEL_ENV, process.env.NEXT_PUBLIC_SITE_URL);
-  const session = await stripe.checkout.sessions.create({
+  const siteUrl = billingOrigin(siteOrigin(process.env.VERCEL_ENV, process.env.NEXT_PUBLIC_SITE_URL));
+  const session = await subscriptionCheckout(getStripe(), organizationId, {
     mode: "subscription",
     customer: customerId,
     line_items: [{ price: STRIPE_PRICE_IDS[plan], quantity: Math.max(memberCount, 1) }],
@@ -48,6 +62,7 @@ export async function startCheckout(plan: "monthly" | "annual") {
     metadata: { organizationId },
   });
 
+  if (!session) redirect("/dashboard/billing");
   track({ name: "premium_checkout_started", plan });
 
   if (!session.url) throw new Error("Stripe did not return a checkout URL.");
@@ -65,8 +80,8 @@ export async function openBillingPortal() {
     redirect("/dashboard/billing");
   }
 
-  const siteUrl = siteOrigin(process.env.VERCEL_ENV, process.env.NEXT_PUBLIC_SITE_URL);
-  const portalSession = await stripe.billingPortal.sessions.create({
+  const siteUrl = billingOrigin(siteOrigin(process.env.VERCEL_ENV, process.env.NEXT_PUBLIC_SITE_URL));
+  const portalSession = await getStripe().billingPortal.sessions.create({
     customer: subscription.stripeCustomerId,
     return_url: `${siteUrl}/dashboard/billing`,
   });
@@ -81,12 +96,12 @@ export async function adjustSeatCount(organizationId: string, delta: number) {
   const subscription = await prisma.subscription.findUnique({ where: { organizationId } });
   if (!subscription?.stripeSubscriptionId) return;
 
-  const stripeSub = await stripe.subscriptions.retrieve(subscription.stripeSubscriptionId);
+  const stripeSub = await getStripe().subscriptions.retrieve(subscription.stripeSubscriptionId);
   const item = stripeSub.items.data[0];
   if (!item) return;
 
   const newQuantity = Math.max((item.quantity ?? 1) + delta, 1);
-  await stripe.subscriptionItems.update(item.id, {
+  await getStripe().subscriptionItems.update(item.id, {
     quantity: newQuantity,
     proration_behavior: "create_prorations",
   });

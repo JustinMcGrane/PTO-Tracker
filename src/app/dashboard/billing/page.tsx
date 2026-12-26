@@ -13,7 +13,10 @@ const FEATURES = [
   "Full PTO history and CSV export",
 ];
 
-export default async function BillingPage() {
+export default async function BillingPage({ searchParams }: {
+  searchParams: Promise<{ checkout?: string }>;
+}) {
+  const unavailable = (await searchParams).checkout === "unavailable";
   const user = await requireUser();
   const membership = await getMembership(user.id);
   if (!membership) redirect("/dashboard/onboarding");
@@ -39,6 +42,11 @@ export default async function BillingPage() {
         </p>
       </div>
 
+      {unavailable && isAdmin && !subscribed && (
+        <p role="alert" className="text-sm text-red-700">
+          We couldn’t start checkout. Please try again later or contact support.
+        </p>
+      )}
       {subscribed ? (
         <Card>
           <h2 className="text-lg text-ink-900">Your subscription</h2>
