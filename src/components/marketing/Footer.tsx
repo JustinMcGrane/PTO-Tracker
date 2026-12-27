@@ -26,6 +26,8 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Product",
     links: [
       { href: "/pto-tracker", label: "Why Easy Time Off" },
+      { href: "/demo", label: "Approval demo" },
+      { href: "/pto-tracker-template", label: "Excel PTO tracker" },
       { href: "/pricing", label: "Pricing" },
       { href: "/compare", label: "Compare" },
       { href: "/signup", label: "Sign up" },

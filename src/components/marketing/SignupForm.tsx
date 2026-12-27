@@ -8,7 +8,7 @@ import { TRIAL_CARD_DISCLOSURE } from "@/lib/plan";
 
 const initialState: AuthActionState = { error: null };
 
-export function SignupForm({ next }: { next?: string }) {
+export function SignupForm({ next, source }: { next?: string; source?: string }) {
   const [state, formAction, isPending] = useActionState(signUp, initialState);
   const isInvite = Boolean(next);
 
@@ -25,6 +25,7 @@ export function SignupForm({ next }: { next?: string }) {
 
   return (
     <form action={formAction} className="space-y-1">
+      {!next && <input type="hidden" name="source" value={source ?? "direct"} />}
       {next && <input type="hidden" name="next" value={next} />}
       <FieldGroup>
         <Label htmlFor="email">Email</Label>

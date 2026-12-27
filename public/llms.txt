@@ -12,7 +12,7 @@ Public calculators and guides on this site are provided for informational purpos
 
 ## Calculators
 
-- [PTO Calculator](https://www.easytimeoff.com/pto-calculator): Convert PTO hours to days and see available paid time off. Enter earned hours, used hours, and hours in a workday; the calculator subtracts used from earned and shows the balance in hours and workdays. Nothing is saved unless you subscribe to track PTO automatically.
+- [PTO Calculator](https://www.easytimeoff.com/pto-calculator): Convert PTO hours to days and see available paid time off. Enter earned hours, used hours, and hours in a workday; the calculator subtracts used from earned and shows the balance in hours and workdays. Download the estimate locally or set up team tracking separately.
 - [PTO Accrual Calculator](https://www.easytimeoff.com/pto-accrual-calculator): Project a PTO balance on any future date from starting balance, annual hours, start date, accrual frequency, optional balance cap, and workday length. Supports weekly, biweekly, semimonthly, monthly, annual, and per-hour-worked accrual.
 - [PTO Payout Calculator](https://www.easytimeoff.com/pto-payout-calculator): Estimate the gross cash value of unused PTO as hours multiplied by hourly rate, before taxes. Whether payout is required depends on employer policy and local law; the estimate is informational, not legal or tax advice.
 - [Working Days Calculator](https://www.easytimeoff.com/working-days-calculator): Count weekdays in a full year or between two dates. Weekends are always excluded. An optional toggle also excludes the 11 US federal holidays on their observed days off (Saturday holidays on the Friday before, Sunday holidays on the Monday after). Includes a 2025-2030 table; 2027 has 261 weekdays and 249 working days.
@@ -30,3 +30,10 @@ Public calculators and guides on this site are provided for informational purpos
 
 - [Privacy Policy](https://www.easytimeoff.com/privacy): Last updated December 2026. Describes account and organization data collected, Stripe payment processing, use of data to operate the service, organization-scoped access, retention and deletion, and contact at support@easytimeoff.com. The policy states that Easy Time Off does not sell data to third parties and does not use PTO or employee data for advertising.
 - [Terms of Service](https://www.easytimeoff.com/terms): Last updated December 2026. Covers permitted use, subscriptions and billing, account roles, cancellation and data, no-warranty terms, changes to the terms, and contact at support@easytimeoff.com. New subscriptions include a 14-day free trial and convert to $3 per seat per month or $30 per seat per year unless cancelled first.
+
+## Resources
+
+- [Free Excel PTO tracker](https://www.easytimeoff.com/pto-tracker-template)
+- [Interactive approval demo](https://www.easytimeoff.com/demo)
+- [Timetastic comparison](https://www.easytimeoff.com/timetastic-alternative)
+- [Vacation Tracker comparison](https://www.easytimeoff.com/vacation-tracker-alternative)

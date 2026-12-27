@@ -114,6 +114,7 @@ export default function ComparePage() {
       <section className="border-t border-ink-200 bg-white py-16 sm:py-20">
         <Container className="max-w-2xl">
           <h2 className="text-2xl sm:text-3xl">How it stacks up</h2>
+          <p className="mt-4">Compare costs with <Link className="underline" href="/timetastic-alternative">Timetastic</Link> or <Link className="underline" href="/vacation-tracker-alternative">Vacation Tracker</Link> for your team size.</p>
           <p className="mt-3 text-ink-600">
             For five employees, Easy Time Off costs ${SEAT_PRICE.monthly * 5} per month on the monthly plan. Compare the total bill for your team, including any minimum charge.
           </p>

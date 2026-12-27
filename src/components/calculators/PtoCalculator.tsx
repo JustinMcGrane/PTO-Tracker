@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { hoursToMinutes, minutesToDays, minutesToHours } from "@/lib/pto/calculations";
+import { CalculatorNext } from "@/components/marketing/NextStep";
 import { track } from "@/lib/analytics";
 import { Card } from "@/components/ui/Card";
 import { FieldGroup, HelpText, Input, Label } from "@/components/ui/Field";
-import { ButtonLink } from "@/components/ui/Button";
+
 
 export function PtoCalculator() {
   const [hoursPerDay, setHoursPerDay] = useState("8");
@@ -88,12 +89,7 @@ export function PtoCalculator() {
         </p>
       </div>
 
-      <div className="mt-6 flex flex-col items-center gap-2 text-center">
-        <p className="text-sm text-ink-600">Save this and see how it grows over time.</p>
-        <ButtonLink href="/signup" size="sm">
-          Track my PTO
-        </ButtonLink>
-      </div>
+      <CalculatorNext source="pto" summary={`${earnedHours || 0} earned − ${usedHours || 0} used = ${result.availableHours.toFixed(1)} hours (${result.availableDays.toFixed(1)} days at ${hoursPerDay || 8} hours/day)`} />
     </Card>
   );
 }

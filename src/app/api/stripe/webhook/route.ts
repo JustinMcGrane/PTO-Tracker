@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { prisma } from "@/lib/prisma";
 import { stripe, STRIPE_PRICE_IDS } from "@/lib/stripe";
-import { track } from "@/lib/analytics";
+import { record } from "@/lib/record-metric";
 
 const STATUS_MAP: Record<Stripe.Subscription.Status, "ACTIVE" | "TRIALING" | "PAST_DUE" | "CANCELED" | "INCOMPLETE" | "UNPAID"> = {
   active: "ACTIVE",
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
         typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
       if (organizationId && subscriptionId) {
         const priceId = await syncSubscription(organizationId, subscriptionId);
-        track({ name: "subscription_created", plan: priceId === STRIPE_PRICE_IDS.annual ? "annual" : "monthly" });
+        record("subscription_created", priceId === STRIPE_PRICE_IDS.annual ? "annual" : "monthly");
       }
       break;
     }

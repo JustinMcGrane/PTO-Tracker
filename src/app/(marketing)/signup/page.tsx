@@ -1,3 +1,5 @@
+import { Estimate } from "@/components/marketing/NextStep";
+import { source } from "@/lib/metrics";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -16,9 +18,10 @@ export const metadata: Metadata = {
 export default async function SignupPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; from?: string }>;
 }) {
-  const { next } = await searchParams;
+  const { next, from } = await searchParams;
+  const origin = next ? "direct" : source.safeParse(from).data ?? "direct";
   const user = await getSupabaseUser();
   if (user) redirect(next ?? "/dashboard");
 
@@ -31,8 +34,9 @@ export default async function SignupPage({
             ? "Create your account to accept the invite and see your PTO balance."
             : `14-day free trial, then $${SEAT_PRICE.monthly}/seat/month or $${SEAT_PRICE.annual}/seat/year. Cancel anytime. ${TRIAL_CARD_DISCLOSURE}`}
         </p>
+        {!next && <Estimate source={origin} />}
         <Card>
-          <SignupForm next={next} />
+          <SignupForm source={origin} next={next} />
         </Card>
         <p className="mt-6 text-center text-sm text-ink-600">
           Already have an account?{" "}

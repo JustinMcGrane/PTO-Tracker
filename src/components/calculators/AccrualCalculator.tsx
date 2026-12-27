@@ -12,10 +12,11 @@ import {
 } from "@/lib/pto/calculations";
 import type { AccrualFrequency } from "@/lib/pto/types";
 import { ACCRUAL_FREQUENCY_LABELS } from "@/lib/pto/types";
+import { CalculatorNext } from "@/components/marketing/NextStep";
 import { track } from "@/lib/analytics";
 import { Card } from "@/components/ui/Card";
 import { FieldGroup, HelpText, Input, Label, Select } from "@/components/ui/Field";
-import { ButtonLink } from "@/components/ui/Button";
+
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
@@ -263,14 +264,7 @@ export function AccrualCalculator() {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col items-center gap-2 text-center">
-        <p className="text-sm text-ink-600">
-          Save this policy and we&apos;ll keep these projections up to date automatically.
-        </p>
-        <ButtonLink href="/signup" size="sm">
-          Track my PTO
-        </ButtonLink>
-      </div>
+      <CalculatorNext source="accrual" summary={`${minutesToHours(currentBalanceMinutes).toFixed(1)} hours on ${calculationDate}\n${annualAccrual || 0} hours/year · ${ACCRUAL_FREQUENCY_LABELS[frequency]} · ${hoursPerDay || 8} hours/day\nStarting hours: ${startingBalance || 0} on ${employmentStartDate} · Used: ${usedHours || 0} · Cap: ${maxBalance || "none"}`} />
     </Card>
   );
 }

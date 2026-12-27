@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { requireAdminMembership } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { stripe, STRIPE_PRICE_IDS } from "@/lib/stripe";
-import { track } from "@/lib/analytics";
+import { record } from "@/lib/record-metric";
 
 /** Starts a per-seat subscription for the current user's organization,
  * quantity = current member count (at least 1, covering the owner's own
@@ -48,7 +48,7 @@ export async function startCheckout(plan: "monthly" | "annual") {
     metadata: { organizationId },
   });
 
-  track({ name: "premium_checkout_started", plan });
+  record("premium_checkout_started", plan);
 
   if (!session.url) throw new Error("Stripe did not return a checkout URL.");
   redirect(session.url);
