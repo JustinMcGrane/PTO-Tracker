@@ -139,13 +139,10 @@ export default function AccrualCalculatorPage() {
         <section className="rounded-xl border border-ink-200 bg-ink-50 p-6">
           <h2 className="text-lg">Planning a specific vacation?</h2>
           <p className="mt-2 text-ink-600">
-            Subscribe to save this accrual policy, plan vacations against your projected balance,
-            and get an updated PTO forecast automatically — no need to recalculate by hand. See
-            also the{" "}
+            Download your estimate above to compare it with a later date. To estimate a cash payment, use the{" "}
             <Link href="/pto-payout-calculator" className="font-medium text-brand-700 hover:text-brand-800">
               PTO payout calculator
-            </Link>{" "}
-            if you&apos;re estimating the cash value of unused time off.
+            </Link>.
           </p>
         </section>
       </div>

@@ -17,7 +17,6 @@ import {
 } from "@/lib/pto/queries";
 import { formatDate } from "@/lib/pto/format";
 import { adjustSeatCount } from "@/lib/billing-actions";
-import { track } from "@/lib/analytics";
 import { sendEmail } from "@/lib/email";
 import { notifyChat } from "@/lib/chat-notify";
 
@@ -336,7 +335,6 @@ export async function createTimeOffRequest(_prevState: ActionState, formData: Fo
     },
   });
 
-  track({ name: "vacation_created", hoursRequired: data.hoursRequired });
   revalidatePath("/dashboard/requests");
   revalidatePath("/dashboard");
 

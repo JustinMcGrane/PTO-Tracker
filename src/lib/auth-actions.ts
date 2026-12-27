@@ -4,7 +4,8 @@ import { siteOrigin } from "./runtime-urls";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { track } from "@/lib/analytics";
+import { source } from "@/lib/metrics";
+import { record } from "@/lib/record-metric";
 import { safeNextPath } from "@/lib/safe-next-path";
 
 const credentialsSchema = z.object({
@@ -61,7 +62,10 @@ export async function signUp(_prevState: AuthActionState, formData: FormData): P
     return { error: error.message };
   }
 
-  track({ name: "signup_completed" });
+  // An accepted signup may still require email confirmation.
+  if (!next && data.user?.identities?.length) {
+    record("signup_accepted", source.safeParse(formData.get("source")).data ?? "direct");
+  }
 
   // If email confirmation is required, there's no session yet — the user
   // continues once they click the link in their inbox (handled by

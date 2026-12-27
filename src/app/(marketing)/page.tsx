@@ -93,6 +93,7 @@ export default function HomePage() {
             <ButtonLink href="/pto-calculator" size="lg" variant="secondary">
               Calculate PTO
             </ButtonLink>
+            <ButtonLink href="/demo" size="lg" variant="ghost">Try the demo</ButtonLink>
           </div>
           <p className="mt-5 text-sm text-ink-500">
             14-day free trial · ${SEAT_PRICE.monthly}/seat/mo after · Cancel anytime ·{" "}

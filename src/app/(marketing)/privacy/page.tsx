@@ -49,6 +49,16 @@ export default function PrivacyPage() {
         </section>
 
         <section className="mt-8">
+          <h2 className="text-xl">Calculator estimates and usage counts</h2>
+          <p className="mt-3 text-ink-600">
+            When you choose team setup, this tab can keep a summary of your estimate for display
+            at signup for up to 15 minutes. It excludes pay rates and payout amounts. Close the tab
+            to clear session storage. Downloads stay on your device. We count interactions, signup
+            requests, checkouts and subscription events by day to improve the service. These counts
+            contain no calculator entries, employee details, email addresses or user identifiers.
+          </p>
+        </section>
+        <section className="mt-8">
           <h2 className="text-xl">Who can see your organization&apos;s data</h2>
           <p className="mt-3 text-ink-600">
             Data is scoped to your organization. Employees can see their own balance and request

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { countWorkingDays } from "@/lib/working-days";
+import { CalculatorNext } from "@/components/marketing/NextStep";
 import { track } from "@/lib/analytics";
 import { Card } from "@/components/ui/Card";
 import { FieldGroup, HelpText, Input, Label } from "@/components/ui/Field";
@@ -129,6 +130,7 @@ export function WorkingDaysCalculator() {
           {result.weekendDays === 1 ? "" : "s"})
         </p>
       </div>
+      <CalculatorNext source="working-days" summary={`${result.workingDays} working days from ${range.start} to ${range.end} · Federal holidays ${excludeHolidays ? "excluded" : "included"}`} />
     </Card>
   );
 }

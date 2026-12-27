@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { calculatePtoPayout, hourlyRateFromSalary } from "@/lib/pto/calculations";
 import { formatCurrency } from "@/lib/pto/format";
+import { CalculatorNext } from "@/components/marketing/NextStep";
 import { track } from "@/lib/analytics";
 import { Card } from "@/components/ui/Card";
 import { FieldGroup, HelpText, Input, Label } from "@/components/ui/Field";
-import { ButtonLink } from "@/components/ui/Button";
+
 import { clsx } from "@/lib/clsx";
 
 type Mode = "rate" | "salary";
@@ -133,11 +134,7 @@ export function PayoutCalculator() {
         regulations for your specific situation.
       </p>
 
-      <div className="mt-6 flex flex-col items-center gap-2 text-center">
-        <ButtonLink href="/signup" size="sm">
-          Track my PTO
-        </ButtonLink>
-      </div>
+      <CalculatorNext source="payout" summary={`${num(ptoHours)} unused hours. Pay information stays on the calculator.`} download={`${num(ptoHours)} hours at ${formatCurrency(derivedHourlyRate)} per hour · Estimated gross payout ${formatCurrency(payout)}`} />
     </Card>
   );
 }
