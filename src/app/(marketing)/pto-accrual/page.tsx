@@ -56,6 +56,17 @@ export default function PtoAccrualPage() {
       <div className="mt-10 space-y-8">
           <section>
             <h2 className="text-xl">Accrual-based PTO</h2>
+          <p className="mt-3 text-ink-600">Compare the starting balances below for a new hire with no carryover. Use the <Link className="font-medium text-brand-700 underline underline-offset-2" href="/pto-tracker">team PTO tracker</Link> to follow requests and approvals.</p>
+            <table className="mt-4 w-full text-left text-sm">
+              <caption className="mb-2 text-left font-medium">After one month with no time taken</caption>
+              <thead><tr><th scope="col">Policy</th><th scope="col">Available time</th></tr></thead>
+              <tbody>
+                <tr><td>10 hours earned monthly</td><td>10 hours</td></tr>
+                <tr><td>120 hours granted on hire</td><td>120 hours</td></tr>
+                <tr><td>Unlimited leave</td><td>Subject to approval</td></tr>
+              </tbody>
+            </table>
+            <p className="mt-3 text-ink-600">For an accrual plan, check when the first credit posts</p>
             <p className="mt-3 text-ink-600">
               The most common model. You earn a portion of your annual allowance each pay period,
               so your balance grows gradually over the year rather than arriving all at once. See{" "}

@@ -56,13 +56,19 @@ export default function AccrualCalculatorPage() {
       <div className="mx-auto max-w-2xl text-center">
         <h1 className="text-3xl sm:text-4xl">PTO Accrual Calculator</h1>
         <p className="mt-3 text-lg text-ink-600">
-          See exactly how much PTO you&apos;ll have on any future date — accounting for your accrual
-          rate, frequency, and any balance cap.
+          Estimate your PTO on a future date using your pay schedule or hours worked, time taken and balance cap.
         </p>
       </div>
 
       <div className="mx-auto mt-10 max-w-3xl">
         <AccrualCalculator />
+        <aside className="mt-6 rounded-xl bg-ink-50 p-5 text-sm text-ink-700">
+          <h2 className="text-lg">Example for an hourly employee</h2>
+          <p className="mt-2">At 0.05 hours of PTO per hour worked, 72 eligible hours earn 3.6 hours of PTO.
+            Add that to a 10-hour balance and subtract 4 hours of leave to get 9.6 hours.</p>
+          <p className="mt-2">With a 12-hour cap, this calculator limits the balance to 12 before deducting
+            the 4 hours, leaving 8. If you took leave earlier, you may have earned more. Check the dates on your pay stubs.</p>
+        </aside>
       </div>
 
       <div className="mx-auto mt-10 max-w-2xl">

@@ -56,6 +56,7 @@ export default function PayoutCalculatorPage() {
       <div className="mx-auto mt-16 max-w-2xl space-y-8">
         <section>
           <h2 className="text-xl">How PTO payout works</h2>
+          <p className="mt-3 text-ink-600">If your employer pays out 32 unused hours at $25 per hour, the gross amount is $800. If only 24 hours qualify, enter 24 to estimate the $600 gross payment before withholding.</p>
           <p className="mt-3 text-ink-600">
             PTO payout is the cash value of unused paid time off, typically paid when you leave a
             job (and, at some employers, on request or year-end). The math is straightforward —

@@ -80,6 +80,7 @@ export default function PtoTrackerPage() {
 
       <section className="mt-10">
         <h2 className="text-xl">The problem with spreadsheets and email threads</h2>
+          <p className="mt-3 text-ink-600">Imagine a balance of 24 hours. A pay period adds 4 hours, bringing it to 28. Once a manager approves an 8-hour day off, the balance falls to 20 hours. The employee and manager can both check that figure before the next request. See <Link className="font-medium text-brand-700 underline underline-offset-2" href="/pricing">pricing for your team</Link>.</p>
         <p className="mt-3 text-ink-600">
           Most small businesses track PTO in a shared spreadsheet or by digging through old
           emails each time someone asks how much time they have left. That works until the

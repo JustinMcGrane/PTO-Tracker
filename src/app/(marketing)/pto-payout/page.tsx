@@ -61,9 +61,7 @@ export default function PtoPayoutPage() {
           <h2 className="text-xl">Is PTO payout required by law?</h2>
           <p className="mt-3 text-ink-600">
             This varies significantly by location and isn&apos;t something a calculator can tell
-            you definitively. In the United States, some states (like California) treat accrued
-            PTO as earned wages that must be paid out, while others leave it entirely to employer
-            policy. Outside the U.S., rules differ by country. This page is informational only —
+            you definitively. The <a className="font-medium text-brand-700 underline underline-offset-2" href="https://www.dir.ca.gov/dlse/faq_vacation.htm">California Labor Commissioner</a> explains that earned, unused vacation generally must be paid at the final rate of pay when employment ends. A combined vacation and sick leave bank can fall under vacation rules. Separate sick leave can have different rules. Other states vary. Outside the U.S., rules differ by country. This page is informational only —
             for a definitive answer, check your employee handbook, your offer letter, or a local
             employment attorney.
           </p>

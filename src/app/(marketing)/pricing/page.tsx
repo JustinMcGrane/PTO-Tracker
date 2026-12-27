@@ -106,14 +106,14 @@ export default function PricingPage() {
                 Start your free 14-day trial
               </ButtonLink>
               <p className="mt-3 text-center text-xs text-ink-500">
-                No credit card to sign up. Cancel anytime.
+                Create an account without a card. A card is required to start the 14-day trial. Cancel anytime.
               </p>
             </Card>
             <p className="mt-6 text-center text-sm text-ink-600">
               Want a closer look first?{" "}
               <Link href="/pto-tracker" className="font-medium text-brand-700 hover:text-brand-800">
                 See how the PTO tracker works
-              </Link>
+              </Link> or <Link className="font-medium text-brand-700 underline underline-offset-2" href="/compare">compare leave management tools</Link>
               .
             </p>
           </div>
