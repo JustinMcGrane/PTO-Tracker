@@ -45,6 +45,7 @@ export default function AboutPage() {
 
       <section className="mt-10">
         <h2 className="text-xl">How it works</h2>
+          <p className="mt-3 text-ink-600">Our free calculators run in your browser. To check an estimate, compare the starting balance, accrual dates and hours used with your pay stub. Your employer’s policy determines which hours qualify.</p>
         <p className="mt-3 text-ink-600">
           An admin sets up your company&apos;s PTO policy once — accrual rate, workday length,
           and any balance cap. Employees are invited with a shareable link, and each one gets

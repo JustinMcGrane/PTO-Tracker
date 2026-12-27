@@ -109,8 +109,8 @@ export default function HomePage() {
           <div className="mx-auto max-w-xl text-center">
             <h2 className="text-2xl sm:text-3xl">Free calculators, no account needed</h2>
             <p className="mt-3 text-ink-600">
-              Every calculator runs instantly in the browser — useful on their own, and the same
-              math that powers the full platform.
+              Learn <Link className="font-medium text-brand-700 underline underline-offset-2" href="/how-to-calculate-pto">how to calculate PTO</Link> with a worked example, or use a calculator below.
+              For ongoing balances and approvals, see the <Link className="font-medium text-brand-700 underline underline-offset-2" href="/pto-tracker">PTO tracker for small teams</Link>.
             </p>
           </div>
 

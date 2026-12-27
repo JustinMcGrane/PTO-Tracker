@@ -73,6 +73,7 @@ export default function WorkingDaysCalculatorPage() {
       <div className="mx-auto mt-16 max-w-2xl space-y-8">
         <section>
           <h2 className="text-xl">How this calculator works</h2>
+          <p className="mt-3 text-ink-600">For a Monday–Friday schedule, 2027 has 261 weekdays and 12 observed holiday dates, leaving 249 working days. The extra date is December 31, when New Year’s Day 2028 is observed. See the <a className="font-medium text-brand-700 underline underline-offset-2" href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/">U.S. Office of Personnel Management holiday calendar</a>.</p>
           <p className="mt-3 text-ink-600">
             Pick a full calendar year, or any custom date range, and the calculator counts every
             weekday (Monday through Friday) in it. Weekends are always excluded; turn on the

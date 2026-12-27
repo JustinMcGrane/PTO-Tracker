@@ -5,7 +5,7 @@ import { EmployerNextStep } from "@/components/marketing/EmployerNextStep";
 import { Container } from "@/components/ui/Container";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
-const title = "Free PTO Calculator: Time Off Hours to Days";
+const title = "Free PTO Balance Calculator – Hours Earned Minus Hours Used";
 const description =
   "Free PTO and paid time off calculator: subtract time used from time earned and see your available balance in hours and days. No sign-up needed.";
 
@@ -46,8 +46,7 @@ export default function PtoCalculatorPage() {
       <div className="mx-auto max-w-2xl text-center">
         <h1 className="text-3xl sm:text-4xl">PTO Calculator</h1>
         <p className="mt-3 text-lg text-ink-600">
-          Convert PTO hours to days and see exactly how much paid time off you have available right
-          now.
+          Subtract time taken from PTO earned to find your remaining balance in hours and workdays.
         </p>
       </div>
 
@@ -75,14 +74,11 @@ export default function PtoCalculatorPage() {
         </section>
 
         <section>
-          <h2 className="text-xl">PTO hours to days, quick reference</h2>
-          <p className="mt-3 text-ink-600">On an 8-hour workday:</p>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-600">
-            <li>8 PTO hours = 1 day</li>
-            <li>20 PTO hours = 2.5 days</li>
-            <li>40 PTO hours = 5 days (one work week)</li>
-            <li>80 PTO hours = 10 days (two work weeks)</li>
-          </ul>
+          <h2 className="text-xl">Can you take a full week off?</h2>
+          <p className="mt-3 text-ink-600">
+            If you earned 56 hours and used 20, you have 36 left. Five 8-hour shifts require
+            40 hours, so you need 4 more. Three 12-hour shifts use exactly 36 hours.
+          </p>
           <p className="mt-3 text-ink-600">
             For more values and the formula for other workday lengths, see the{" "}
             <Link href="/pto-hours-to-days" className="font-medium text-brand-700 hover:text-brand-800">

@@ -41,6 +41,7 @@ export default function PtoHoursToDaysPage() {
 
       <section className="mt-10">
         <h2 className="text-xl">The formula</h2>
+          <p className="mt-3 text-ink-600">For 60 hours of PTO, a 7.5-hour schedule gives you 8 days. The same balance covers 7.5 eight-hour days, 6 ten-hour days or 5 twelve-hour shifts.</p>
         <p className="mt-3 text-ink-600">
           Divide your PTO hours by the number of hours in your standard workday:
         </p>

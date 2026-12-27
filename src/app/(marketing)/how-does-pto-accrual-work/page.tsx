@@ -90,6 +90,7 @@ export default function HowAccrualWorksPage() {
 
         <section>
           <h2 className="text-xl">A worked example</h2>
+          <p className="mt-3 text-ink-600">At 4 hours every two weeks, your first three paydays bring your balance to 4, 8 and 12 hours. Taking one 8-hour day after the third payday leaves 4 hours. The next payday brings you back to 8.</p>
           <p className="mt-3 text-ink-600">
             Say you&apos;re granted 104 hours a year (13 days), accrued biweekly, with no starting
             balance. That&apos;s 104 ÷ 26 = 4 hours added every two weeks. After 6 months (about

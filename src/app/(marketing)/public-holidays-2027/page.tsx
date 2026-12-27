@@ -63,12 +63,13 @@ export default function PublicHolidays2027Page() {
       <h1 className="text-3xl sm:text-4xl">US Public Holidays 2027</h1>
       <p className="mt-3 text-lg text-ink-600">
         The 11 US federal holidays for {YEAR}, with the date each one falls on and the day federal
-        employees actually get off. {moved.length} of them land on a weekend in {YEAR}, so the day
+        employees on a standard Monday–Friday schedule generally observe. {moved.length} of them land on a weekend in {YEAR}, so the day
         off moves to the nearest Friday or Monday.
       </p>
 
       <section className="mt-10">
         <h2 className="text-xl">US federal holiday dates for {YEAR}</h2>
+          <p className="mt-3 text-ink-600">Check the <a className="font-medium text-brand-700 underline underline-offset-2" href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/">U.S. Office of Personnel Management holiday calendar</a> for federal observance dates. Private employers set their own holiday schedules.</p>
         <div className="mt-4 overflow-x-auto rounded-lg border border-ink-200">
           <table className="w-full text-sm">
             <thead className="bg-ink-50 text-left text-ink-700">
