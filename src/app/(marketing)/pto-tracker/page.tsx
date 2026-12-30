@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ApprovalExample from "../demo/Example";
 import { ArticleLayout } from "@/components/marketing/ArticleLayout";
 import { Card } from "@/components/ui/Card";
 import { IconBadge } from "@/components/marketing/IconBadge";
@@ -67,6 +68,39 @@ const FAQS = [
   },
 ];
 
+const REQUEST_STEPS = [
+  {
+    title: "The employee picks their dates",
+    description:
+      "They choose a leave type and the first and last day. The hours fill in from working days, and US holidays are left out if your policy excludes them.",
+  },
+  {
+    title: "They see the effect on their balance",
+    description:
+      "The request shows the projected balance before and after the time off, including PTO they'll earn between now and then.",
+  },
+  {
+    title: "An owner or admin decides",
+    description:
+      "You get an email with a link to review the request. Pending requests don't use up any hours. Only an approval does.",
+  },
+  {
+    title: "Everyone stays up to date",
+    description:
+      "The employee is emailed your decision, and approved time off appears on the team calendar. You can also follow that calendar from Google Calendar, Outlook or Apple Calendar.",
+  },
+];
+
+const SPREADSHEET_COMPARISON = [
+  { task: "Adding earned PTO", spreadsheet: "Update formulas or type it in", easyTimeOff: "Added on your accrual schedule" },
+  { task: "Requesting time off", spreadsheet: "Email or message, then edit the sheet", easyTimeOff: "Employee submits it, you approve or deny" },
+  { task: "Checking a balance", spreadsheet: "Ask whoever keeps the sheet", easyTimeOff: "Each employee sees their own" },
+  { task: "Seeing who is away", spreadsheet: "Keep a separate calendar", easyTimeOff: "Shared team calendar" },
+  { task: "Cost", spreadsheet: "Free", easyTimeOff: `$${SEAT_PRICE.monthly} per seat a month` },
+];
+
+const linkClass = "font-medium text-brand-700 underline underline-offset-2";
+
 export default function PtoTrackerPage() {
   return (
     <ArticleLayout>
@@ -100,6 +134,30 @@ export default function PtoTrackerPage() {
       </section>
 
       <section className="mt-10">
+        <h2 className="text-xl">How a time-off request works</h2>
+        <ol className="mt-4 space-y-4">
+          {REQUEST_STEPS.map((step, index) => (
+            <li key={step.title} className="flex gap-3">
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-semibold text-brand-800"
+              >
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="text-base text-ink-900">{step.title}</h3>
+                <p className="mt-1 text-ink-600">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 text-ink-600">
+          Try the manager&apos;s side below. It uses a made-up employee and changes no real accounts.
+        </p>
+        <ApprovalExample />
+      </section>
+
+      <section className="mt-10">
         <h2 className="text-xl">What Easy Time Off does</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {FEATURES.map((feature) => (
@@ -122,6 +180,52 @@ export default function PtoTrackerPage() {
           time off shows on the team calendar, so you can see who is out before you approve
           the next request. Easy Time Off tracks balances and requests; it doesn&apos;t manage
           legal leave-of-absence cases such as FMLA paperwork.
+        </p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl">Spreadsheet or PTO tracker?</h2>
+        <p className="mt-3 text-ink-600">
+          A spreadsheet can be enough when one person looks after a few balances. If that&apos;s you,
+          use our <Link href="/pto-tracker-template" className={linkClass}>free Excel PTO tracker</Link>.
+          A tracker starts to help when several people request, approve and check time off.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <caption className="sr-only">Tracking PTO in a spreadsheet compared with Easy Time Off</caption>
+            <thead>
+              <tr className="border-b border-ink-200 text-ink-900">
+                <th scope="col" className="py-2 pr-4">Task</th>
+                <th scope="col" className="py-2 pr-4">Spreadsheet</th>
+                <th scope="col" className="py-2">Easy Time Off</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SPREADSHEET_COMPARISON.map((row) => (
+                <tr key={row.task} className="border-b border-ink-200 align-top text-ink-600">
+                  <th scope="row" className="py-3 pr-4 font-medium text-ink-900">{row.task}</th>
+                  <td className="py-3 pr-4">{row.spreadsheet}</td>
+                  <td className="py-3">{row.easyTimeOff}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl">Is Easy Time Off right for your team?</h2>
+        <p className="mt-3 text-ink-600">
+          It suits small teams whose PTO builds up over time. You can accrue weekly, every two weeks,
+          twice a month, monthly, yearly or per hour worked, all on one plan with no minimum number
+          of seats.
+        </p>
+        <p className="mt-3 text-ink-600">
+          If you need shift planning, payroll or a full HR system, another tool will fit better. If
+          the lowest price matters most, compare the monthly cost in our{" "}
+          <Link href="/timetastic-alternative" className={linkClass}>Timetastic comparison</Link>, or see
+          when a minimum charge matters in our{" "}
+          <Link href="/vacation-tracker-alternative" className={linkClass}>Vacation Tracker comparison</Link>.
         </p>
       </section>
 
