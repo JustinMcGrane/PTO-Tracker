@@ -4,11 +4,16 @@ import { ArticleLayout } from "@/components/marketing/ArticleLayout";
 import { ButtonLink } from "@/components/ui/Button";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
-const title = "PTO Accrual Policies Explained";
+const title = "PTO Accrual: How It Works and Policy Types";
 const description =
-  "An overview of common PTO accrual policy types — accrual-based, lump-sum, unlimited, and rollover rules — and what each means for your balance.";
+  "How PTO accrual works: pay-period and hourly schedules, a worked example, balance caps, rollover, and how lump-sum and unlimited policies compare.";
 
 const FAQS = [
+  {
+    question: "Does PTO accrue while I'm on leave?",
+    answer:
+      "It depends on your employer's policy and, in some places, local law. Many employers pause PTO accrual during unpaid leave but continue it during paid leave. Check your handbook for specifics.",
+  },
   {
     question: "What is accrual-based PTO?",
     answer:
@@ -47,45 +52,92 @@ export default function PtoAccrualPage() {
   return (
     <ArticleLayout>
       <FaqJsonLd faqs={FAQS} />
-      <h1 className="text-3xl sm:text-4xl">PTO Accrual Policies</h1>
+      <h1 className="text-3xl sm:text-4xl">PTO Accrual: How It Works and Policy Types</h1>
       <p className="mt-3 text-lg text-ink-600">
-        Not every employer handles PTO the same way. Here are the policy types you&apos;re most
-        likely to run into, and what each one means for how your balance behaves.
+        PTO accrual is the gradual buildup of your paid time off balance over the year, instead of
+        getting it all in one lump sum. Here is how it adds up, and how other common policies
+        compare.
       </p>
 
       <div className="mt-10 space-y-8">
-          <section>
-            <h2 className="text-xl">Accrual-based PTO</h2>
-          <p className="mt-3 text-ink-600">Compare the starting balances below for a new hire with no carryover. Use the <Link className="font-medium text-brand-700 underline underline-offset-2" href="/pto-tracker">team PTO tracker</Link> to follow requests and approvals.</p>
-            <table className="mt-4 w-full text-left text-sm">
-              <caption className="mb-2 text-left font-medium">After one month with no time taken</caption>
-              <thead><tr><th scope="col">Policy</th><th scope="col">Available time</th></tr></thead>
-              <tbody>
-                <tr><td>10 hours earned monthly</td><td>10 hours</td></tr>
-                <tr><td>120 hours granted on hire</td><td>120 hours</td></tr>
-                <tr><td>Unlimited leave</td><td>Subject to approval</td></tr>
-              </tbody>
-            </table>
-            <p className="mt-3 text-ink-600">For an accrual plan, check when the first credit posts</p>
-            <p className="mt-3 text-ink-600">
-              The most common model. You earn a portion of your annual allowance each pay period,
-              so your balance grows gradually over the year rather than arriving all at once. See{" "}
-              <Link
-                href="/how-does-pto-accrual-work"
-                className="font-medium text-brand-700 hover:text-brand-800"
-              >
-                how PTO accrual works
-              </Link>{" "}
-              for the mechanics, or project your own balance with the{" "}
-              <Link
-                href="/pto-accrual-calculator"
-                className="font-medium text-brand-700 hover:text-brand-800"
-              >
-                PTO accrual calculator
-              </Link>
-              .
-            </p>
-          </section>
+        <section>
+          <h2 className="text-xl">How PTO accrual works</h2>
+          <p className="mt-3 text-ink-600">
+            Your employer sets an annual PTO allowance — say, 120 hours a year. Rather than
+            crediting all 120 hours on day one, most companies add a fraction of it to your
+            balance every pay period, so your available time off grows steadily as the year
+            goes on.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl">Common accrual schedules</h2>
+          <p className="mt-3 text-ink-600">
+            How often you accrue depends on your employer&apos;s payroll schedule and policy:
+          </p>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-600">
+            <li>
+              <strong>Weekly</strong> — a small amount added every week (52 times a year)
+            </li>
+            <li>
+              <strong>Biweekly</strong> — added every two weeks (26 times a year), common with
+              biweekly paychecks
+            </li>
+            <li>
+              <strong>Semimonthly</strong> — added twice a month, typically the 1st and 15th (24
+              times a year)
+            </li>
+            <li>
+              <strong>Monthly</strong> — added once a month (12 times a year)
+            </li>
+            <li>
+              <strong>Annually</strong> — the full allowance granted once a year
+            </li>
+            <li>
+              <strong>Per hour worked</strong> — a small amount of PTO earned for every hour on
+              the clock, common for hourly and part-time employees
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-xl">A worked example</h2>
+          <p className="mt-3 text-ink-600">At 4 hours every two weeks, your first three paydays bring your balance to 4, 8 and 12 hours. Taking one 8-hour day after the third payday leaves 4 hours. The next payday brings you back to 8.</p>
+          <p className="mt-3 text-ink-600">
+            Say you&apos;re granted 104 hours a year (13 days), accrued biweekly, with no starting
+            balance. That&apos;s 104 ÷ 26 = 4 hours added every two weeks. After 6 months (about
+            13 pay periods), you&apos;d have roughly 52 hours — about 6.5 days — assuming
+            you haven&apos;t used any yet. To subtract time you&apos;ve taken and{" "}
+            <Link href="/how-to-calculate-pto" className="font-medium text-brand-700 hover:text-brand-800">
+              calculate your PTO balance step by step
+            </Link>
+            , follow the full guide.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl">How the policy types compare</h2>
+          <p className="mt-3 text-ink-600">
+            These are the balances a new hire with no carryover would have under three common
+            policies. With an accrual plan, check when the first credit posts.
+          </p>
+          <table className="mt-4 w-full text-left text-sm">
+            <caption className="mb-2 text-left font-medium">After one month with no time taken</caption>
+            <thead><tr><th scope="col">Policy</th><th scope="col">Available time</th></tr></thead>
+            <tbody>
+              <tr><td>10 hours earned monthly</td><td>10 hours</td></tr>
+              <tr><td>120 hours granted on hire</td><td>120 hours</td></tr>
+              <tr><td>Unlimited leave</td><td>Subject to approval</td></tr>
+            </tbody>
+          </table>
+          <p className="mt-3 text-ink-600">
+            Managing this for a team? A{" "}
+            <Link href="/pto-tracker" className="font-medium text-brand-700 hover:text-brand-800">
+              team PTO tracker
+            </Link>{" "}
+            keeps each person&apos;s requests, approvals and balance together.
+          </p>
+        </section>
 
           <section>
             <h2 className="text-xl">Lump-sum (front-loaded) PTO</h2>
@@ -122,8 +174,8 @@ export default function PtoAccrualPage() {
             <h2 className="text-xl">Balance caps</h2>
             <p className="mt-3 text-ink-600">
               Many accrual-based policies stop adding new PTO once you hit a maximum balance, until
-              you use some and drop back below it. If your policy has a cap, make sure to account
-              for it — the accrual calculator supports entering one.
+              you use some and drop back below it. This encourages people to take time off rather
+              than banking it indefinitely. The accrual calculator lets you enter a cap.
             </p>
           </section>
       </div>

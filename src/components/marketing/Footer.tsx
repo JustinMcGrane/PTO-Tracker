@@ -16,10 +16,9 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Guides",
     links: [
       { href: "/how-to-calculate-pto", label: "How to Calculate PTO" },
-      { href: "/how-does-pto-accrual-work", label: "How PTO Accrual Works" },
+      { href: "/pto-accrual", label: "How PTO Accrual Works" },
       { href: "/pto-hours-to-days", label: "PTO Hours to Days" },
-      { href: "/pto-payout", label: "PTO Payout" },
-      { href: "/pto-accrual", label: "PTO Accrual" },
+      { href: "/public-holidays-2027", label: "2027 Public Holidays" },
     ],
   },
   {
@@ -30,6 +29,8 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/pto-tracker-template", label: "Excel PTO tracker" },
       { href: "/pricing", label: "Pricing" },
       { href: "/compare", label: "Compare" },
+      { href: "/timetastic-alternative", label: "Timetastic alternative" },
+      { href: "/vacation-tracker-alternative", label: "Vacation Tracker alternative" },
       { href: "/signup", label: "Sign up" },
       { href: "/login", label: "Log in" },
     ],

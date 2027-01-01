@@ -7,7 +7,7 @@ import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 
 const title = "PTO Payout Calculator: Value of Unused PTO";
 const description =
-  "Estimate how much your unused PTO could be worth in cash. Enter your hourly rate or salary to calculate an estimated gross PTO payout.";
+  "Estimate what your unused PTO is worth in cash from your hourly rate or salary. See how PTO payout is calculated and when employers have to pay it.";
 
 export const metadata: Metadata = {
   title,
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: "Is my employer required to pay out unused PTO?",
+    question: "Do I get paid for unused PTO when I quit?",
     answer:
-      "It depends. Some U.S. states treat accrued PTO as earned wages that must be paid out at termination, while others leave it up to the employer's policy. Outside the U.S., rules vary by country. This calculator estimates a dollar value only — check your employee handbook or local labor law for whether payout is required.",
+      "In some places, yes — certain U.S. states legally treat accrued PTO as earned wages that must be paid out upon separation. In others, it's entirely up to your employer's written policy. Review your employee handbook or contact your HR department to find out what applies to you.",
   },
   {
-    question: "How is PTO payout calculated?",
+    question: "Is PTO payout the same as severance?",
     answer:
-      "Generally, PTO payout = unused PTO hours × your hourly rate. If you're salaried, your hourly rate is estimated by dividing your annual salary by your total working hours in a year (weekly hours × 52).",
+      "No. PTO payout is the cash value of time off you already earned but didn't use. Severance is a separate, typically discretionary payment tied to the end of employment.",
   },
   {
     question: "Is this payout amount before or after taxes?",
@@ -55,19 +55,43 @@ export default function PayoutCalculatorPage() {
 
       <div className="mx-auto mt-16 max-w-2xl space-y-8">
         <section>
-          <h2 className="text-xl">How PTO payout works</h2>
-          <p className="mt-3 text-ink-600">If your employer pays out 32 unused hours at $25 per hour, the gross amount is $800. If only 24 hours qualify, enter 24 to estimate the $600 gross payment before withholding.</p>
+          <h2 className="text-xl">What is PTO payout?</h2>
           <p className="mt-3 text-ink-600">
-            PTO payout is the cash value of unused paid time off, typically paid when you leave a
-            job (and, at some employers, on request or year-end). The math is straightforward —
-            hours multiplied by your hourly rate — but{" "}
-            <strong>whether it&apos;s required at all depends on your employer&apos;s policy and
-            your jurisdiction</strong>. This tool gives you an estimate so you know roughly what to
-            expect; it is not legal or tax advice. Read{" "}
-            <Link href="/pto-payout" className="font-medium text-brand-700 hover:text-brand-800">
-              when PTO payout is required
-            </Link>{" "}
-            for the common rules.
+            PTO payout is when unused, accrued paid time off is converted into a cash payment
+            instead of being taken as time away from work.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl">When does PTO payout happen?</h2>
+          <p className="mt-3 text-ink-600">
+            The most common trigger is leaving a job — voluntarily or otherwise — with unused PTO
+            still on the books. Some employers also offer payout options during employment, like
+            an annual &quot;cash out&quot; window for PTO above a certain balance.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl">How is PTO payout calculated?</h2>
+          <p className="mt-3 text-ink-600">
+            The typical formula is straightforward: unused PTO hours × your hourly rate. If
+            you&apos;re salaried, your effective hourly rate is usually your annual salary divided
+            by your total working hours in a year (weekly hours × 52).
+          </p>
+          <p className="mt-3 text-ink-600">
+            For example, if your employer pays out 32 unused hours at $25 per hour, the gross
+            amount is $800. If only 24 hours qualify, enter 24 to estimate the $600 gross payment
+            before withholding.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl">Is PTO payout required by law?</h2>
+          <p className="mt-3 text-ink-600">
+            This varies significantly by location and isn&apos;t something a calculator can tell
+            you definitively. The <a className="font-medium text-brand-700 underline underline-offset-2" href="https://www.dir.ca.gov/dlse/faq_vacation.htm">California Labor Commissioner</a> explains that earned, unused vacation generally must be paid at the final rate of pay when employment ends. A combined vacation and sick leave bank can fall under vacation rules. Separate sick leave can have different rules. Other states vary. Outside the U.S., rules differ by country. This page gives an estimate and general information, not legal or tax advice. For
+            a definitive answer, check your employee handbook, your offer letter, or a local
+            employment attorney.
           </p>
         </section>
 

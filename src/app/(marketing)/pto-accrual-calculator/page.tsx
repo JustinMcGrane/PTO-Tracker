@@ -85,7 +85,7 @@ export default function AccrualCalculatorPage() {
             grows steadily from your employment start date, capped at any maximum your employer
             sets. Your available balance on any date is the PTO you&apos;ve accrued (accumulated) so
             far, minus anything you&apos;ve used. For the full explanation, see{" "}
-            <Link href="/how-does-pto-accrual-work" className="font-medium text-brand-700 hover:text-brand-800">
+            <Link href="/pto-accrual" className="font-medium text-brand-700 hover:text-brand-800">
               how PTO accrual works
             </Link>
             .
